@@ -1,2 +1,11 @@
 key,overture_ids,note
 137 SCOVILLE,7c1738f6-3fc0-4a4a-82e2-ab6a43141a32,"OPRF Garage: OSM parking structure on the high school campus parcel (1607221008), not on the garage parcel"
+520 S MAPLE AVE,af48a1aa-fb0c-473b-9997-d61dd0a16977 281618d6-7969-4825-b526-97bc3e70a625 f025b978-9c93-4cdf-9f42-16e8a6cca6e4,"Rush Oak Park Hospital: main building (OSM way 515461556), north wing (515461540) and the connector between them (515461557), unclipped; they span the 500 and 520 S Maple parcels"
+610 S MAPLE AVE,d48399e3-9fa1-4569-89c4-4e2c18a04f75 18464e3e-0c62-4d9f-aec4-828d9b1b2034,"Rush Oak Park MOB: 23 m building south of the hospital (OSM way 515461558), unclipped, plus the small link north of it (1464936141)"
+500 S MAPLE AVE,hide,"Rush-owned parcel under the hospital's north wing, which is drawn with 520 S Maple; never reports on its own"
+106 N MAPLE AVE,9de9949e-aa57-41b8-806b-145a00cbbafc,"The Emerson (OSM way 510216444); the address matched a small parcel next to it"
+1135 WESTGATE ST,9de9949e-aa57-41b8-806b-145a00cbbafc,"The Emerson in other years (same building ID 26585812 as 106 N Maple)"
+1133 SOUTH BLVD,05c7c421-e0b8-42aa-8d9d-58bd11896be8,"Eleven33 (OSM way 293437372); the address matched a small parcel next to it"
+1123 HOLLEY CT,e8726d84-4d16-44a7-853e-2752cbba5c43,"Holley Court Garage (OSM way 246716738); the address matched a small parcel next to it"
+473 N HARLEM AVE,4a006ada-7304-4856-a79d-bc2a703aca80 1df0cec1-408d-4a35-8cab-4ba4c4684641,"Oak Park Place Apartments (both OSM shapes, ways 510216447 and 326482544); was taking a slice of the Holley Court Garage"
+479 N HARLEM AVE,4a006ada-7304-4856-a79d-bc2a703aca80 1df0cec1-408d-4a35-8cab-4ba4c4684641,"Oak Park Place Apartments in other years (same building ID 2621759 as 473 N Harlem)"

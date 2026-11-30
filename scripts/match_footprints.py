@@ -14,22 +14,27 @@ Inputs
                                     The listed footprints are used for that building as-is
                                     (no parcel test or size check) and are taken away from
                                     every other building. Leave overture_ids empty to show
-                                    the parcel shape instead of any footprint.
+                                    the parcel shape instead of any footprint, or write
+                                    "hide" to leave the building off the map entirely
+                                    (it stays in the list), e.g. a parcel that's part of
+                                    another building's campus.
 
 Output
   data/footprints.geojson   one feature per parcel match that has footprints, merged
                             into a MultiPolygon. Properties: key (the benchmarking
                             address, or the unlisted building id), kind ("listed" or
                             "unlisted"), count, area_sqft (footprint area, not floor
-                            area), clipped (true if any piece was cut at the parcel line),
-                            overture_ids.
+                            area), overture_ids, shared (other keys drawn with any of
+                            the same footprints, e.g. storefronts in one mapped block). Hidden buildings get a feature with no
+                            geometry and hidden: true.
 
 Matching
   whole:    a footprint with at least MIN_INSIDE of its area inside the parcel is kept
             whole. Parcel lines are approximate, so a small overhang is expected.
-  clipped:  a footprint mostly outside the parcel is cut at the parcel line when the
-            piece inside covers at least MIN_PARCEL_SHARE of the parcel. This handles
-            commercial blocks mapped as one footprint across several lots.
+  spanning: a footprint mostly outside the parcel is also kept whole (never clipped)
+            when the part inside covers at least MIN_PARCEL_SHARE of the parcel. This
+            handles buildings on several lots, and commercial blocks mapped as one
+            footprint; every address in such a block gets the whole shape.
   The largest piece is always kept. Other pieces are kept if they're at least MIN_AREA
   and not tagged as a garage, which drops detached garages. Bleachers, canopies,
   carports and sheds are never used.
@@ -40,6 +45,16 @@ Size check
   estimated from the footprint's lidar height (FLOOR_HEIGHT per floor, DEFAULT_FLOORS
   when there's no height). That catches parcels where only a booth or a neighbor's
   sliver is mapped while the building itself is missing from OpenStreetMap.
+
+One building per footprint
+  When a footprint matches parcels of different buildings (a commercial block mapped
+  as one shape, or a building that spans its neighbor's lot), a building that has
+  reported in any year wins over one that never has; after that, the building whose
+  parcel holds the largest part of it keeps it. The others lose it. A building left
+  with no footprint is shown as its parcel (drawn on top of the other building's
+  shape) if it has reported, and otherwise hidden from the map (it stays in the
+  list), since its parcel lies under the other building's shape. Addresses that share an Oak Park
+  Feature ID in any year are the same building and can share a footprint.
 
 Overrides in data/footprint_overrides.csv replace all of the above for their building.
 
@@ -70,7 +85,7 @@ OVERRIDES = os.path.join(DATA, "footprint_overrides.csv")
 SIZES = os.path.join(DATA, "assessor_sizes.csv")
 
 MIN_INSIDE = 0.5         # share of a footprint inside the parcel to keep it whole
-MIN_PARCEL_SHARE = 0.25  # share of the parcel a clipped piece must cover
+MIN_PARCEL_SHARE = 0.25  # share of the parcel a spanning footprint must cover
 MIN_AREA = 100           # m² (~1,100 ft²); smaller extra pieces are dropped
 # Structures that are never a benchmarked building (bleachers, canopies, sheds) are
 # ignored outright; garages are only dropped as extra pieces, since a parking garage
@@ -119,13 +134,17 @@ def load_footprints():
 
 
 def load_overrides(by_id):
-    """{key: [footprint, ...]} from data/footprint_overrides.csv; [] means no footprint."""
+    """{key: [footprint, ...]} from data/footprint_overrides.csv; [] means no footprint,
+    None means hide the building."""
     out = {}
     if not os.path.exists(OVERRIDES):
         return out
     with open(OVERRIDES) as f:
         for r in csv.DictReader(f):
             ids = r["overture_ids"].split()
+            if ids == ["hide"]:
+                out[r["key"].strip()] = None
+                continue
             unknown = [i for i in ids if i not in by_id]
             if unknown:
                 raise SystemExit("footprint_overrides.csv: unknown Overture id(s) for %s: %s"
@@ -157,18 +176,73 @@ def floor_areas():
     return out
 
 
+def buildings():
+    """{key: building} where keys (addresses) sharing a Feature ID in any year map to
+    the same building. Unlisted ids are their own building."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
+        with open(path, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                address = r["CPL Property Address"].strip()
+                if address:
+                    parent[find("addr:" + address)] = find("id:" + r["Oak Park Feature ID"])
+    return lambda key: find("addr:" + key) if "addr:" + key in parent else "key:" + key
+
+
+def reporters():
+    """Addresses that reported GHG emissions in any year."""
+    out = set()
+    for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
+        with open(path, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                if r["Total GHG Emissions (Metric Tons CO2e)"].strip():
+                    out.add(r["CPL Property Address"].strip())
+    return out
+
+
+def assign(matched, building_of, sizes, reported):
+    """Gives each footprint matched by more than one building to one of them: a
+    building that has reported first, then the one whose parcel covers most of it. matched: {key: [kind, pieces, parcel]}, changed in place.
+    Returns [(footprint id, winning key, [losing keys])]."""
+    users = {}
+    for key, (kind, pieces, parcel) in matched.items():
+        for pc in pieces:
+            users.setdefault(pc[2], []).append(key)
+    reported_buildings = {building_of(k) for k in reported}
+    log = []
+    for fp_id, keys in users.items():
+        if len({building_of(k) for k in keys}) < 2:
+            continue
+        geom = next(pc[0] for pc in matched[keys[0]][1] if pc[2] == fp_id)
+        winner = max(keys, key=lambda k: (building_of(k) in reported_buildings,
+                                          area(geom.intersection(matched[k][2])), sizes.get(k, 0)))
+        losers = [k for k in keys if building_of(k) != building_of(winner)]
+        for k in losers:
+            matched[k][1] = [pc for pc in matched[k][1] if pc[2] != fp_id]
+        log.append((fp_id, winner, losers))
+    return log
+
+
 def capacity(pieces):
     """Footprint area (ft²) times estimated floors, summed over pieces."""
     total = 0
-    for piece in pieces:
-        h = piece[5]
+    for pc in pieces:
+        h = pc[4]
         floors = max(1, round(h / FLOOR_HEIGHT)) if h else DEFAULT_FLOORS
-        total += piece[1] * SQFT_PER_M2 * floors
+        total += pc[1] * SQFT_PER_M2 * floors
     return total
 
 
 def match(parcel_geom, footprints, tree, claimed):
-    """Returns [(geometry, area_m2, overture_id, class, clipped, height)] for one parcel.
+    """Returns [(geometry, area_m2, overture_id, class, height)] for one parcel.
     Footprints in claimed (assigned by an override) are skipped."""
     parcel = make_valid(shape(parcel_geom))
     parcel_area = area(parcel)
@@ -179,24 +253,21 @@ def match(parcel_geom, footprints, tree, claimed):
             continue
         inside = fp["geom"].intersection(parcel)
         inside_area = area(inside)
-        if fp["area"] and inside_area / fp["area"] >= MIN_INSIDE:
-            pieces.append((fp["geom"], fp["area"], fp["id"], fp["cls"], False, fp["height"]))
-        elif inside_area >= MIN_PARCEL_SHARE * parcel_area:
-            clipped = unary_union(polygons(inside))
-            if not clipped.is_empty:
-                pieces.append((clipped, inside_area, fp["id"], fp["cls"], True, fp["height"]))
+        if (fp["area"] and inside_area / fp["area"] >= MIN_INSIDE) or \
+                inside_area >= MIN_PARCEL_SHARE * parcel_area:
+            pieces.append(piece(fp))
     if not pieces:
         return []
     pieces.sort(key=lambda p: -p[1])
     return [pieces[0]] + [p for p in pieces[1:] if p[1] >= MIN_AREA and p[3] not in SKIP_EXTRA]
 
 
-def override_piece(fp):
-    return (fp["geom"], fp["area"], fp["id"], fp["cls"], False, fp["height"])
+def piece(fp):
+    return (fp["geom"], fp["area"], fp["id"], fp["cls"], fp["height"])
 
 
 def feature(key, kind, pieces):
-    polys = [p for piece in pieces for p in polygons(piece[0])]
+    polys = [p for pc in pieces for p in polygons(pc[0])]
     geom = mapping(unary_union(polys)) if len(polys) > 1 else mapping(polys[0])
     coords = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
     return {
@@ -204,18 +275,23 @@ def feature(key, kind, pieces):
         "geometry": {"type": "MultiPolygon", "coordinates": coords},
         "properties": {"key": key, "kind": kind, "count": len(pieces),
                        "area_sqft": round(sum(p[1] for p in pieces) * SQFT_PER_M2),
-                       "clipped": any(p[4] for p in pieces),
                        "overture_ids": [p[2] for p in pieces]},
     }
+
+
+def hidden(key, kind):
+    return {"type": "Feature", "geometry": None,
+            "properties": {"key": key, "kind": kind, "hidden": True}}
 
 
 def main():
     footprints, by_id = load_footprints()
     tree = STRtree([fp["geom"] for fp in footprints])
     overrides = load_overrides(by_id)
-    claimed = {fp["id"] for fps in overrides.values() for fp in fps}
+    claimed = {fp["id"] for fps in overrides.values() if fps for fp in fps}
     sizes = floor_areas()
-    out, missing, too_small, seen = [], [], [], set()
+    building_of = buildings()
+    out, missing, too_small, seen, matched = [], [], [], set(), {}
     for path, kind, key_prop in [(PARCELS, "listed", "address"), (UNLISTED, "unlisted", "id")]:
         with open(path) as f:
             for parcel in json.load(f)["features"]:
@@ -224,31 +300,61 @@ def main():
                 key = parcel["properties"][key_prop]
                 seen.add(key)
                 if key in overrides:
-                    if overrides[key]:
-                        out.append(feature(key, kind, [override_piece(fp) for fp in overrides[key]]))
+                    if overrides[key] is None:
+                        out.append(hidden(key, kind))
+                    elif overrides[key]:
+                        out.append(feature(key, kind, [piece(fp) for fp in overrides[key]]))
                     continue
                 pieces = match(parcel["geometry"], footprints, tree, claimed)
                 if pieces and sizes.get(key, 0) > MAX_RATIO * capacity(pieces):
                     too_small.append((kind, key, sizes[key], round(sum(p[1] for p in pieces) * SQFT_PER_M2)))
                     continue
                 if pieces:
-                    out.append(feature(key, kind, pieces))
+                    matched[key] = [kind, pieces, make_valid(shape(parcel["geometry"]))]
                 else:
                     missing.append((kind, key))
+    reported = reporters()
+    assigned = assign(matched, building_of, sizes, reported)
+    for key, (kind, pieces, parcel) in matched.items():
+        if pieces:
+            out.append(feature(key, kind, pieces))
+        elif building_of(key) not in {building_of(k) for k in reported}:
+            out.append(hidden(key, kind))
+        # else: no feature, so the site shows the parcel
     # Overrides for buildings with no parcel match.
     for key, fps in overrides.items():
-        if key not in seen and fps:
-            out.append(feature(key, "unlisted" if ":" in key else "listed", [override_piece(fp) for fp in fps]))
+        if key not in seen and fps is None:
+            out.append(hidden(key, "unlisted" if ":" in key else "listed"))
+        elif key not in seen and fps:
+            out.append(feature(key, "unlisted" if ":" in key else "listed", [piece(fp) for fp in fps]))
+    by_fp = {}
+    for f in out:
+        for i in f["properties"].get("overture_ids", []):
+            by_fp.setdefault(i, set()).add(f["properties"]["key"])
+    for f in out:
+        p = f["properties"]
+        if "overture_ids" in p:
+            p["shared"] = sorted(set().union(*(by_fp[i] for i in p["overture_ids"])) - {p["key"]})
     for f in out:
         g = f["geometry"]
+        if g is None:
+            continue
         g["coordinates"] = [[[[round(x, 7), round(y, 7)] for x, y in ring] for ring in poly]
                             for poly in g["coordinates"]]
     with open(OUT, "w") as f:
         json.dump({"type": "FeatureCollection", "features": out}, f, separators=(",", ":"))
-    clipped = [f["properties"]["key"] for f in out if f["properties"]["clipped"]]
-    print("%d parcel matches with footprints (%d clipped at the parcel line), %d without, "
-          "%d dropped by the size check, %d overrides" % (len(out), len(clipped), len(missing),
+    shared = [f["properties"]["key"] for f in out if f["properties"].get("shared")]
+    n_hidden = sum(1 for f in out if f["properties"].get("hidden"))
+    print("%d hidden; %d parcel matches with footprints (%d sharing one with another address of the same building), %d without, "
+          "%d dropped by the size check, %d overrides" % (n_hidden, len(out) - n_hidden, len(shared), len(missing),
                                                           len(too_small), len(overrides)))
+    print("%d footprints shared by different buildings, each given to one:" % len(assigned))
+    for fp_id, winner, losers in sorted(assigned, key=lambda a: a[1]):
+        print("  %s keeps %s; removed from %s%s" % (
+            winner, fp_id[:8], ", ".join(losers),
+            "".join(" [%s: %s]" % (k, "hidden" if any(f["properties"]["key"] == k and f["properties"].get("hidden")
+                                                      for f in out) else "parcel")
+                    for k in losers if not matched[k][1])))
     for kind, key, sf, fp_sf in too_small:
         print("  too small: %s %s (floor area %d ft², footprint %d ft²)" % (kind, key, sf, fp_sf))
     for kind, key in missing:
