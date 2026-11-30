@@ -223,7 +223,12 @@
 
     var reportedYears = YEARS.filter(function (y) { return isReported(rows[y]); });
     var statusEl = document.getElementById("building-status");
-    if (any._unlisted) {
+    if (any._estimated) {
+      statusEl.innerHTML = '<span class="badge missing">Not on the Village’s benchmarking list</span> ' +
+        "This building has no Cook County Assessor size (usually because it’s tax-exempt). " +
+        "From its OpenStreetMap footprint and height it’s an estimated " + fmt(any._est_sf) +
+        " ft², over the 10,000 ft² threshold, but it doesn’t appear in any year’s benchmarking export.";
+    } else if (any._unlisted) {
       statusEl.innerHTML = '<span class="badge missing">Not on the Village’s benchmarking list</span> ' +
         "The Cook County Assessor puts this building at " + fmt(any._assessor_sf) +
         " ft², over the 10,000 ft² threshold, but it doesn’t appear in any year’s benchmarking export.";
@@ -258,6 +263,8 @@
     } else if (footprint) {
       footprint = footprint.geometry;
     }
+    // Estimated buildings carry their footprint, not a parcel.
+    if (any._estimated) { footprint = any._geometry; geometry = null; }
     renderMap(geometry, footprint);
 
     var addresses = [];
@@ -273,6 +280,7 @@
       ["Data administrator", latest(rows, "Property Data Administrator")],
       ["Floor area (self-reported)", selfSf ? fmt(num(selfSf)) + " ft²" : ""],
       ["Floor area (Cook County Assessor)", any._assessor_sf ? fmt(any._assessor_sf) + " ft²" : ""],
+      ["Floor area (estimated from footprint)", any._est_sf ? fmt(any._est_sf) + " ft²" : ""],
       ["Residential units", (function (u) { return u === null ? "" : fmt(u); })(num(latest(rows, "Multifamily Housing - Total Number of Residential Living Units")))],
       ["Parcel PINs", pins.map(formatPin).join(", ")],
       ["Years reported", reportedYears.length ? reportedYears.join(", ") : "None"],

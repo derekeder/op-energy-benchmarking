@@ -181,7 +181,7 @@ def parcel_addresses():
     if os.path.exists(path):
         with open(path, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                m = re.match(r"^(\d+\S*\s+(?:[NSEW]\s+)?\S+(?:\s+(?:AVE|ST|BLVD|RD|CT|PL|LN|DR|TER|PKWY))?)", r["address"])
+                m = re.match(r"^(\d+\S*\s+(?:[NSEW]\s+)?(?:OAK PARK|\S+)(?:\s+(?:AVE|ST|BLVD|RD|CT|PL|LN|DR|TER|PKWY))?)", r["address"])
                 out.setdefault(r["pin10"], set()).add(m.group(1) if m else r["address"])
     return {p: " / ".join(sorted(a)[:3]) for p, a in out.items()}
 

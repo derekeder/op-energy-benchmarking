@@ -99,7 +99,9 @@ window.OPList = (function () {
         '<td class="num">' + fmt(num(r[COL.eui]), 1) + "</td>" +
         '<td class="num">' + fmt(num(r[COL.score])) + "</td>"
       : '<td colspan="5" class="not-reported">' +
-        (r._unlisted
+        (r._estimated
+          ? "Not on the Village's list (estimated " + fmt(r._est_sf) + " ft²)"
+          : r._unlisted
           ? "Not on the Village's list (Assessor: " + fmt(r._assessor_sf) + " ft²)"
           : "Did not report" + (r._listed === false ? " (missing from this year's list)" : "")) +
         "</td>";

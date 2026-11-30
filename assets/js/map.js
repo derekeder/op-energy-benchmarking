@@ -114,6 +114,7 @@
 
   function floorArea(row, year) {
     if (row._assessor_sf) return row._assessor_sf;
+    if (row._est_sf) return row._est_sf;
     var own = num(row[COL.gfa]);
     if (own !== null) return own;
     var byYear = gfaById[row[COL.id]];
@@ -180,6 +181,8 @@
       listed: row._listed !== false,
       unlisted: !!row._unlisted,
       assessorSf: row._assessor_sf || 0,
+      estimated: !!row._estimated,
+      estSf: row._est_sf || 0,
       assessorDesc: row._assessor_desc || ""
     };
   }
@@ -221,6 +224,14 @@
 
   function popupBody(p) {
     var title = esc(p.name || p.address || "Property");
+    if (p.estimated) {
+      return '<div class="popup"><h3>' + title + "</h3>" +
+        (p.name && p.address ? "<p>" + esc(p.address) + "</p>" : "") +
+        "<p><em>Not on the Village's benchmarking list.</em> It has no Cook County Assessor size " +
+        "(usually because it's tax-exempt). From its footprint and height it's an estimated " +
+        fmt(p.estSf) + " ft², over the 10,000 ft² threshold.</p>" +
+        (p.assessorDesc ? '<p class="muted">OpenStreetMap: ' + esc(p.assessorDesc) + "</p>" : "") + "</div>";
+    }
     if (p.unlisted) {
       return '<div class="popup"><h3>' + title + "</h3>" +
         "<p><em>Not on the Village's benchmarking list.</em> The Cook County Assessor puts this " +

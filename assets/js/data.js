@@ -9,7 +9,10 @@
 //
 // Buildings the Cook County Assessor sizes at 10,000 ft² or more that aren't in
 // any export (data/unlisted_buildings.geojson, from scripts/assessor_review.py)
-// are added to every year as well; they never reported.
+// are added to every year as well; they never reported. So are large buildings
+// that are on neither the list nor in Assessor data (mostly tax-exempt), with floor
+// area estimated from OpenStreetMap footprints and heights
+// (data/estimated_buildings.geojson, from scripts/estimated_buildings.py).
 //
 // Buildings whose self-reported floor area is under 10,000 ft² in every year
 // they reported are treated as not covered and dropped from all years, except
@@ -133,12 +136,14 @@ window.OPData = (function () {
     var rowsByYear = {};
     years.forEach(function (y) {
       var extra = unlisted.map(function (f) {
-        var row = { _listed: false, _unlisted: true, _geometry: f.geometry, _pins: f.properties.pins,
-                    _addresses: f.properties.addresses,
-                    _assessor_sf: f.properties.assessor_sf, _assessor_desc: f.properties.description };
+        var p = f.properties;
+        var row = { _listed: false, _unlisted: true, _geometry: f.geometry, _pins: p.pins,
+                    _addresses: p.addresses, _assessor_sf: p.assessor_sf || null,
+                    _assessor_desc: p.description, _estimated: !!p.est_sf, _est_sf: p.est_sf || null };
         IDENTITY.forEach(function (c) { row[c] = ""; });
-        row[COL.id] = f.properties.id;
-        row[COL.address] = f.properties.address;
+        row[COL.id] = p.id;
+        row[COL.name] = p.name || "";
+        row[COL.address] = p.address;
         return row;
       });
       rowsByYear[y] = extra.concat(covered.map(function (id) {
@@ -160,10 +165,14 @@ window.OPData = (function () {
   // Resolves to { year: [rows] } with every covered building in every year.
   function loadYears(baseurl, years) {
     if (!cache) {
-      var unlisted = fetch(baseurl + "/data/unlisted_buildings.geojson")
-        .then(function (r) { return r.ok ? r.json() : { features: [] }; })
-        .then(function (d) { return d.features || []; })
-        .catch(function () { return []; });
+      var geojson = function (name) {
+        return fetch(baseurl + "/data/" + name)
+          .then(function (r) { return r.ok ? r.json() : { features: [] }; })
+          .then(function (d) { return d.features || []; })
+          .catch(function () { return []; });
+      };
+      var unlisted = Promise.all([geojson("unlisted_buildings.geojson"), geojson("estimated_buildings.geojson")])
+        .then(function (lists) { return lists[0].concat(lists[1]); });
       cache = Promise.all(years.map(function (y) {
         return parseCSV(baseurl + "/data/op-benchmarking-" + y + ".csv");
       }).concat([unlisted, parseCSV(baseurl + "/data/assessor_sizes.csv")])).then(function (lists) {
