@@ -5,7 +5,10 @@
   --text-secondary: #52514e;
   --text-muted: #7a7974;
   --grid: #e9e8e4;
-  --reported: #2a78d6;
+  --reported: #993404; /* dark brown from the map's GHG scale */
+  /* Detail-page trend charts: browns from the map's GHG scale */
+  --trend: #993404;
+  --trend-fill: #d95f0e;
   --missing: #c3c2b7;
   --sidebar-width: 440px;
 }
@@ -180,7 +183,7 @@ body {
 .building-subtitle { color: var(--text-secondary); margin: 0 0 8px; }
 .building-status { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 16px; max-width: 75ch; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
-.badge.reported { background: #e3eefb; color: #1c5cab; }
+.badge.reported { background: #fbe9d7; color: #7a2a03; }
 .badge.missing { background: #eeede9; color: #52514e; }
 .building-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; margin-bottom: 24px; }
 .building-map { height: 320px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -208,3 +211,7 @@ body {
   .building-top { grid-template-columns: 1fr; }
   .building-map { height: 240px; }
 }
+
+.chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 4px; font-size: 0.8rem; color: var(--text-secondary); }
+.legend-line { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--trend); }
+.legend-line-ref { border-top: 2px dashed #a3a29c; margin-left: 10px; }

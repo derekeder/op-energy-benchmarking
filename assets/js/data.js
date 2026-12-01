@@ -254,5 +254,22 @@ window.OPData = (function () {
     return (baseurl || "") + "/building/?id=" + encodeURIComponent(id);
   }
 
-  return { buildingUrl: buildingUrl, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, parseCSV: parseCSV, loadYears: loadYears };
+  // Total GHG emissions (t CO2e) color scale, sequential yellow-orange-brown (light
+  // = low, dark = high): the decarbmystate.com choropleth steps plus one darker brown
+  // for 500+. Breaks match the GHG filter ranges. Used by the map and detail pages.
+  var GHG_BREAKS = [50, 100, 250, 500];
+  var GHG_COLORS = ["#fed98e", "#fe9929", "#d95f0e", "#993404", "#521d03"];
+  function ghgColor(v) {
+    var i = 0;
+    while (i < GHG_BREAKS.length && v >= GHG_BREAKS[i]) i++;
+    return GHG_COLORS[i];
+  }
+  // The same scale as a MapLibre "step" expression on a numeric property.
+  function ghgStepExpression(prop) {
+    var expr = ["step", ["get", prop], GHG_COLORS[0]];
+    GHG_BREAKS.forEach(function (b, i) { expr.push(b, GHG_COLORS[i + 1]); });
+    return expr;
+  }
+
+  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, parseCSV: parseCSV, loadYears: loadYears };
 })();

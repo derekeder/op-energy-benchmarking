@@ -64,8 +64,13 @@
   }
 
   // Building footprint filled, inside a dashed outline of its parcel. Either may
-  // be missing; with neither, there's no map.
-  function renderMap(parcel, footprint) {
+  // be missing; with neither, there's no map. fill is the building's GHG color from
+  // the main map (its latest reported year), or null if it never reported: then it's
+  // drawn like a non-reporting building on the main map (white, grey outline).
+  var MISSING_STROKE = "#7a7974";
+  function renderMap(parcel, footprint, fill) {
+    var shapeFill = fill || "#ffffff", shapeOpacity = fill ? 0.85 : 0.6;
+    var shapeLine = fill ? "#333333" : MISSING_STROKE, shapeWidth = fill ? 1 : 2;
     var mapEl = document.getElementById("building-map");
     if (!parcel && !footprint) {
       mapEl.classList.add("no-map");
@@ -88,16 +93,22 @@
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", function () {
       if (parcel) {
+        // With a footprint, the parcel is context only: a dashed grey outline.
+        // Without one, the parcel is the building's shape, as on the main map.
         map.addSource("parcel", { type: "geojson", data: { type: "Feature", geometry: parcel, properties: {} } });
         map.addLayer({ id: "parcel-fill", type: "fill", source: "parcel",
-          paint: { "fill-color": "#2a78d6", "fill-opacity": footprint ? 0.06 : 0.25 } });
+          paint: { "fill-color": footprint ? MISSING_STROKE : shapeFill, "fill-opacity": footprint ? 0.06 : shapeOpacity } });
         map.addLayer({ id: "parcel-line", type: "line", source: "parcel",
-          paint: { "line-color": "#1c5cab", "line-width": footprint ? 1.5 : 2, "line-dasharray": footprint ? [2, 2] : [1, 0] } });
+          paint: footprint
+            ? { "line-color": MISSING_STROKE, "line-width": 1.5, "line-dasharray": [2, 2] }
+            : { "line-color": shapeLine, "line-width": shapeWidth } });
       }
       if (footprint) {
         map.addSource("footprint", { type: "geojson", data: { type: "Feature", geometry: footprint, properties: {} } });
-        map.addLayer({ id: "footprint-fill", type: "fill", source: "footprint", paint: { "fill-color": "#7fb0ea", "fill-opacity": 1 } });
-        map.addLayer({ id: "footprint-line", type: "line", source: "footprint", paint: { "line-color": "#0d366b", "line-width": 1.5 } });
+        map.addLayer({ id: "footprint-fill", type: "fill", source: "footprint",
+          paint: { "fill-color": shapeFill, "fill-opacity": shapeOpacity } });
+        map.addLayer({ id: "footprint-line", type: "line", source: "footprint",
+          paint: { "line-color": shapeLine, "line-width": shapeWidth } });
       }
     });
   }
@@ -106,11 +117,30 @@
   // value break the area (and show "No data" at the baseline); a dotted line
   // bridges a gap between years that have values. The chart's section is hidden
   // when no year has a value.
-  // opts: { col, sectionId, chartId, unit, digits }
+  // opts: { col, sectionId, chartId, unit, digits, reference }
+  // reference (optional): { label, value: function (row) -> number or null }, drawn
+  // as a grey dashed line behind the data.
   function niceStep(max) {
     var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     var n = raw / mag;
     return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  }
+
+  // U.S. national median site EUI by property type (data/US_National_Median_EUI.csv,
+  // ENERGY STAR Portfolio Manager's reference table). A building's "Primary Property
+  // Type - Self Selected" matches the table's Further Breakdown when it has one
+  // (e.g. "Hospital (General Medical & Surgical)"), else its Primary Function.
+  // Types with no median (N/A) or measured in other units (water plants, data
+  // centers; they have a note) are left out.
+  function medianIndex(table) {
+    var out = {};
+    table.forEach(function (r) {
+      var v = num(r["Site EUI (kBtu/ft2)"]);
+      if (v === null || (r.Notes || "").trim()) return;
+      var key = ((r["Further Breakdown"] || "").trim() || (r["Primary Function"] || "").trim()).toLowerCase();
+      if (key && !(key in out)) out[key] = v;
+    });
+    return out;
   }
 
   function renderTrendChart(rows, opts) {
@@ -130,7 +160,8 @@
 
     var W = 560, H = 220, m = { top: 22, right: 8, bottom: 26, left: 48 };
     var pw = W - m.left - m.right, ph = H - m.top - m.bottom;
-    var maxV = Math.max.apply(null, values);
+    var ref = opts.reference ? YEARS.map(function (y) { return opts.reference.value(rows[y]); }) : [];
+    var maxV = Math.max.apply(null, values.concat(ref.filter(function (v) { return v !== null; })));
     var step = maxV > 0 ? niceStep(maxV) : 1;
     var top = Math.max(step, Math.ceil(maxV / step) * step);
     var y = function (v) { return m.top + ph - (v / top) * ph; };
@@ -144,12 +175,26 @@
       svg.appendChild(el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t),
         stroke: t === 0 ? "#b5b4ae" : "var(--grid)", "stroke-width": 1 }));
       svg.appendChild(el("text", { x: m.left - 6, y: y(t) + 4, "text-anchor": "end", "font-size": 11,
-        fill: "var(--text-muted)" }, fmt(t, step < 1 ? 1 : 0)));
+        fill: "var(--text-muted)" }, fmt(t, step % 1 ? 1 : 0)));
     }
 
     var tip = document.createElement("div");
     tip.className = "tooltip";
     tip.hidden = true;
+
+    // Reference line (e.g. national median): grey, dashed, behind the data. Joins
+    // consecutive years that have a value; a lone year gets a short tick.
+    var REF_COLOR = "#a3a29c";
+    ref.forEach(function (v, i) {
+      if (v === null) return;
+      if (i + 1 < ref.length && ref[i + 1] !== null) {
+        svg.appendChild(el("line", { x1: xAt(i), y1: y(v), x2: xAt(i + 1), y2: y(ref[i + 1]),
+          stroke: REF_COLOR, "stroke-width": 2, "stroke-dasharray": "6 4" }));
+      } else if (!(i > 0 && ref[i - 1] !== null)) {
+        svg.appendChild(el("line", { x1: xAt(i) - band * 0.3, y1: y(v), x2: xAt(i) + band * 0.3, y2: y(v),
+          stroke: REF_COLOR, "stroke-width": 2, "stroke-dasharray": "6 4" }));
+      }
+    });
 
     // Area + line for each run of consecutive years with a value.
     var runs = [], run = [];
@@ -163,14 +208,14 @@
     for (var k = 1; k < runs.length; k++) {
       var a = runs[k - 1][runs[k - 1].length - 1], b = runs[k][0];
       svg.appendChild(el("line", { x1: xAt(a), y1: y(data[a].v), x2: xAt(b), y2: y(data[b].v),
-        stroke: "var(--reported)", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" }));
+        stroke: "var(--trend)", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" }));
     }
     runs.forEach(function (r) {
       if (r.length < 2) return;
       var line = r.map(function (i, k) { return (k ? "L" : "M") + xAt(i) + "," + y(data[i].v); }).join("");
       svg.appendChild(el("path", { d: line + "L" + xAt(r[r.length - 1]) + "," + y(0) + "L" + xAt(r[0]) + "," + y(0) + "Z",
-        fill: "var(--reported)", "fill-opacity": 0.18, stroke: "none" }));
-      svg.appendChild(el("path", { d: line, fill: "none", stroke: "var(--reported)", "stroke-width": 2,
+        fill: "var(--trend-fill)", "fill-opacity": 0.22, stroke: "none" }));
+      svg.appendChild(el("path", { d: line, fill: "none", stroke: "var(--trend)", "stroke-width": 2,
         "stroke-linejoin": "round", "stroke-linecap": "round" }));
     });
 
@@ -184,7 +229,7 @@
       g.appendChild(el("rect", { x: m.left + band * i, y: m.top, width: band, height: ph, fill: "transparent" }));
       if (d.v !== null) {
         var yv = y(d.v);
-        g.appendChild(el("circle", { cx: cx, cy: yv, r: 4.5, fill: "var(--reported)",
+        g.appendChild(el("circle", { cx: cx, cy: yv, r: 4.5, fill: "var(--trend)",
           stroke: "var(--surface)", "stroke-width": 2 }));
         g.appendChild(el("text", { x: cx, y: yv - 10, "text-anchor": "middle", "font-size": 11,
           fill: "var(--text-primary)" }, fmt(d.v, d.v < 10 ? 1 : opts.digits)));
@@ -200,7 +245,8 @@
         var box = chart.getBoundingClientRect();
         tip.innerHTML = "<strong>" + d.year + "</strong><br>" + (d.v !== null
           ? fmt(d.v, 1) + ' <span class="muted">' + opts.unit + "</span>"
-          : '<span class="muted">No value reported</span>');
+          : '<span class="muted">No value reported</span>') +
+          (ref[i] != null ? '<br><span class="muted">' + opts.reference.label + ": " + fmt(ref[i], 1) + "</span>" : "");
         tip.hidden = false;
         tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth)) + "px";
         tip.style.top = (e.clientY - box.top - tip.offsetHeight - 8) + "px";
@@ -208,11 +254,18 @@
       g.addEventListener("mouseleave", function () { tip.hidden = true; hover.setAttribute("visibility", "hidden"); });
       svg.appendChild(g);
     });
+    if (ref.some(function (v) { return v !== null; })) {
+      var legend = document.createElement("p");
+      legend.className = "chart-legend";
+      legend.innerHTML = '<span class="legend-line legend-line-data"></span>This building ' +
+        '<span class="legend-line legend-line-ref"></span>' + opts.reference.label;
+      chart.appendChild(legend);
+    }
     chart.appendChild(svg);
     chart.appendChild(tip);
   }
 
-  function render(rows, parcelsByAddress, footprintsByKey) {
+  function render(rows, parcelsByAddress, footprintsByKey, medians) {
     var any = rows[YEARS[YEARS.length - 1]] || rows[YEARS[0]];
     var address = latest(rows, COL.address) || latest(rows, COL.address1);
     var name = latest(rows, COL.name);
@@ -266,7 +319,8 @@
     }
     // Estimated buildings carry their footprint, not a parcel.
     if (any._estimated) { footprint = any._geometry; geometry = null; }
-    renderMap(geometry, footprint);
+    var lastReported = YEARS.filter(function (y) { return isReported(rows[y]); }).pop();
+    renderMap(geometry, footprint, lastReported ? OPData.ghgColor(num(rows[lastReported][COL.ghg])) : null);
 
     var addresses = [];
     YEARS.forEach(function (y) {
@@ -293,7 +347,17 @@
       .join("");
 
     renderTrendChart(rows, { col: COL.ghg, sectionId: "ghg-section", chartId: "ghg-chart", unit: "t CO2e", digits: 0 });
-    renderTrendChart(rows, { col: COL.eui, sectionId: "eui-section", chartId: "eui-chart", unit: "kBtu/ft²", digits: 1 });
+    // National median for the building's property type in each year (its latest
+    // type for years without a report).
+    var latestType = latest(rows, COL.type);
+    var typeOf = function (row) { return (row[COL.type] || "").trim() || latestType || ""; };
+    var medianType = YEARS.map(function (y) { return typeOf(rows[y]); })
+      .filter(function (t) { return medians[t.toLowerCase()] !== undefined; }).pop();
+    renderTrendChart(rows, { col: COL.eui, sectionId: "eui-section", chartId: "eui-chart", unit: "kBtu/ft²", digits: 1,
+      reference: medianType && {
+        label: "U.S. median, " + medianType,
+        value: function (row) { var v = medians[typeOf(row).toLowerCase()]; return v === undefined ? null : v; }
+      } });
     document.getElementById("trend-charts").hidden =
       document.getElementById("ghg-section").hidden && document.getElementById("eui-section").hidden;
 
@@ -332,7 +396,9 @@
     .then(function (r) { return r.ok ? r.json() : { features: [] }; })
     .catch(function () { return { features: [] }; });
 
-  Promise.all([OPData.loadYears(baseurl, YEARS), parcels, footprints]).then(function (res) {
+  var medianTable = OPData.parseCSV(baseurl + "/data/US_National_Median_EUI.csv");
+
+  Promise.all([OPData.loadYears(baseurl, YEARS), parcels, footprints, medianTable]).then(function (res) {
     var byYear = res[0], rows = {};
     YEARS.forEach(function (y) {
       rows[y] = byYear[y].filter(function (r) { return r[COL.id] === id; })[0];
@@ -342,6 +408,6 @@
     res[1].features.forEach(function (f) { parcelsByAddress[f.properties.address] = f; });
     var footprintsByKey = {};
     res[2].features.forEach(function (f) { footprintsByKey[f.properties.key] = f; });
-    render(rows, parcelsByAddress, footprintsByKey);
+    render(rows, parcelsByAddress, footprintsByKey, medianIndex(res[3]));
   });
 })();

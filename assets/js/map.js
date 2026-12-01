@@ -19,17 +19,9 @@
   var COL = OPData.COL;
   var isReported = OPData.isReported;
 
-  // Total GHG emissions (t CO2e), sequential yellow-orange-brown (light = low, dark =
-  // high): the decarbmystate.com choropleth steps plus one darker brown for 500+.
-  // Breaks match the GHG filter ranges. Only reporting buildings are colored.
-  var FILL_COLOR = [
-    "step", ["get", "ghgValue"],
-    "#fed98e", 50,
-    "#fe9929", 100,
-    "#d95f0e", 250,
-    "#993404", 500,
-    "#521d03"
-  ];
+  // GHG color scale (OPData.ghgStepExpression in data.js). Only reporting buildings
+  // are colored.
+  var FILL_COLOR = OPData.ghgStepExpression("ghgValue");
   var MISSING_STROKE = "#7a7974";
 
   var select = OPData.yearPicker("year-select");
