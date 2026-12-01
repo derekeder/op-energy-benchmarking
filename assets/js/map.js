@@ -25,19 +25,20 @@
   var MISSING_STROKE = "#7a7974";
 
   var select = OPData.yearPicker("year-select");
-  var filterSelects = Array.prototype.slice.call(document.querySelectorAll("select.filter"));
+  var filterSelects = Array.prototype.slice.call(
+    document.querySelectorAll("select.filter"),
+  );
   var filterHint = document.getElementById("filter-hint");
   var statusEl = document.getElementById("map-status");
   var statEl = document.getElementById("compliance-stat");
   var chartEl = document.getElementById("compliance-chart");
-  var tableBody = document.querySelector("#compliance-table tbody");
 
-  var rowsByYear = {};  // { year: [csv rows] }
-  var parcels = null;   // GeoJSON FeatureCollection, if available
-  var footprints = {};  // { key: footprint geometry }
-  var hidden = {};      // { key: true } for buildings left off the map
+  var rowsByYear = {}; // { year: [csv rows] }
+  var parcels = null; // GeoJSON FeatureCollection, if available
+  var footprints = {}; // { key: footprint geometry }
+  var hidden = {}; // { key: true } for buildings left off the map
   var parcelShaped = {}; // { key: true } where the "footprint" is combined parcels
-  var geocoded = {};    // { address: [lng, lat] }
+  var geocoded = {}; // { address: [lng, lat] }
 
   // ---------- helpers ----------
 
@@ -52,14 +53,22 @@
     });
   }
 
-  function fmt(n) { return n.toLocaleString("en-US"); }
+  function fmt(n) {
+    return n.toLocaleString("en-US");
+  }
 
   function parseCSV(url) {
     return new Promise(function (resolve) {
       Papa.parse(url, {
-        download: true, header: true, skipEmptyLines: true,
-        complete: function (r) { resolve(r.data); },
-        error: function () { resolve([]); }
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: function (r) {
+          resolve(r.data);
+        },
+        error: function () {
+          resolve([]);
+        },
       });
     });
   }
@@ -67,19 +76,30 @@
   // ---------- data ----------
 
   function loadAll() {
-    var years = OPData.loadYears(baseurl, YEARS).then(function (byYear) { rowsByYear = byYear; });
+    var years = OPData.loadYears(baseurl, YEARS).then(function (byYear) {
+      rowsByYear = byYear;
+    });
     var geo = parseCSV(GEOCODED_URL).then(function (rows) {
       rows.forEach(function (r) {
-        var lat = num(r.latitude), lng = num(r.longitude);
+        var lat = num(r.latitude),
+          lng = num(r.longitude);
         if (lat !== null && lng !== null) geocoded[r.address] = [lng, lat];
       });
     });
     var parcelReq = fetch(PARCELS_URL)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { parcels = d; })
-      .catch(function () { parcels = null; });
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (d) {
+        parcels = d;
+      })
+      .catch(function () {
+        parcels = null;
+      });
     var footprintReq = fetch(FOOTPRINTS_URL)
-      .then(function (r) { return r.ok ? r.json() : { features: [] }; })
+      .then(function (r) {
+        return r.ok ? r.json() : { features: [] };
+      })
       .then(function (d) {
         d.features.forEach(function (f) {
           if (f.properties.hidden) hidden[f.properties.key] = true;
@@ -114,10 +134,14 @@
     if (own !== null) return own;
     var byYear = gfaById[row[COL.id]];
     if (!byYear) return null;
-    var best = null, bestDist = Infinity;
+    var best = null,
+      bestDist = Infinity;
     Object.keys(byYear).forEach(function (y) {
       var d = Math.abs(Number(y) - Number(year));
-      if (d < bestDist || (d === bestDist && y > best)) { best = y; bestDist = d; }
+      if (d < bestDist || (d === bestDist && y > best)) {
+        best = y;
+        bestDist = d;
+      }
     });
     return byYear[best];
   }
@@ -128,26 +152,40 @@
     { label: "25,000–49,999 ft²", min: 25000, max: 50000 },
     { label: "50,000–99,999 ft²", min: 50000, max: 100000 },
     { label: "100,000 ft² and up", min: 100000, max: Infinity },
-    { label: "Size unknown", unknown: true }
+    { label: "Size unknown", unknown: true },
   ];
 
   function complianceBySize(year) {
-    var bins = SIZE_BINS.map(function (b) { return { label: b.label, bin: b, reported: 0, missing: 0 }; });
+    var bins = SIZE_BINS.map(function (b) {
+      return { label: b.label, bin: b, reported: 0, missing: 0 };
+    });
     (rowsByYear[year] || []).forEach(function (r) {
       var g = floorArea(r, year);
       var bin = bins.filter(function (b) {
-        return g === null ? b.bin.unknown : (!b.bin.unknown && g >= b.bin.min && g < b.bin.max);
+        return g === null
+          ? b.bin.unknown
+          : !b.bin.unknown && g >= b.bin.min && g < b.bin.max;
       })[0];
-      if (isReported(r)) bin.reported++; else bin.missing++;
+      if (isReported(r)) bin.reported++;
+      else bin.missing++;
     });
-    bins.forEach(function (b) { b.total = b.reported + b.missing; });
-    return bins.filter(function (b) { return b.total > 0; });
+    bins.forEach(function (b) {
+      b.total = b.reported + b.missing;
+    });
+    return bins.filter(function (b) {
+      return b.total > 0;
+    });
   }
 
   function compliance(year) {
     var rows = rowsByYear[year] || [];
     var reported = rows.filter(isReported).length;
-    return { year: year, total: rows.length, reported: reported, missing: rows.length - reported };
+    return {
+      year: year,
+      total: rows.length,
+      reported: reported,
+      missing: rows.length - reported,
+    };
   }
 
   // ---------- map ----------
@@ -155,8 +193,8 @@
   var map = new maplibregl.Map({
     container: "map",
     style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    center: [-87.7845, 41.8850],
-    zoom: 13.5
+    center: [-87.7845, 41.885],
+    zoom: 13.5,
   });
   map.addControl(new maplibregl.NavigationControl(), "top-right");
 
@@ -178,7 +216,7 @@
       assessorSf: row._assessor_sf || 0,
       estimated: !!row._estimated,
       estSf: row._est_sf || 0,
-      assessorDesc: row._assessor_desc || ""
+      assessorDesc: row._assessor_desc || "",
     };
   }
 
@@ -195,7 +233,7 @@
     rows.forEach(function (row) {
       var address = (row[COL.address] || "").trim();
       var key = row._unlisted ? row[COL.id] : address;
-      if (hidden[key]) return;  // part of another building's campus (footprint_overrides.csv)
+      if (hidden[key]) return; // part of another building's campus (footprint_overrides.csv)
       var geom = footprints[key] || row._geometry || parcelIndex[address];
       if (!geom) {
         var coords = geocoded[address];
@@ -213,46 +251,98 @@
   }
 
   function popupHTML(p) {
-    return popupBody(p).replace(/<\/div>$/, '<p class="popup-link"><a href="' +
-      OPData.buildingUrl(baseurl, p.id) + '">View building details \u2192</a></p></div>');
+    return popupBody(p).replace(
+      /<\/div>$/,
+      '<p class="popup-link"><a href="' +
+        OPData.buildingUrl(baseurl, p.id) +
+        '">View building details \u2192</a></p></div>',
+    );
   }
 
+  // Every popup is a title plus a two-column table; empty values show a dash.
   function popupBody(p) {
     var title = esc(p.name || p.address || "Property");
+    var address = ["Address", p.name ? p.address : ""];
+    // Values arrive as CSV strings ("19512.0"); show them with separators.
+    function n(v, digits) {
+      var x = parseFloat(v);
+      return isNaN(x)
+        ? ""
+        : x.toLocaleString("en-US", { maximumFractionDigits: digits || 0 });
+    }
+    var fields;
     if (p.estimated) {
-      return '<div class="popup"><h3>' + title + "</h3>" +
-        (p.name && p.address ? "<p>" + esc(p.address) + "</p>" : "") +
-        "<p><em>Not on the Village's benchmarking list.</em> It has no Cook County Assessor size " +
-        "(usually because it's tax-exempt). From its footprint and height it's an estimated " +
-        fmt(p.estSf) + " ft², over the 10,000 ft² threshold.</p>" +
-        (p.assessorDesc ? '<p class="muted">OpenStreetMap: ' + esc(p.assessorDesc) + "</p>" : "") + "</div>";
+      fields = [
+        address,
+        [
+          "Status",
+          "Not on the Village\u2019s list; no Assessor size (usually tax-exempt)",
+        ],
+        ["Type (OpenStreetMap)", p.assessorDesc],
+        [
+          "Floor area (ft²)",
+          p.estSf ? fmt(p.estSf) + " (estimated from footprint)" : "",
+        ],
+      ];
+    } else if (p.unlisted) {
+      fields = [
+        address,
+        ["Status", "Not on the Village\u2019s list"],
+        ["Assessor class", p.assessorDesc],
+        [
+          "Floor area (ft²)",
+          p.assessorSf ? fmt(p.assessorSf) + " (Cook County Assessor)" : "",
+        ],
+      ];
+    } else if (!p.reported) {
+      fields = [
+        address,
+        [
+          "Status",
+          "Did not report this year" +
+            (p.listed ? "" : " (missing from this year\u2019s list)"),
+        ],
+        ["Type", p.type],
+        ["Floor area (ft²)", n(p.gfa)],
+      ].filter(function (f) {
+        return f[1];
+      });
+    } else {
+      fields = [
+        address,
+        ["Type", p.type],
+        ["Floor area (ft²)", n(p.gfa)],
+        ["Site EUI (kBtu/ft²)", n(p.eui, 1)],
+        ["ENERGY STAR score", p.score >= 0 ? p.score : ""],
+        ["GHG (t CO2e)", n(p.ghg, 1)],
+      ];
     }
-    if (p.unlisted) {
-      return '<div class="popup"><h3>' + title + "</h3>" +
-        "<p><em>Not on the Village's benchmarking list.</em> The Cook County Assessor puts this " +
-        "building at " + fmt(p.assessorSf) + " ft², over the 10,000 ft² threshold.</p>" +
-        (p.assessorDesc ? '<p class="muted">' + esc(p.assessorDesc) + "</p>" : "") + "</div>";
-    }
-    if (!p.reported) {
-      return '<div class="popup"><h3>' + title + "</h3><p>" + esc(p.address) +
-        "</p><p><em>Did not report this year" +
-        (p.listed ? "" : " (missing from this year's benchmarking list)") + ".</em></p></div>";
-    }
-    var fields = [
-      ["Address", p.address],
-      ["Type", p.type],
-      ["Floor area (ft²)", p.gfa],
-      ["Site EUI (kBtu/ft²)", p.eui],
-      ["ENERGY STAR score", p.score >= 0 ? p.score : ""],
-      ["GHG (t CO2e)", p.ghg]
-    ];
-    var rows = fields.map(function (f) {
-      return "<tr><td>" + f[0] + "</td><td>" + (f[1] !== "" ? esc(f[1]) : "&mdash;") + "</td></tr>";
-    }).join("");
-    return '<div class="popup"><h3>' + title + "</h3><table>" + rows + "</table></div>";
+    var rows = fields
+      .filter(function (f) {
+        return f[0] !== "Address" || f[1];
+      })
+      .map(function (f) {
+        var v =
+          f[1] !== "" && f[1] !== null && f[1] !== undefined
+            ? esc(f[1])
+            : "&mdash;";
+        return '<tr><th scope="row">' + f[0] + "</th><td>" + v + "</td></tr>";
+      })
+      .join("");
+    return (
+      '<div class="popup"><h3>' +
+      title +
+      '</h3><table class="table table-sm mb-0"><tbody>' +
+      rows +
+      "</tbody></table></div>"
+    );
   }
 
-  var POLYGON = ["in", ["geometry-type"], ["literal", ["Polygon", "MultiPolygon"]]];
+  var POLYGON = [
+    "in",
+    ["geometry-type"],
+    ["literal", ["Polygon", "MultiPolygon"]],
+  ];
   var POINT = ["==", ["geometry-type"], "Point"];
 
   // A world-sized polygon with the village cut out as a hole, so everything outside
@@ -261,63 +351,115 @@
     var holes = [];
     boundary.features.forEach(function (f) {
       var g = f.geometry;
-      (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (poly) { holes.push(poly[0]); });
+      (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(
+        function (poly) {
+          holes.push(poly[0]);
+        },
+      );
     });
-    var world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
-    return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [world].concat(holes) } };
+    var world = [
+      [-180, -85],
+      [180, -85],
+      [180, 85],
+      [-180, 85],
+      [-180, -85],
+    ];
+    return {
+      type: "Feature",
+      properties: {},
+      geometry: { type: "Polygon", coordinates: [world].concat(holes) },
+    };
   }
 
   function addLayers() {
-    map.addSource("boundary", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-    map.addSource("mask", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-    map.addLayer({
-      id: "outside-mask", type: "fill", source: "mask",
-      paint: { "fill-color": "#3d3c39", "fill-opacity": 0.25 }
+    map.addSource("boundary", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
+    });
+    map.addSource("mask", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
     });
     map.addLayer({
-      id: "boundary-line", type: "line", source: "boundary",
-      paint: { "line-color": "#3d3c39", "line-width": 2 }
+      id: "outside-mask",
+      type: "fill",
+      source: "mask",
+      paint: { "fill-color": "#3d3c39", "fill-opacity": 0.25 },
     });
-    fetch(BOUNDARY_URL).then(function (r) { return r.json(); }).then(function (boundary) {
-      map.getSource("boundary").setData(boundary);
-      map.getSource("mask").setData(maskOf(boundary));
+    map.addLayer({
+      id: "boundary-line",
+      type: "line",
+      source: "boundary",
+      paint: { "line-color": "#3d3c39", "line-width": 2 },
+    });
+    fetch(BOUNDARY_URL)
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (boundary) {
+        map.getSource("boundary").setData(boundary);
+        map.getSource("mask").setData(maskOf(boundary));
+      });
+
+    map.addSource("buildings", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
     });
 
-    map.addSource("buildings", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-
     map.addLayer({
-      id: "buildings-fill", type: "fill", source: "buildings", filter: POLYGON,
+      id: "buildings-fill",
+      type: "fill",
+      source: "buildings",
+      filter: POLYGON,
       layout: { "fill-sort-key": ["get", "onTop"] },
       paint: {
         "fill-color": ["case", ["get", "reported"], FILL_COLOR, "#ffffff"],
-        "fill-opacity": ["case", ["get", "reported"], 0.8, 0.4]
-      }
+        "fill-opacity": ["case", ["get", "reported"], 0.8, 0.4],
+      },
     });
     map.addLayer({
-      id: "buildings-outline", type: "line", source: "buildings", filter: POLYGON,
+      id: "buildings-outline",
+      type: "line",
+      source: "buildings",
+      filter: POLYGON,
       layout: { "line-sort-key": ["get", "onTop"] },
       paint: {
         "line-color": ["case", ["get", "reported"], "#333333", MISSING_STROKE],
-        "line-width": ["case", ["get", "reported"], 0.5, 1.5]
-      }
+        "line-width": ["case", ["get", "reported"], 0.5, 1.5],
+      },
     });
     map.addLayer({
-      id: "buildings-points", type: "circle", source: "buildings", filter: POINT,
+      id: "buildings-points",
+      type: "circle",
+      source: "buildings",
+      filter: POINT,
       layout: { "circle-sort-key": ["case", ["get", "reported"], 1, 0] },
       paint: {
         "circle-radius": 6,
         "circle-color": ["case", ["get", "reported"], FILL_COLOR, "#ffffff"],
-        "circle-stroke-color": ["case", ["get", "reported"], "#333333", MISSING_STROKE],
-        "circle-stroke-width": ["case", ["get", "reported"], 1, 2]
-      }
+        "circle-stroke-color": [
+          "case",
+          ["get", "reported"],
+          "#333333",
+          MISSING_STROKE,
+        ],
+        "circle-stroke-width": ["case", ["get", "reported"], 1, 2],
+      },
     });
 
     ["buildings-fill", "buildings-points"].forEach(function (layer) {
       map.on("click", layer, function (e) {
-        new maplibregl.Popup().setLngLat(e.lngLat).setHTML(popupHTML(e.features[0].properties)).addTo(map);
+        new maplibregl.Popup({ maxWidth: "320px" })
+          .setLngLat(e.lngLat)
+          .setHTML(popupHTML(e.features[0].properties))
+          .addTo(map);
       });
-      map.on("mouseenter", layer, function () { map.getCanvas().style.cursor = "pointer"; });
-      map.on("mouseleave", layer, function () { map.getCanvas().style.cursor = ""; });
+      map.on("mouseenter", layer, function () {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", layer, function () {
+        map.getCanvas().style.cursor = "";
+      });
     });
   }
 
@@ -326,7 +468,7 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
   function makeTooltip(container) {
     var tip = document.createElement("div");
-    tip.className = "tooltip";
+    tip.className = "chart-tooltip";
     tip.hidden = true;
     container.appendChild(tip);
     return {
@@ -335,11 +477,16 @@
         var box = container.getBoundingClientRect();
         tip.innerHTML = html;
         tip.hidden = false;
-        var left = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth);
+        var left = Math.min(
+          e.clientX - box.left + 12,
+          box.width - tip.offsetWidth,
+        );
         tip.style.left = Math.max(0, left) + "px";
-        tip.style.top = (e.clientY - box.top - tip.offsetHeight - 8) + "px";
+        tip.style.top = e.clientY - box.top - tip.offsetHeight - 8 + "px";
       },
-      hide: function () { tip.hidden = true; }
+      hide: function () {
+        tip.hidden = true;
+      },
     };
   }
 
@@ -347,7 +494,9 @@
 
   function el(name, attrs, text) {
     var node = document.createElementNS(SVG_NS, name);
-    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    Object.keys(attrs).forEach(function (k) {
+      node.setAttribute(k, attrs[k]);
+    });
     if (text !== undefined) node.textContent = text;
     return node;
   }
@@ -357,34 +506,89 @@
   // Each bar is reported vs. did not report.
   function renderChart(year) {
     var c = compliance(year);
-    var overall = { label: "All buildings", reported: c.reported, missing: c.missing, total: c.total, overall: true };
+    var overall = {
+      label: "All buildings",
+      reported: c.reported,
+      missing: c.missing,
+      total: c.total,
+      overall: true,
+    };
     var bins = complianceBySize(year);
     var data = [overall].concat(bins);
 
-    var rowH = 22, rowGap = 10, sectionGap = 14, labelW = 128, rateW = 40;
-    var W = 400, H = data.length * (rowH + rowGap) - rowGap + sectionGap + 4;
-    var pw = W - labelW - rateW, GAP = 2;
+    var rowH = 22,
+      rowGap = 10,
+      sectionGap = 14,
+      labelW = 128,
+      rateW = 40;
+    var W = 400,
+      H = data.length * (rowH + rowGap) - rowGap + sectionGap + 4;
+    var pw = W - labelW - rateW,
+      GAP = 2;
 
     var old = chartEl.querySelector("svg");
     if (old) old.remove();
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
+    var svg = el("svg", {
+      viewBox: "0 0 " + W + " " + H,
+      "aria-hidden": "true",
+    });
 
     data.forEach(function (d, i) {
-      var y = i * (rowH + rowGap) + 2 + (i > 0 ? sectionGap : 0), cy = y + rowH / 2 + 4;
-      var rate = d.total ? Math.round(100 * d.reported / d.total) : 0;
-      var g = el("g", { "class": "size-row" });
-      g.appendChild(el("rect", { x: 0, y: y - rowGap / 2, width: W, height: rowH + rowGap, fill: "transparent" }));
-      g.appendChild(el("text", { x: 0, y: cy, "font-size": 12,
-        fill: d.overall ? "var(--text-primary)" : "var(--text-secondary)",
-        "font-weight": d.overall ? 600 : 400 }, d.label));
+      var y = i * (rowH + rowGap) + 2 + (i > 0 ? sectionGap : 0),
+        cy = y + rowH / 2 + 4;
+      var rate = d.total ? Math.round((100 * d.reported) / d.total) : 0;
+      var g = el("g", { class: "size-row" });
+      g.appendChild(
+        el("rect", {
+          x: 0,
+          y: y - rowGap / 2,
+          width: W,
+          height: rowH + rowGap,
+          fill: "transparent",
+        }),
+      );
+      g.appendChild(
+        el(
+          "text",
+          {
+            x: 0,
+            y: cy,
+            "font-size": 12,
+            fill: d.overall ? "var(--text-primary)" : "var(--text-secondary)",
+            "font-weight": d.overall ? 600 : 400,
+          },
+          d.label,
+        ),
+      );
 
       var x0 = labelW;
       var wRep = c.total ? (d.reported / c.total) * pw : 0;
       var wMis = c.total ? (d.missing / c.total) * pw : 0;
       if (d.reported) {
-        g.appendChild(el("rect", { "class": "bar", x: x0, y: y, width: wRep, height: rowH, fill: "var(--reported)" }));
+        g.appendChild(
+          el("rect", {
+            class: "bar",
+            x: x0,
+            y: y,
+            width: wRep,
+            height: rowH,
+            fill: "var(--reported)",
+          }),
+        );
         if (wRep > 26) {
-          g.appendChild(el("text", { x: x0 + 6, y: cy, "font-size": 11, fill: "#ffffff", "font-weight": 600 }, fmt(d.reported)));
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: x0 + 6,
+                y: cy,
+                "font-size": 11,
+                fill: "#ffffff",
+                "font-weight": 600,
+              },
+              fmt(d.reported),
+            ),
+          );
         }
       }
       if (d.missing) {
@@ -392,43 +596,100 @@
         var w = Math.max(1, wMis - (d.reported ? GAP : 0));
         // round the data end (right side) only
         var r = Math.min(4, w / 2, rowH / 2);
-        g.appendChild(el("path", { "class": "bar", fill: "var(--missing)",
-          d: "M" + xm + "," + y + "H" + (xm + w - r) + "Q" + (xm + w) + "," + y + " " + (xm + w) + "," + (y + r) +
-             "V" + (y + rowH - r) + "Q" + (xm + w) + "," + (y + rowH) + " " + (xm + w - r) + "," + (y + rowH) +
-             "H" + xm + "Z" }));
+        g.appendChild(
+          el("path", {
+            class: "bar",
+            fill: "var(--missing)",
+            d:
+              "M" +
+              xm +
+              "," +
+              y +
+              "H" +
+              (xm + w - r) +
+              "Q" +
+              (xm + w) +
+              "," +
+              y +
+              " " +
+              (xm + w) +
+              "," +
+              (y + r) +
+              "V" +
+              (y + rowH - r) +
+              "Q" +
+              (xm + w) +
+              "," +
+              (y + rowH) +
+              " " +
+              (xm + w - r) +
+              "," +
+              (y + rowH) +
+              "H" +
+              xm +
+              "Z",
+          }),
+        );
       }
-      g.appendChild(el("text", { x: W, y: cy, "text-anchor": "end", "font-size": 11,
-        fill: "var(--text-primary)", "font-weight": d.overall ? 600 : 400 }, rate + "%"));
+      g.appendChild(
+        el(
+          "text",
+          {
+            x: W,
+            y: cy,
+            "text-anchor": "end",
+            "font-size": 11,
+            fill: "var(--text-primary)",
+            "font-weight": d.overall ? 600 : 400,
+          },
+          rate + "%",
+        ),
+      );
 
       g.addEventListener("mousemove", function (e) {
-        tooltip.show(e, "<strong>" + d.label + "</strong> · " + rate + "% reported<br>" +
-          fmt(d.reported) + ' <span class="muted">reported</span> · ' +
-          fmt(d.missing) + ' <span class="muted">did not</span>');
+        tooltip.show(
+          e,
+          "<strong>" +
+            d.label +
+            "</strong> · " +
+            rate +
+            "% reported<br>" +
+            fmt(d.reported) +
+            ' <span class="muted">reported</span> · ' +
+            fmt(d.missing) +
+            ' <span class="muted">did not</span>',
+        );
       });
       g.addEventListener("mouseleave", tooltip.hide);
       svg.appendChild(g);
 
       if (d.overall) {
         var ly = y + rowH + rowGap / 2 + sectionGap / 2;
-        svg.appendChild(el("line", { x1: 0, x2: W, y1: ly, y2: ly, stroke: "var(--border)", "stroke-width": 1 }));
+        svg.appendChild(
+          el("line", {
+            x1: 0,
+            x2: W,
+            y1: ly,
+            y2: ly,
+            stroke: "var(--border)",
+            "stroke-width": 1,
+          }),
+        );
       }
     });
 
     chartEl.insertBefore(svg, tooltip.el);
 
-    tableBody.innerHTML = data.map(function (d) {
-      var cell = d.overall ? "th" : "td";
-      return "<tr><" + cell + ">" + d.label + "</" + cell + "><td>" + fmt(d.reported) + "</td><td>" +
-        fmt(d.missing) + "</td><td>" + (d.total ? Math.round(100 * d.reported / d.total) : 0) + "%</td></tr>";
-    }).join("");
-
-    statEl.innerHTML = "<strong>" + (c.total ? Math.round(100 * c.reported / c.total) : 0) +
-      "%</strong> of covered buildings reported in " + year + " (" +
-      fmt(c.reported) + " of " + fmt(c.total) + ")";
-
-    document.getElementById("size-chart-hint").textContent = "Floor area is the Cook County " +
-      "Assessor's building area; buildings without one (mostly tax-exempt) use their self-reported " +
-      "floor area. \u201cSize unknown\u201d buildings have neither.";
+    statEl.innerHTML =
+      "<strong>" +
+      (c.total ? Math.round((100 * c.reported) / c.total) : 0) +
+      "%</strong> of covered buildings reported in " +
+      year +
+      " (" +
+      fmt(c.reported) +
+      " of " +
+      fmt(c.total) +
+      ")";
   }
 
   // ---------- filters ----------
@@ -439,18 +700,27 @@
   // or "" (no filter). Buildings that didn't report have no emissions data,
   // so they never match that filter; they can match the floor-area filter.
   function activeFilters() {
-    return filterSelects.filter(function (s) { return s.value; }).map(function (s) {
-      var f = { col: s.dataset.col, size: !!s.dataset.size };
-      if (s.value === "none") { f.none = true; return f; }
-      var parts = s.value.split("-");
-      f.min = num(parts[0]) || 0;
-      f.max = num(parts[1]);
-      return f;
-    });
+    return filterSelects
+      .filter(function (s) {
+        return s.value;
+      })
+      .map(function (s) {
+        var f = { col: s.dataset.col, size: !!s.dataset.size };
+        if (s.value === "none") {
+          f.none = true;
+          return f;
+        }
+        var parts = s.value.split("-");
+        f.min = num(parts[0]) || 0;
+        f.max = num(parts[1]);
+        return f;
+      });
   }
 
   function matches(row, filters, year) {
-    var needsReport = filters.some(function (f) { return !f.size; });
+    var needsReport = filters.some(function (f) {
+      return !f.size;
+    });
     if (needsReport && !isReported(row)) return false;
     return filters.every(function (f) {
       var v = f.size ? floorArea(row, year) : num(row[f.col]);
@@ -460,20 +730,33 @@
   }
 
   function updateMap() {
-    var year = select.value, filters = activeFilters();
-    var rows = (rowsByYear[year] || []).filter(function (r) { return matches(r, filters, year); });
+    var year = select.value,
+      filters = activeFilters();
+    var rows = (rowsByYear[year] || []).filter(function (r) {
+      return matches(r, filters, year);
+    });
     var geojson = toGeoJSON(rows);
     if (map.getSource("buildings")) map.getSource("buildings").setData(geojson);
     filterHint.hidden = !filters.length;
-    document.getElementById("filter-hint-text").hidden =
-      !filters.some(function (f) { return !f.size; });
+    document.getElementById("filter-hint-text").hidden = !filters.some(
+      function (f) {
+        return !f.size;
+      },
+    );
     OPList.render(year, rowsByYear[year] || [], rows, filters.length > 0);
-    var unmapped = rows.filter(function (r) {
-      return !hidden[r._unlisted ? r[COL.id] : (r[COL.address] || "").trim()];
-    }).length - geojson.features.length;
-    statusEl.textContent = "Showing " + fmt(geojson.features.length) + " buildings" +
-      (filters.length ? " matching the filters" : "") + "." +
-      (unmapped ? " " + fmt(unmapped) + " more have addresses that couldn't be located." : "");
+    var unmapped =
+      rows.filter(function (r) {
+        return !hidden[r._unlisted ? r[COL.id] : (r[COL.address] || "").trim()];
+      }).length - geojson.features.length;
+    statusEl.textContent =
+      "Showing " +
+      fmt(geojson.features.length) +
+      " buildings" +
+      (filters.length ? " matching the filters" : "") +
+      "." +
+      (unmapped
+        ? " " + fmt(unmapped) + " more have addresses that couldn't be located."
+        : "");
   }
 
   function setYear(year) {
@@ -487,38 +770,66 @@
   // The view and year live in the URL (?view=list&year=2024) so links can point
   // at either. /buildings/ redirects to ?view=list.
   var params = new URLSearchParams(window.location.search);
-  var viewButtons = Array.prototype.slice.call(document.querySelectorAll(".view-toggle button"));
+  var viewButtons = Array.prototype.slice.call(
+    document.querySelectorAll(".view-toggle button"),
+  );
 
   function syncURL() {
     var q = new URLSearchParams(window.location.search);
-    if (params.get("view") === "list") q.set("view", "list"); else q.delete("view");
+    if (params.get("view") === "list") q.set("view", "list");
+    else q.delete("view");
     q.set("year", select.value);
     history.replaceState(null, "", "?" + q.toString());
   }
 
   function setView(view) {
     params.set("view", view);
-    viewButtons.forEach(function (b) { b.setAttribute("aria-checked", String(b.dataset.view === view)); });
+    viewButtons.forEach(function (b) {
+      b.setAttribute("aria-checked", String(b.dataset.view === view));
+    });
     document.getElementById("map-view").hidden = view !== "map";
     document.getElementById("list-view").hidden = view !== "list";
     if (view === "map") map.resize(); // the map was sized while hidden
   }
 
   viewButtons.forEach(function (b) {
-    b.addEventListener("click", function () { setView(b.dataset.view); syncURL(); });
+    b.addEventListener("click", function () {
+      setView(b.dataset.view);
+      syncURL();
+    });
   });
-  if (params.get("year") && YEARS.indexOf(params.get("year")) !== -1) select.value = params.get("year");
+  if (params.get("year") && YEARS.indexOf(params.get("year")) !== -1)
+    select.value = params.get("year");
   setView(params.get("view") === "list" ? "list" : "map");
 
-  select.addEventListener("change", function () { setYear(select.value); syncURL(); });
-  filterSelects.forEach(function (s) { s.addEventListener("change", updateMap); });
-  document.getElementById("clear-filters").addEventListener("click", function () {
-    filterSelects.forEach(function (s) { s.value = ""; });
-    updateMap();
+  select.addEventListener("change", function () {
+    setYear(select.value);
+    syncURL();
   });
+  filterSelects.forEach(function (s) {
+    s.addEventListener("change", updateMap);
+  });
+  document
+    .getElementById("clear-filters")
+    .addEventListener("click", function () {
+      filterSelects.forEach(function (s) {
+        s.value = "";
+      });
+      updateMap();
+    });
 
-  var mapReady = new Promise(function (resolve) { map.on("load", function () { addLayers(); resolve(); }); });
+  var mapReady = new Promise(function (resolve) {
+    map.on("load", function () {
+      addLayers();
+      resolve();
+    });
+  });
   var dataReady = loadAll();
-  dataReady.then(function () { indexFloorArea(); renderChart(select.value); });
-  Promise.all([mapReady, dataReady]).then(function () { setYear(select.value); });
+  dataReady.then(function () {
+    indexFloorArea();
+    renderChart(select.value);
+  });
+  Promise.all([mapReady, dataReady]).then(function () {
+    setYear(select.value);
+  });
 })();

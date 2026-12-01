@@ -88,9 +88,13 @@
       container: mapEl,
       style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
       bounds: bounds,
-      fitBoundsOptions: { padding: 60, maxZoom: 18 }
+      fitBoundsOptions: { padding: 60, maxZoom: 18 },
+      scrollZoom: false // page scrolls past the map; zoom with the +/- buttons
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    // The grid column can settle after the map starts (stylesheets, fonts), so keep
+    // the canvas sized to its box.
+    if (window.ResizeObserver) new ResizeObserver(function () { map.resize(); }).observe(mapEl);
     map.on("load", function () {
       if (parcel) {
         // With a footprint, the parcel is context only: a dashed grey outline.
@@ -179,7 +183,7 @@
     }
 
     var tip = document.createElement("div");
-    tip.className = "tooltip";
+    tip.className = "chart-tooltip";
     tip.hidden = true;
 
     // Reference line (e.g. national median): grey, dashed, behind the data. Joins
@@ -254,13 +258,13 @@
       g.addEventListener("mouseleave", function () { tip.hidden = true; hover.setAttribute("visibility", "hidden"); });
       svg.appendChild(g);
     });
-    if (ref.some(function (v) { return v !== null; })) {
-      var legend = document.createElement("p");
-      legend.className = "chart-legend";
-      legend.innerHTML = '<span class="legend-line legend-line-data"></span>This building ' +
-        '<span class="legend-line legend-line-ref"></span>' + opts.reference.label;
-      chart.appendChild(legend);
-    }
+    // Legend: this building always; the reference line only where it's drawn.
+    var legend = document.createElement("p");
+    legend.className = "chart-legend";
+    legend.innerHTML = '<span class="legend-line legend-line-data"></span>This building' +
+      (ref.some(function (v) { return v !== null; })
+        ? ' <span class="legend-line legend-line-ref"></span>' + opts.reference.label : "");
+    chart.appendChild(legend);
     chart.appendChild(svg);
     chart.appendChild(tip);
   }
@@ -338,7 +342,6 @@
       ["Floor area (estimated from footprint)", any._est_sf ? fmt(any._est_sf) + " ft²" : ""],
       ["Residential units", (function (u) { return u === null ? "" : fmt(u); })(num(latest(rows, "Multifamily Housing - Total Number of Residential Living Units")))],
       ["Parcel PINs", pins.map(formatPin).join(", ")],
-      ["Years reported", reportedYears.length ? reportedYears.join(", ") : "None"],
       ["Oak Park Feature ID", any._unlisted ? "" : id]
     ];
     document.getElementById("building-details").innerHTML = details

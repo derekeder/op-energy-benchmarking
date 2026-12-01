@@ -2,6 +2,6 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .sass-cache/
-vendor/
+/vendor/
 .DS_Store
 __pycache__/

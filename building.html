@@ -7,49 +7,58 @@ scripts:
   - /assets/js/data.js
   - /assets/js/building.js
 ---
-<main class="page">
-  <header class="page-header">
-    <nav class="nav"><a href="{{ '/' | relative_url }}">Map</a> · <a href="{{ '/?view=list' | relative_url }}">Building list</a></nav>
-    <h1 id="building-title">Loading…</h1>
-    <p class="building-subtitle" id="building-subtitle"></p>
+<main class="container-lg py-4">
+  <header class="mb-3">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Map</a></li>
+        <li class="breadcrumb-item"><a href="{{ '/?view=list' | relative_url }}">Building list</a></li>
+      </ol>
+    </nav>
+    <h1 class="h3 mb-1" id="building-title">Loading…</h1>
+    <p class="text-body-secondary mb-2" id="building-subtitle"></p>
     <p class="building-status" id="building-status"></p>
   </header>
 
-  <div class="building-top">
-    <div id="building-map" class="building-map" aria-label="Map of this building's parcel"></div>
-    <section class="building-details">
-      <h2>Details</h2>
+  <div class="row g-4 mb-4 building-top">
+    <div class="col-lg-7">
+      <div id="building-map" class="building-map" aria-label="Map of this building's parcel"></div>
+    </div>
+    <section class="col-lg-5 building-details">
+      <h2 class="h5">Details</h2>
       <dl id="building-details"></dl>
     </section>
   </div>
 
-  <div class="trend-charts" id="trend-charts">
-    <section class="building-ghg" id="ghg-section" hidden>
-      <h2>GHG emissions by year</h2>
+  <div class="row g-4 mb-4" id="trend-charts">
+    <section class="col-md-6 building-chart" id="ghg-section" hidden>
+      <h2 class="h5">GHG emissions by year</h2>
       <p class="hint">Total greenhouse gas emissions, metric tons CO2e</p>
-      <div class="chart ghg-chart" id="ghg-chart" role="img" aria-label="Total GHG emissions by year"></div>
+      <div class="chart" id="ghg-chart" role="img" aria-label="Total GHG emissions by year"></div>
     </section>
-    <section class="building-ghg" id="eui-section" hidden>
-      <h2>Site EUI by year</h2>
-      <p class="hint">Weather-normalized site energy use intensity, kBtu per ft². The dashed line, where shown, is the U.S. national median site EUI for the building’s property type, from ENERGY STAR Portfolio Manager’s reference table.</p>
-      <div class="chart ghg-chart" id="eui-chart" role="img" aria-label="Weather-normalized site EUI by year"></div>
+    <section class="col-md-6 building-chart" id="eui-section" hidden>
+      <h2 class="h5">Site EUI by year</h2>
+      <p class="hint">Weather-normalized site energy use intensity, kBtu per ft².</p>
+      <div class="chart" id="eui-chart" role="img" aria-label="Weather-normalized site EUI by year"></div>
     </section>
   </div>
 
   <section class="building-years">
-    <h2>Reported data by year</h2>
-    <div class="table-scroll">
-      <table class="years-table" id="years-table">
-        <thead></thead>
+    <h2 class="h5">Reported data by year</h2>
+    <div class="table-responsive table-scroll">
+      <table class="table table-sm mb-0 years-table" id="years-table">
+        <thead class="table-light"></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint" id="years-note"></p>
+    <p class="hint mt-2" id="years-note"></p>
   </section>
 
   <footer class="sources">
     <a href="https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking">Village benchmarking policy</a>
     ·
     <a href="https://oakpark-il.beam-portal.org/map/15/properties/">Data source (BEAM)</a>
+   <br />
+   Website by <a href='https://derekeder.com'>Derek Eder</a> with help from Claude
   </footer>
 </main>
