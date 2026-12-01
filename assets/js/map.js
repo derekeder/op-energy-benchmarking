@@ -44,6 +44,7 @@
   var parcels = null;   // GeoJSON FeatureCollection, if available
   var footprints = {};  // { key: footprint geometry }
   var hidden = {};      // { key: true } for buildings left off the map
+  var parcelShaped = {}; // { key: true } where the "footprint" is combined parcels
   var geocoded = {};    // { address: [lng, lat] }
 
   // ---------- helpers ----------
@@ -91,6 +92,8 @@
         d.features.forEach(function (f) {
           if (f.properties.hidden) hidden[f.properties.key] = true;
           else footprints[f.properties.key] = f.geometry;
+          // Combined parcels for a building with several addresses and no footprint.
+          if (f.properties.parcel) parcelShaped[f.properties.key] = true;
         });
       })
       .catch(function () {});
@@ -210,7 +213,7 @@
         var props = properties(row);
         // Parcels draw above footprints: a building whose parcel sits inside another
         // building's footprint (see scripts/match_footprints.py) stays visible.
-        props.onTop = footprints[key] ? 0 : 1;
+        props.onTop = footprints[key] && !parcelShaped[key] ? 0 : 1;
         features.push({ type: "Feature", geometry: geom, properties: props });
       }
     });

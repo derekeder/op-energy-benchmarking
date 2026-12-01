@@ -56,6 +56,10 @@ One building per footprint
   list), since its parcel lies under the other building's shape. Addresses that share an Oak Park
   Feature ID in any year are the same building and can share a footprint.
 
+One shape per building
+  A building listed under different addresses in different years gets the same
+  shape at every address: all the footprints found at any of its addresses.
+
 Overrides in data/footprint_overrides.csv replace all of the above for their building.
 
 Parcels with no footprint get no feature, and the site falls back to the parcel shape.
@@ -74,6 +78,8 @@ from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from shapely.validation import make_valid
+
+import address_fixes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -101,6 +107,10 @@ DEFAULT_FLOORS = 2       # when the footprint has no height
 LAT0 = 41.887
 MX = 111320 * math.cos(math.radians(LAT0))
 MY = 110540
+
+
+def year_of(path):
+    return os.path.basename(path)[len("op-benchmarking-"):-len(".csv")]
 
 
 def area(geom):
@@ -164,7 +174,7 @@ def floor_areas():
     for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
         with open(path, encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
-                address = r["CPL Property Address"].strip()
+                address = address_fixes.address(r, year_of(path))
                 try:
                     gfa = float(r["Property GFA - Self-Reported (ft²)"])
                 except ValueError:
@@ -191,7 +201,7 @@ def buildings():
     for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
         with open(path, encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
-                address = r["CPL Property Address"].strip()
+                address = address_fixes.address(r, year_of(path))
                 if address:
                     parent[find("addr:" + address)] = find("id:" + r["Oak Park Feature ID"])
     return lambda key: find("addr:" + key) if "addr:" + key in parent else "key:" + key
@@ -204,7 +214,7 @@ def reporters():
         with open(path, encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
                 if r["Total GHG Emissions (Metric Tons CO2e)"].strip():
-                    out.add(r["CPL Property Address"].strip())
+                    out.add(address_fixes.address(r, year_of(path)))
     return out
 
 
@@ -291,7 +301,7 @@ def main():
     claimed = {fp["id"] for fps in overrides.values() if fps for fp in fps}
     sizes = floor_areas()
     building_of = buildings()
-    out, missing, too_small, seen, matched = [], [], [], set(), {}
+    out, missing, too_small, seen, matched, kinds, parcel_geoms = [], [], [], set(), {}, {}, {}
     for path, kind, key_prop in [(PARCELS, "listed", "address"), (UNLISTED, "unlisted", "id")]:
         with open(path) as f:
             for parcel in json.load(f)["features"]:
@@ -299,6 +309,8 @@ def main():
                     continue
                 key = parcel["properties"][key_prop]
                 seen.add(key)
+                kinds[key] = kind
+                parcel_geoms[key] = make_valid(shape(parcel["geometry"]))
                 if key in overrides:
                     if overrides[key] is None:
                         out.append(hidden(key, kind))
@@ -314,13 +326,35 @@ def main():
                 else:
                     missing.append((kind, key))
     reported = reporters()
+    reported_buildings = {building_of(k) for k in reported}
     assigned = assign(matched, building_of, sizes, reported)
-    for key, (kind, pieces, parcel) in matched.items():
+    # One shape per building in every year: each address of a building gets every
+    # footprint found at any of its addresses (including overrides), so the shape
+    # doesn't change when the export lists the building under another address.
+    union = {}
+    for key in seen:
+        own = matched[key][1] if key in matched else [piece(fp) for fp in overrides.get(key) or []]
+        pieces = union.setdefault(building_of(key), [])
+        pieces += [pc for pc in own if pc[2] not in {q[2] for q in pieces}]
+    unified = 0
+    for key in sorted(seen - set(overrides)):
+        pieces = union[building_of(key)]
+        if key in matched and [pc[2] for pc in pieces] != [pc[2] for pc in matched[key][1]] or \
+                key not in matched and pieces:
+            unified += 1
         if pieces:
-            out.append(feature(key, kind, pieces))
-        elif building_of(key) not in {building_of(k) for k in reported}:
-            out.append(hidden(key, kind))
-        # else: no feature, so the site shows the parcel
+            out.append(feature(key, kinds[key], pieces))
+        elif key in matched and building_of(key) not in reported_buildings:
+            out.append(hidden(key, kinds[key]))
+        else:
+            # No footprint at any address: the site shows the parcel. When the
+            # building's addresses matched different parcels, use all of them.
+            siblings = [k for k in seen if building_of(k) == building_of(key)]
+            geoms = {parcel_geoms[k].wkb: parcel_geoms[k] for k in siblings}
+            if len(geoms) > 1:
+                f = feature(key, kinds[key], [(g, area(g), None, None, None) for g in geoms.values()])
+                f["properties"] = {"key": key, "kind": kinds[key], "parcel": True}
+                out.append(f)
     # Overrides for buildings with no parcel match.
     for key, fps in overrides.items():
         if key not in seen and fps is None:
@@ -348,6 +382,7 @@ def main():
     print("%d hidden; %d parcel matches with footprints (%d sharing one with another address of the same building), %d without, "
           "%d dropped by the size check, %d overrides" % (n_hidden, len(out) - n_hidden, len(shared), len(missing),
                                                           len(too_small), len(overrides)))
+    print("%d addresses given their building's footprints from its other addresses" % unified)
     print("%d footprints shared by different buildings, each given to one:" % len(assigned))
     for fp_id, winner, losers in sorted(assigned, key=lambda a: a[1]):
         print("  %s keeps %s; removed from %s%s" % (

@@ -66,7 +66,10 @@ window.OPData = (function () {
   var ID_FIXES = [
     // 2022: the garage's report (named "OPRF Garage", 90,900 ft²) was filed under
     // the high school's ID, at the school's address.
-    { year: "2022", from: "269818", to: "2621397", name: "OPRF Garage" }
+    { year: "2022", from: "269818", to: "2621397", name: "OPRF Garage", clearAddress: true },
+    // 2023-2025: Oak Park Pleasant Building was filed as "02622166", a typo of its
+    // 2022 ID. (Its address is fixed in data/address_fixes.csv.)
+    { from: "02622166", to: "2622166" }
   ];
 
   function num(v) {
@@ -89,13 +92,25 @@ window.OPData = (function () {
     });
   }
 
-  function buildYears(raw, years, unlisted) {
+  function buildYears(raw, years, unlisted, addressFixes) {
+    // Address fixes first: they're keyed by the export's Feature ID.
+    years.forEach(function (y) {
+      raw[y].forEach(function (row) {
+        var id = (row[COL.id] || "").trim();
+        var fix = addressFixes.filter(function (f) {
+          return f.feature_id === id && (!f.years.trim() || f.years.split(/\s+/).indexOf(y) !== -1);
+        }).sort(function (a, b) { return b.years.length - a.years.length; })[0];
+        if (fix) row[COL.address] = fix.address;
+      });
+    });
     ID_FIXES.forEach(function (fix) {
-      (raw[fix.year] || []).forEach(function (row) {
-        if ((row[COL.id] || "").trim() === fix.from && (row[COL.name] || "").trim() === fix.name) {
+      (fix.year ? [fix.year] : years).forEach(function (y) {
+        (raw[y] || []).forEach(function (row) {
+          if ((row[COL.id] || "").trim() !== fix.from) return;
+          if (fix.name && (row[COL.name] || "").trim() !== fix.name) return;
           row[COL.id] = fix.to;
-          row[COL.address] = "";
-        }
+          if (fix.clearAddress) row[COL.address] = "";
+        });
       });
     });
     var byId = {};   // id -> { year: row }
@@ -175,10 +190,11 @@ window.OPData = (function () {
         .then(function (lists) { return lists[0].concat(lists[1]); });
       cache = Promise.all(years.map(function (y) {
         return parseCSV(baseurl + "/data/op-benchmarking-" + y + ".csv");
-      }).concat([unlisted, parseCSV(baseurl + "/data/assessor_sizes.csv")])).then(function (lists) {
+      }).concat([unlisted, parseCSV(baseurl + "/data/assessor_sizes.csv"),
+                 parseCSV(baseurl + "/data/address_fixes.csv")])).then(function (lists) {
         var raw = {};
         years.forEach(function (y, i) { raw[y] = lists[i]; });
-        var rowsByYear = buildYears(raw, years, lists[years.length]);
+        var rowsByYear = buildYears(raw, years, lists[years.length], lists[years.length + 2] || []);
         // Assessor building area for listed buildings, by Feature ID.
         var sizes = {};
         lists[years.length + 1].forEach(function (r) {

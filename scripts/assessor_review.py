@@ -57,6 +57,8 @@ import re
 import urllib.parse
 import urllib.request
 
+import address_fixes
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 CACHE = os.path.join(DATA, "assessor")
@@ -205,6 +207,7 @@ def benchmarking_buildings():
                 fid = r[ID].strip()
                 if not fid:
                     continue
+                r[ADDR] = address_fixes.address(r, year)
                 b = buildings.setdefault(fid, {"names": [], "addresses": [], "max_gfa": None,
                                                "years_listed": [], "years_reported": []})
                 b["years_listed"].append(year)

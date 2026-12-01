@@ -246,6 +246,7 @@
       YEARS.forEach(function (y) {
         var address = (rows[y][COL.address] || "").trim();
         var fp = footprintsByKey[address];
+        if (fp && fp.properties.parcel) fp = null;  // combined parcels, drawn below
         polygonsOf(fp && fp.geometry).forEach(function (poly) {
           var k = JSON.stringify(poly[0][0]) + poly[0].length;
           if (!fpSeen[k]) { fpSeen[k] = true; fpPolys.push(poly); }

@@ -1,0 +1,9 @@
+feature_id,years,address,note
+02622166,,185 S OAK PARK AVE,"Oak Park Pleasant Building (185 S Oak Park); the export filed it at 171 S Oak Park, which is 2622167. The leading-zero ID is merged into 2622166 in assets/js/data.js"
+2622166,,185 S OAK PARK AVE,"Oak Park Pleasant Building (2022 row, address line 185 S Oak Park)"
+265101,,700 N AUSTIN BLVD,"8 Superior St (CPM Austin LLC); 2022-2024 exports filed it at 14 Superior, the address of 265099 (710-712 N Austin)"
+2622157,,6937 NORTH AVE,"6943 North Ave (R & R Properties); 2022-2024 exports filed it at 6945 North, shared with 2622158"
+2622158,,6949 NORTH AVE,"6947 North Ave (Chiva Nuth); 2022-2024 exports filed it at 6945 North, shared with 2622157"
+2622451,,931 LAKE ST,"Calvary Memorial Church (931 Lake St); 2022-2024 exports filed it at 930 North Blvd, the address of 2618163"
+2622347,2025,6315 NORTH AVE,"2025 export filed it at 6301 North, shared with 2622349"
+2622349,2025,6415 NORTH AVE,"2025 export filed it at 6301 North, shared with 2622347"

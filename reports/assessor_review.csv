@@ -67,7 +67,7 @@ not_on_list,,,6934 ROOSEVELT OAK PARK,1618326032 1618326033 1618326034,11367,com
 not_on_list,,,814 NORTH BLVD,1607129028,11330,residential: residential class 212,,,,,,2622161 Avenue Lake Condo Association (39 m),,yes
 not_on_list,,,1127 ERIE ST,1607110013,11214,condo: condominium (12 PINs),,,,,,264219 1130 Ontario Condos - Oak Park (67 m),,yes
 not_on_list,,,424 W WASHINGTON BLVD / 426 W WASHINGTON BLVD,1607417031,11208,condo: condominium (6 PINs),,,,,,2622319 Our Lady Immaculate Church (45 m),,yes
-not_on_list,,,137 S Oak Park,1607306016,11200,commercial: Retail - Multi Tenant,,,,,,2622166 171 S OAK PARK AVE (48 m),,yes
+not_on_list,,,137 S Oak Park,1607306016,11200,commercial: Retail - Multi Tenant,,,,,,2622167 Greenplan SOAK LLC (48 m),,yes
 not_on_list,,,319 N MARION ST / 321 N MARION ST / 323 N MARION ST,1607107024,11100,condo: condominium (9 PINs),,,,,,2618788 Maple & Erie Townhome Condo Association (76 m),,yes
 not_on_list,,,620 N EUCLID AVE,1606414005,11094,residential: residential class 206/209,,,,,,,,yes
 not_on_list,,,6603 NORTH OAK PARK,1606203006 1606203007 1606203008 1606203009,11000,commercial: Market (7 units),,,,,,,,yes
@@ -141,6 +141,7 @@ assessor_under_10k,2622585,Gymnastics Recreation Center,7 LAKE ST / 21 LAKE ST,1
 assessor_under_10k,2621669,OPRF Infant Welfare Society,28 MADISON ST,1608323017,4350,residential: residential class 212,13616,yes,,2022 2023 2024 2025,2022 2023 2024 2025,,,
 assessor_under_10k,2618162,The Excelsior House,938 NORTH BLVD,1607128032,4110,condo: condominium (25 PINs),33924,yes,,2022 2023 2024 2025,2023 2024,,,
 assessor_under_10k,26910169,Eleven33 (el255),1133 SOUTH BLVD,1607300004,3360,residential: residential class 211,458384,yes,,2022 2023 2024 2025,2023 2024,,,
+assessor_under_10k,2622158,,6949 NORTH AVE,1606103040,2875,commercial: Market (5 units),,yes,,2022 2024 2025,,,,
 assessor_under_10k,2615032,Iglesia Fuente de Agua Viva,1037 S KENILWORTH AVE / 1045 S KENILWORTH AVE,1618313028 1618313029,2763,residential: residential class 206,16000,yes,,2022 2023 2024 2025,2025,,,
 assessor_under_10k,2621640,,942 PLEASANT ST / 932 PLEASANT ST,1607303016 1607304015 1607304018,2667,residential: residential class 211,,yes,,2022 2023 2024 2025,,,,
 assessor_under_10k,262618,124,120 WASHINGTON BLVD / 124 WASHINGTON BLVD,1608315027,2636,residential: residential class 206,26456,yes,,2022 2023 2024 2025,2023 2024 2025,,,
@@ -207,6 +208,7 @@ no_assessor_size,2613646,Longfellow Elementary,715 HIGHLAND AVE / 715 S HIGHLAND
 no_assessor_size,2614976,Brooks Middle,325 S KENILWORTH AVE,1607318017,,,175700,yes,,2022 2023 2024 2025,2022 2023 2024 2025,,,
 no_assessor_size,2622322,John Hedges Administration Center,218 MADISON ST,1608320019,,,25000,yes,,2022 2023 2024 2025,2023 2024 2025,,,
 no_assessor_size,2618147,,949 LAKE ST,1607128034,,condo: condominium (26 PINs),,yes,,2022 2023 2024 2025,,,,
+no_assessor_size,2622451,,931 LAKE ST,1607128004,,,,yes,,2022 2023 2024 2025,,,,
 no_assessor_size,2622620,,920 LAKE ST / 924 LAKE ST,1607121037 1607128006,,,,yes,,2022 2023 2024 2025,,,,
 no_assessor_size,2615262,The Avenue Garage,720 NORTH BLVD,1607224025,,,161868,yes,,2022 2023 2024 2025,2022 2023 2024 2025,,,
 no_assessor_size,2621377,Main Fire Station,100 N EUCLID AVE,1607225093,,,10000,yes,,2022 2023 2024 2025,2022 2023 2024 2025,,,
