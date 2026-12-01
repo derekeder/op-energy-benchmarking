@@ -28,7 +28,12 @@ which only supports Jekyll 3.
 One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
 The workflow sets `baseurl` to the Pages path (`/op-energy-benchmarking`, or nothing on a
-custom domain), so keep `baseurl: ""` in `_config.yml` for local development.
+custom domain), so keep `baseurl: ""` in `_config.yml` for local development. It also sets `url`, so the link-preview
+tags (`og:image`, `og:url`) get the absolute URLs that social sites require.
+
+The favicon is `assets/images/favicon.svg`, with PNG copies (`favicon-32.png`,
+`apple-touch-icon.png`) for browsers that don't use SVG icons. The link-preview image,
+`assets/images/preview.png` (1200×630), is the title next to a screenshot of the 2024 map.
 
 ## Data
 
