@@ -18,6 +18,18 @@ Then open http://localhost:4000. The site rebuilds and live-reloads on file chan
 
 If you change the `Gemfile`, rebuild the image with `docker compose build`.
 
+## Deploying
+
+Every push to `main` builds the site and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`). It can also be run by hand from the repo's Actions tab.
+The workflow builds with Jekyll 4 itself rather than GitHub's built-in Pages build,
+which only supports Jekyll 3.
+
+One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+The workflow sets `baseurl` to the Pages path (`/op-energy-benchmarking`, or nothing on a
+custom domain), so keep `baseurl: ""` in `_config.yml` for local development.
+
 ## Data
 
 - `data/op-benchmarking-YYYY.csv`: yearly benchmarking exports from the BEAM portal. To add a year, drop in the CSV and add the year to `benchmarking_years` in `_config.yml`.
