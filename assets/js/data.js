@@ -77,9 +77,28 @@ window.OPData = (function () {
     return isNaN(n) ? null : n;
   }
 
-  // A building counts as reported only when it has a GHG emissions value.
+  // Reported data besides GHG: energy, water and score figures from Portfolio
+  // Manager (not property details like floor area or type).
+  var DATA_COLS = [
+    "Weather Normalized Site EUI (kBtu/ft²)",
+    "Electricity - Weather Normalized Site Electricity Intensity (Grid and Onsite Renewables) (kWh/ft²)",
+    "Natural Gas - Weather Normalized Site Natural Gas Intensity (therms/ft²)",
+    "% Difference from National Median Site EUI",
+    "ENERGY STAR Score",
+    "Water Use (All Water Sources) (kgal)",
+    "Water Use Intensity (All Water Sources) (gal/ft²)",
+    "Indoor Water Use (All Water Sources) (kgal)",
+    "Indoor Water Use Intensity (All Water Sources) (gal/ft²)",
+    "Water Score (Multifamily Only)"
+  ];
+
+  // A building counts as reported only when it has GHG emissions above zero and
+  // at least one other reported figure. The exports have a few rows with 0 t
+  // CO2e and nothing else filled in, which aren't real reports.
   function isReported(row) {
-    return num(row[COL.ghg]) !== null;
+    var ghg = num(row[COL.ghg]);
+    if (ghg === null || ghg <= 0) return false;
+    return DATA_COLS.some(function (c) { return num(row[c]) !== null; });
   }
 
   function parseCSV(url) {
@@ -92,7 +111,7 @@ window.OPData = (function () {
     });
   }
 
-  function buildYears(raw, years, unlisted, addressFixes) {
+  function buildYears(raw, years, unlisted, addressFixes, names) {
     // Address fixes first: they're keyed by the export's Feature ID.
     years.forEach(function (y) {
       raw[y].forEach(function (row) {
@@ -111,6 +130,18 @@ window.OPData = (function () {
           row[COL.id] = fix.to;
           if (fix.clearAddress) row[COL.address] = "";
         });
+      });
+    });
+    // Names and property types for buildings the exports leave blank
+    // (data/building_names.csv). Only fills blanks.
+    var infoById = {};
+    (names || []).forEach(function (n) { if (n.feature_id) infoById[n.feature_id.trim()] = n; });
+    years.forEach(function (y) {
+      raw[y].forEach(function (row) {
+        var info = infoById[(row[COL.id] || "").trim()];
+        if (!info) return;
+        if ((info.name || "").trim() && !(row[COL.name] || "").trim()) row[COL.name] = info.name.trim();
+        if ((info.type || "").trim() && !(row[COL.type] || "").trim()) row[COL.type] = info.type.trim();
       });
     });
     var byId = {};   // id -> { year: row }
@@ -177,6 +208,24 @@ window.OPData = (function () {
 
   var cache = null;
 
+  // Leave out hidden buildings (keyed like the map: Feature ID for unlisted
+  // buildings, address for listed ones) in every year, so they aren't counted as
+  // covered buildings that didn't report. A building that ever reported is kept.
+  function dropHidden(rowsByYear, years, hiddenKeys) {
+    var drop = {}, reported = {};
+    years.forEach(function (y) {
+      rowsByYear[y].forEach(function (r) {
+        var key = r._unlisted ? r[COL.id] : (r[COL.address] || "").trim();
+        if (hiddenKeys[key]) drop[r[COL.id]] = true;
+        if (isReported(r)) reported[r[COL.id]] = true;
+      });
+    });
+    years.forEach(function (y) {
+      rowsByYear[y] = rowsByYear[y].filter(function (r) { return !drop[r[COL.id]] || reported[r[COL.id]]; });
+    });
+    return rowsByYear;
+  }
+
   // Resolves to { year: [rows] } with every covered building in every year.
   function loadYears(baseurl, years) {
     if (!cache) {
@@ -188,13 +237,22 @@ window.OPData = (function () {
       };
       var unlisted = Promise.all([geojson("unlisted_buildings.geojson"), geojson("estimated_buildings.geojson")])
         .then(function (lists) { return lists[0].concat(lists[1]); });
+      // Buildings left off the map: part of another building's campus, or a
+      // duplicate record (scripts/match_footprints.py, data/footprint_overrides.csv).
+      var hidden = geojson("footprints.geojson").then(function (features) {
+        var keys = {};
+        features.forEach(function (f) { if (f.properties.hidden) keys[f.properties.key] = true; });
+        return keys;
+      });
       cache = Promise.all(years.map(function (y) {
         return parseCSV(baseurl + "/data/op-benchmarking-" + y + ".csv");
       }).concat([unlisted, parseCSV(baseurl + "/data/assessor_sizes.csv"),
-                 parseCSV(baseurl + "/data/address_fixes.csv")])).then(function (lists) {
+                 parseCSV(baseurl + "/data/address_fixes.csv"), hidden,
+                 parseCSV(baseurl + "/data/building_names.csv")])).then(function (lists) {
         var raw = {};
         years.forEach(function (y, i) { raw[y] = lists[i]; });
-        var rowsByYear = buildYears(raw, years, lists[years.length], lists[years.length + 2] || []);
+        var rowsByYear = buildYears(raw, years, lists[years.length], lists[years.length + 2] || [],
+                                    lists[years.length + 4] || []);
         // Assessor building area for listed buildings, by Feature ID.
         var sizes = {};
         lists[years.length + 1].forEach(function (r) {
@@ -206,7 +264,7 @@ window.OPData = (function () {
             if (!row._assessor_sf && sizes[row[COL.id]]) row._assessor_sf = sizes[row[COL.id]];
           });
         });
-        return rowsByYear;
+        return dropHidden(rowsByYear, years, lists[years.length + 3] || {});
       });
     }
     return cache;
@@ -249,6 +307,66 @@ window.OPData = (function () {
     };
   }
 
+  // Building type for tables and the type filter: the self-selected ENERGY STAR
+  // Portfolio Manager type, else the unlisted building's Assessor or OpenStreetMap
+  // description mapped onto those same types. "" when unknown.
+  var DESC_TYPES = [
+    [/condominium|^market\b|apartments|residential class 211/i, "Multifamily Housing"],
+    [/residential class 212|retail\/office/i, "Mixed Use Property"],
+    [/church/i, "Worship Facility"],
+    [/school/i, "K-12 School"],
+    [/parking/i, "Parking"],
+    [/post.office/i, "Other - Public Services"],
+    [/library/i, "Library"],
+    [/medicaloffice|medical office/i, "Medical Office"],
+    [/office/i, "Office"],
+    [/supermarket/i, "Supermarket/Grocery Store"],
+    [/retail/i, "Retail Store"]
+  ];
+  function typeLabel(row) {
+    var t = (row[COL.type] || "").trim();
+    if (t) return t;
+    var desc = (row._assessor_desc || "").replace(/^(commercial|condo|residential):\s*/i, "");
+    for (var i = 0; i < DESC_TYPES.length; i++) {
+      if (DESC_TYPES[i][0].test(desc)) return DESC_TYPES[i][1];
+    }
+    return "";
+  }
+
+  // Fill a building-type <select> with the types in rows (sorted, with counts),
+  // keeping the current choice. "" = all types; "none" = no type listed.
+  function fillTypeSelect(select, rows) {
+    var counts = {}, none = 0;
+    rows.forEach(function (r) {
+      var t = typeLabel(r);
+      if (t) counts[t] = (counts[t] || 0) + 1; else none++;
+    });
+    var keep = select.value || select.dataset.initial || "";
+    var opts = ['<option value="">All types</option>'].concat(Object.keys(counts).sort().map(function (t) {
+      return '<option value="' + t.replace(/"/g, "&quot;") + '">' + t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + " (" + counts[t] + ")</option>";
+    }));
+    if (none) opts.push('<option value="none">No type listed (' + none + ")</option>");
+    select.innerHTML = opts.join("");
+    select.value = keep;
+    if (select.value !== keep) select.value = "";
+    delete select.dataset.initial;
+  }
+  // Text search across a building's name, addresses, owner, data administrator,
+  // type and Feature ID. Every word in q has to appear somewhere.
+  function matchesSearch(row, q) {
+    var words = (q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    var text = [row[COL.name], row[COL.address], row[COL.address1], row[COL.owner],
+      row["Property Data Administrator"], typeLabel(row), row[COL.id]].join(" ").toLowerCase();
+    return words.every(function (w) { return text.indexOf(w) !== -1; });
+  }
+
+  function matchesType(row, value) {
+    if (!value) return true;
+    var t = typeLabel(row);
+    return value === "none" ? !t : t === value;
+  }
+
   // Link to a building's detail page.
   function buildingUrl(baseurl, id) {
     return (baseurl || "") + "/building/?id=" + encodeURIComponent(id);
@@ -271,5 +389,5 @@ window.OPData = (function () {
     return expr;
   }
 
-  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, parseCSV: parseCSV, loadYears: loadYears };
+  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, parseCSV: parseCSV, loadYears: loadYears };
 })();

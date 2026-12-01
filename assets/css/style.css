@@ -72,9 +72,19 @@
 .sources { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
 .sources a { color: var(--text-secondary); }
 
+/* ---------- site navbar (_includes/navbar.html) ---------- */
+.site-navbar { background: #fdf5e4; border-bottom: 1px solid #efe0bf; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* a pale tint of the "Under 50" tan */
+.site-navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; color: var(--text-primary); }
+.site-navbar .nav-link { --bs-navbar-color: var(--text-secondary); --bs-navbar-hover-color: var(--text-primary); --bs-navbar-active-color: var(--text-primary); }
+.site-navbar .navbar-toggler { border-color: rgba(11, 11, 11, 0.25); }
+.site-navbar .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
 /* ---------- map page: sidebar + map/list ---------- */
+/* The map page fills the window: navbar on top, the app below it. */
 html, body { height: 100%; }
-.app { display: flex; height: 100%; }
+.app-page { display: flex; flex-direction: column; }
+.app-page .site-navbar { flex: none; }
+.app { display: flex; flex: 1; min-height: 0; }
 
 .sidebar {
   width: var(--sidebar-width);
@@ -101,14 +111,6 @@ html, body { height: 100%; }
 .map-wrap { flex: 1; min-width: 0; position: relative; }
 #map { position: absolute; inset: 0; }
 
-.view-toggle { position: absolute; top: 12px; left: 12px; z-index: 5; background: #fff; border-radius: var(--bs-border-radius); }
-.view-toggle .btn {
-  --bs-btn-bg: #fff; --bs-btn-border-color: var(--border);
-  --bs-btn-hover-bg: #f4f3f0; --bs-btn-hover-border-color: var(--border);
-  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--text-primary); --bs-btn-active-border-color: var(--text-primary);
-  padding-left: 1rem; padding-right: 1rem;
-}
-
 .map-key { position: absolute; left: 12px; bottom: 28px; z-index: 1; width: 220px; --bs-card-bg: rgba(255, 255, 255, 0.95); }
 .map-key .card-body { padding: 10px 12px; }
 .map-key h2 { font-size: 0.85rem; }
@@ -126,22 +128,16 @@ html, body { height: 100%; }
 .popup th { color: var(--text-secondary); font-weight: 400; white-space: nowrap; padding-left: 0; }
 .popup td { font-variant-numeric: tabular-nums; padding-right: 0; }
 .popup tr:last-child > * { border-bottom: 0; }
-.popup-link { margin: 10px 0 0; font-size: 0.85rem; }
+.popup .popup-address { color: var(--text-secondary); margin-bottom: 2px; }
+.popup .popup-link { margin-bottom: 6px; }
 
-/* List view: search and notes stay put; only the table scrolls, so its header sticks. */
-.list-view { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 60px 20px 20px; }
-.list-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin: 0 0 8px; }
-.list-controls .form-control { width: 280px; max-width: 100%; }
-.list-controls .hint { margin: 0 0 8px; }
-.list-view .list-note { max-width: 70ch; margin: 0 0 12px; }
-.list-view .table-scroll { flex: 1; min-height: 0; overflow: auto; }
 
 @media (max-width: 720px) {
-  .app { flex-direction: column; height: auto; }
+  .app-page { display: block; height: auto; }
+  .app { flex-direction: column; }
   .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
   .main { display: block; }
   .map-wrap { height: 70vh; flex: none; }
-  .list-view { display: block; padding: 60px 16px 24px; }
   .map-key { width: 180px; left: 8px; bottom: 24px; }
   .map-key .card-body { padding: 8px 10px; }
 }
@@ -170,23 +166,6 @@ html, body { height: 100%; }
 .table-light { --bs-table-bg: #f4f3f0; --bs-table-color: var(--text-secondary); }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.buildings-table th { position: sticky; top: 0; font-size: 0.8rem; font-weight: 600; white-space: nowrap; z-index: 1; }
-.buildings-table td { vertical-align: top; }
-.buildings-table td a { color: inherit; }
-.buildings-table .rank { color: var(--text-muted); }
-.buildings-table .ghg { font-weight: 600; }
-.buildings-table .muted { color: var(--text-secondary); font-size: 0.8rem; }
-.buildings-table tr.missing td { color: var(--text-muted); }
-.buildings-table .not-reported { font-style: italic; }
-.buildings-table th button {
-  font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 4px; text-align: inherit;
-}
-.buildings-table th button::after { content: "↕"; color: var(--text-muted); font-size: 0.75rem; opacity: 0.6; }
-.buildings-table th[aria-sort="ascending"] button::after { content: "▲"; opacity: 1; color: var(--text-primary); }
-.buildings-table th[aria-sort="descending"] button::after { content: "▼"; opacity: 1; color: var(--text-primary); }
-.buildings-table th[aria-sort] { --bs-table-color: var(--text-primary); }
-.buildings-table th button:hover { color: var(--text-primary); }
 
 .years-table thead th { font-size: 0.8rem; }
 .years-table th, .years-table td { padding: 7px 10px; vertical-align: top; }
@@ -194,8 +173,44 @@ html, body { height: 100%; }
 .years-table .text { text-align: right; }
 .years-table .empty { color: var(--text-muted); }
 
+/* ---------- emissions ranking pages (highest, lowest) ---------- */
+.page-lede { max-width: 70ch; }
+.emissions-table td { vertical-align: middle; }
+.emissions-table td a { color: inherit; }
+.emissions-table .rank { color: var(--text-muted); }
+.emissions-table .muted { color: var(--text-secondary); font-size: 0.8rem; }
+.emissions-table .bar-col { width: 24%; min-width: 140px; }
+.bar-cell { display: flex; align-items: center; gap: 8px; }
+.bar-cell .bar-track { flex: 1; min-width: 0; }
+.bar-cell .bar { display: block; height: 12px; border-radius: 0 4px 4px 0; }
+.bar-cell .bar-value { flex: none; min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.emissions-table .years-col { white-space: nowrap; }
+.type-select { min-width: 220px; }
+.table-search { width: 260px; max-width: 100%; }
+.emissions-table td.type-col { color: var(--text-secondary); font-size: 0.85rem; }
+.year-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.year-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--reported); }
+.year-dot.off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--missing); }
+.year-count { margin-left: 6px; color: var(--text-secondary); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.flagged-list { font-size: 0.9rem; padding-left: 1.2rem; }
+/* Phones: years as a count only and no bars (numbers only), so the table fits. */
+@media (max-width: 576px) {
+  .year-dots { display: none; }
+  .year-count { margin-left: 0; }
+  .emissions-table th.years-col { white-space: normal; width: 4.5em; }
+  .emissions-table .bar-col { min-width: 0; width: auto; }
+  .bar-cell .bar-track { display: none; }
+  .bar-cell { justify-content: flex-end; }
+  .bar-cell .bar-value { min-width: 0; }
+  .emissions-table th.bar-col { text-align: right; }
+}
+.flagged-list a { color: inherit; }
+.flagged-list .muted { color: var(--text-secondary); }
+
+/* ---------- never reported page (shares the emissions table styles) ---------- */
+.never-table .owner { color: var(--text-secondary); font-size: 0.85rem; }
+
 /* ---------- building detail page ---------- */
-.breadcrumb { --bs-breadcrumb-divider-color: var(--text-muted); --bs-breadcrumb-item-active-color: var(--text-primary); }
 .building-status { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 8px; max-width: 75ch; }
 .badge { border-radius: var(--bs-border-radius-pill); font-size: 0.78rem; font-weight: 600; }
 .badge.reported { background: #fbe9d7; color: var(--reported-dark); }

@@ -190,11 +190,29 @@
 
   // ---------- map ----------
 
+  // Map position from the URL: ?map=zoom/lat/lng[/bearing[/pitch]], as MapLibre's
+  // own hash option writes it. Falls back to the whole village.
+  function viewFromURL() {
+    var parts = (new URLSearchParams(window.location.search).get("map") || "")
+      .split("/")
+      .map(Number);
+    if (parts.length < 3 || parts.slice(0, 3).some(isNaN)) return null;
+    return {
+      zoom: parts[0],
+      center: [parts[2], parts[1]],
+      bearing: parts[3] || 0,
+      pitch: parts[4] || 0,
+    };
+  }
+  var startView = viewFromURL() || { center: [-87.7845, 41.885], zoom: 13.5 };
+
   var map = new maplibregl.Map({
     container: "map",
     style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    center: [-87.7845, 41.885],
-    zoom: 13.5,
+    center: startView.center,
+    zoom: startView.zoom,
+    bearing: startView.bearing || 0,
+    pitch: startView.pitch || 0,
   });
   map.addControl(new maplibregl.NavigationControl(), "top-right");
 
@@ -211,6 +229,8 @@
       ghgValue: num(row[COL.ghg]) || 0,
       score: score === null ? -1 : score,
       reported: isReported(row),
+      // Filed something that doesn't meet the reporting rule (OPData.isReported).
+      incomplete: !isReported(row) && num(row[COL.ghg]) !== null,
       listed: row._listed !== false,
       unlisted: !!row._unlisted,
       assessorSf: row._assessor_sf || 0,
@@ -250,19 +270,26 @@
     return { type: "FeatureCollection", features: features };
   }
 
+  // Title, then the address (when the title is a name), then the details link,
+  // then a two-column table; empty values show a dash.
   function popupHTML(p) {
-    return popupBody(p).replace(
-      /<\/div>$/,
+    var title = esc(p.name || p.address || "Property");
+    return (
+      '<div class="popup"><h3>' +
+      title +
+      "</h3>" +
+      (p.name && p.address
+        ? '<p class="popup-address">' + esc(p.address) + "</p>"
+        : "") +
       '<p class="popup-link"><a href="' +
-        OPData.buildingUrl(baseurl, p.id) +
-        '">View building details \u2192</a></p></div>',
+      OPData.buildingUrl(baseurl, p.id) +
+      '">View building details \u2192</a></p>' +
+      popupTable(p) +
+      "</div>"
     );
   }
 
-  // Every popup is a title plus a two-column table; empty values show a dash.
-  function popupBody(p) {
-    var title = esc(p.name || p.address || "Property");
-    var address = ["Address", p.name ? p.address : ""];
+  function popupTable(p) {
     // Values arrive as CSV strings ("19512.0"); show them with separators.
     function n(v, digits) {
       var x = parseFloat(v);
@@ -273,7 +300,6 @@
     var fields;
     if (p.estimated) {
       fields = [
-        address,
         [
           "Status",
           "Not on the Village\u2019s list; no Assessor size (usually tax-exempt)",
@@ -286,7 +312,6 @@
       ];
     } else if (p.unlisted) {
       fields = [
-        address,
         ["Status", "Not on the Village\u2019s list"],
         ["Assessor class", p.assessorDesc],
         [
@@ -296,11 +321,12 @@
       ];
     } else if (!p.reported) {
       fields = [
-        address,
         [
           "Status",
-          "Did not report this year" +
-            (p.listed ? "" : " (missing from this year\u2019s list)"),
+          p.incomplete
+            ? "Incomplete report this year (no emissions, or no other energy or water data)"
+            : "Did not report this year" +
+              (p.listed ? "" : " (missing from this year\u2019s list)"),
         ],
         ["Type", p.type],
         ["Floor area (ft²)", n(p.gfa)],
@@ -309,18 +335,14 @@
       });
     } else {
       fields = [
-        address,
         ["Type", p.type],
         ["Floor area (ft²)", n(p.gfa)],
-        ["Site EUI (kBtu/ft²)", n(p.eui, 1)],
-        ["ENERGY STAR score", p.score >= 0 ? p.score : ""],
         ["GHG (t CO2e)", n(p.ghg, 1)],
+        ["Site EUI (kBtu/ft²)", n(p.eui, 1)],
+        ["ENERGY STAR score", p.score >= 0 ? p.score + " / 100" : ""],
       ];
     }
     var rows = fields
-      .filter(function (f) {
-        return f[0] !== "Address" || f[1];
-      })
       .map(function (f) {
         var v =
           f[1] !== "" && f[1] !== null && f[1] !== undefined
@@ -330,11 +352,7 @@
       })
       .join("");
     return (
-      '<div class="popup"><h3>' +
-      title +
-      '</h3><table class="table table-sm mb-0"><tbody>' +
-      rows +
-      "</tbody></table></div>"
+      '<table class="table table-sm mb-0"><tbody>' + rows + "</tbody></table>"
     );
   }
 
@@ -705,6 +723,7 @@
         return s.value;
       })
       .map(function (s) {
+        if (s.dataset.type) return { type: s.value };
         var f = { col: s.dataset.col, size: !!s.dataset.size };
         if (s.value === "none") {
           f.none = true;
@@ -719,10 +738,11 @@
 
   function matches(row, filters, year) {
     var needsReport = filters.some(function (f) {
-      return !f.size;
+      return !f.size && !f.type;
     });
     if (needsReport && !isReported(row)) return false;
     return filters.every(function (f) {
+      if (f.type) return OPData.matchesType(row, f.type);
       var v = f.size ? floorArea(row, year) : num(row[f.col]);
       if (f.none) return v === null;
       return v !== null && v >= f.min && (f.max === null || v < f.max);
@@ -740,10 +760,9 @@
     filterHint.hidden = !filters.length;
     document.getElementById("filter-hint-text").hidden = !filters.some(
       function (f) {
-        return !f.size;
+        return !f.size && !f.type;
       },
     );
-    OPList.render(year, rowsByYear[year] || [], rows, filters.length > 0);
     var unmapped =
       rows.filter(function (r) {
         return !hidden[r._unlisted ? r[COL.id] : (r[COL.address] || "").trim()];
@@ -759,56 +778,81 @@
         : "");
   }
 
+  // Building type options count the year's covered buildings (filled once data loads).
+  var typeFilter = document.getElementById("filter-type");
   function setYear(year) {
     select.value = year;
+    OPData.fillTypeSelect(typeFilter, rowsByYear[year] || []);
     renderChart(year);
     updateMap();
   }
 
   // ---------- map / list toggle ----------
 
-  // The view and year live in the URL (?view=list&year=2024) so links can point
-  // at either. /buildings/ redirects to ?view=list.
+  // The view, year, filters and map position live in the URL
+  // (?year=2024&size=25000-50000&ghg=100-250&eui=0-50&type=Office&map=15/41.88/-87.79)
+  // so a link opens the same view.
   var params = new URLSearchParams(window.location.search);
-  var viewButtons = Array.prototype.slice.call(
-    document.querySelectorAll(".view-toggle button"),
-  );
+  // URL parameter for each filter <select>, by id.
+  var FILTER_PARAMS = {
+    "filter-size": "size",
+    "filter-ghg": "ghg",
+    "filter-eui": "eui",
+    "filter-type": "type",
+  };
 
   function syncURL() {
     var q = new URLSearchParams(window.location.search);
-    if (params.get("view") === "list") q.set("view", "list");
-    else q.delete("view");
+    q.delete("view"); // the old list view (?view=list) is gone
+    q.delete("q");
     q.set("year", select.value);
-    history.replaceState(null, "", "?" + q.toString());
+    filterSelects.forEach(function (s) {
+      var key = FILTER_PARAMS[s.id];
+      if (s.value) q.set(key, s.value);
+      else q.delete(key);
+    });
+    q.set("map", mapPosition());
+    // Keep "/" readable in the map value rather than %2F.
+    history.replaceState(null, "", "?" + q.toString().replace(/%2F/g, "/"));
   }
 
-  function setView(view) {
-    params.set("view", view);
-    viewButtons.forEach(function (b) {
-      b.setAttribute("aria-checked", String(b.dataset.view === view));
-    });
-    document.getElementById("map-view").hidden = view !== "map";
-    document.getElementById("list-view").hidden = view !== "list";
-    if (view === "map") map.resize(); // the map was sized while hidden
+  function mapPosition() {
+    var c = map.getCenter(),
+      parts = [+map.getZoom().toFixed(2), +c.lat.toFixed(5), +c.lng.toFixed(5)];
+    var bearing = +map.getBearing().toFixed(1),
+      pitch = +map.getPitch().toFixed(0);
+    if (bearing || pitch) parts.push(bearing);
+    if (pitch) parts.push(pitch);
+    return parts.join("/");
   }
 
-  viewButtons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      setView(b.dataset.view);
-      syncURL();
-    });
-  });
   if (params.get("year") && YEARS.indexOf(params.get("year")) !== -1)
     select.value = params.get("year");
-  setView(params.get("view") === "list" ? "list" : "map");
+  // The type filter's options come with the data, so hold its value until then.
+  typeFilter.dataset.initial = params.get("type") || "";
+  // Only take a filter value that's one of the select's options.
+  filterSelects.forEach(function (s) {
+    var v = params.get(FILTER_PARAMS[s.id]);
+    if (
+      v &&
+      Array.prototype.some.call(s.options, function (o) {
+        return o.value === v;
+      })
+    )
+      s.value = v;
+  });
 
   select.addEventListener("change", function () {
     setYear(select.value);
     syncURL();
   });
   filterSelects.forEach(function (s) {
-    s.addEventListener("change", updateMap);
+    s.addEventListener("change", function () {
+      updateMap();
+      syncURL();
+    });
   });
+  map.on("moveend", syncURL);
   document
     .getElementById("clear-filters")
     .addEventListener("click", function () {
@@ -816,6 +860,7 @@
         s.value = "";
       });
       updateMap();
+      syncURL();
     });
 
   var mapReady = new Promise(function (resolve) {

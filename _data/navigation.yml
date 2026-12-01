@@ -1,0 +1,10 @@
+# Links in the site navbar (_includes/navbar.html), in order. `url` is relative to
+# the site root. A link is marked current on its own page.
+- title: Map
+  url: /
+- title: Highest emissions
+  url: /highest-emissions/
+- title: Lowest emissions
+  url: /lowest-emissions/
+- title: Never reported
+  url: /never-reported/

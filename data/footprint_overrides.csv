@@ -9,3 +9,5 @@ key,overture_ids,note
 1123 HOLLEY CT,e8726d84-4d16-44a7-853e-2752cbba5c43,"Holley Court Garage (OSM way 246716738); the address matched a small parcel next to it"
 473 N HARLEM AVE,4a006ada-7304-4856-a79d-bc2a703aca80 1df0cec1-408d-4a35-8cab-4ba4c4684641,"Oak Park Place Apartments (both OSM shapes, ways 510216447 and 326482544); was taking a slice of the Holley Court Garage"
 479 N HARLEM AVE,4a006ada-7304-4856-a79d-bc2a703aca80 1df0cec1-408d-4a35-8cab-4ba4c4684641,"Oak Park Place Apartments in other years (same building ID 2621759 as 473 N Harlem)"
+6500 ROOSEVELT RD,c1775ddb-8edf-460c-8b2a-603b88259f8e,"Turano Baking Co Office: the building spans the 6500-6514 Roosevelt parcels (1618427040-044), so only 19% of it is on the matched parcel. The bakery across Roosevelt is in Berwyn"
+commercial:16-07-300-013-0000,hide,"Eleven33 (1133 South Blvd): Assessor record (459,659 ft², keypin 1607300013) for the building that reports as 1133 SOUTH BLVD under PIN 1607300004"

@@ -1,0 +1,63 @@
+---
+layout: default
+title: Never reported
+permalink: /never-reported/
+scripts:
+  - /assets/js/data.js
+  - /assets/js/never-reported.js
+---
+<main class="container-lg py-4">
+  <header class="mb-3">
+    <h1 class="h3 mb-1">Never reported</h1>
+    <p class="text-body-secondary mb-0 page-lede">
+      Covered buildings, 10,000 square feet and larger, that haven't reported their energy use in
+      any year since {{ site.benchmarking_years | first }}<span id="nr-count"></span>. Largest first.
+    </p>
+  </header>
+
+  <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+    <div class="mb-2">
+      <label class="form-label small text-body-secondary mb-1" for="type-select">Building type</label>
+      <select class="form-select form-select-sm type-select" id="type-select"><option value="">All types</option></select>
+    </div>
+    <div class="mb-2">
+      <label class="form-label small text-body-secondary mb-1" for="table-search">Search</label>
+      <input type="search" class="form-control form-control-sm table-search" id="table-search" placeholder="Name, address, owner or type">
+    </div>
+  </div>
+
+  <div class="table-responsive table-scroll">
+    <table class="table table-sm mb-0 emissions-table never-table">
+      <thead class="table-light">
+        <tr>
+          <th class="num" scope="col">Rank</th>
+          <th scope="col">Building</th>
+          <th scope="col" class="type-col d-none d-md-table-cell">Type</th>
+          <th scope="col" class="d-none d-lg-table-cell">Owner</th>
+          <th scope="col" class="num">Floor area (ft²)</th>
+        </tr>
+      </thead>
+      <tbody id="never-body"></tbody>
+    </table>
+  </div>
+  <p class="mt-2"><button type="button" class="btn btn-link btn-sm p-0" id="show-all" hidden></button></p>
+
+  <section class="mt-4 page-lede">
+    <h2 class="h6">Which buildings are listed</h2>
+    <p class="hint">
+      A building counts as reported in a year when its report has greenhouse gas emissions above
+      zero and at least one other figure (energy use, water use or an ENERGY STAR score). This
+      list includes covered buildings on the Village's benchmarking list that never reported, and
+      buildings of 10,000 ft² or more that the Village didn't list, found in Cook County Assessor
+      records or, for tax-exempt property the Assessor doesn't size, estimated from the building's
+      footprint and height. Floor area is the Assessor's building area where there is one, then
+      the footprint estimate, then the self-reported area on the Village's list.
+    </p>
+  </section>
+
+  <footer class="sources">
+    <a href="https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking">Village benchmarking policy</a>
+    ·
+    <a href="https://oakpark-il.beam-portal.org/map/15/properties/">Data source (BEAM)</a>
+  </footer>
+</main>

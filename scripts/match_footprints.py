@@ -207,13 +207,38 @@ def buildings():
     return lambda key: find("addr:" + key) if "addr:" + key in parent else "key:" + key
 
 
+# Reported figures besides GHG (energy, water, score). Matches isReported() in
+# assets/js/data.js.
+DATA_COLS = [
+    "Weather Normalized Site EUI (kBtu/ft²)",
+    "Electricity - Weather Normalized Site Electricity Intensity (Grid and Onsite Renewables) (kWh/ft²)",
+    "Natural Gas - Weather Normalized Site Natural Gas Intensity (therms/ft²)",
+    "% Difference from National Median Site EUI",
+    "ENERGY STAR Score",
+    "Water Use (All Water Sources) (kgal)",
+    "Water Use Intensity (All Water Sources) (gal/ft²)",
+    "Indoor Water Use (All Water Sources) (kgal)",
+    "Indoor Water Use Intensity (All Water Sources) (gal/ft²)",
+    "Water Score (Multifamily Only)",
+]
+
+
+def is_reported(r):
+    """GHG emissions above zero plus at least one other reported figure."""
+    try:
+        ghg = float(r["Total GHG Emissions (Metric Tons CO2e)"])
+    except ValueError:
+        return False
+    return ghg > 0 and any((r.get(c) or "").strip() for c in DATA_COLS)
+
+
 def reporters():
-    """Addresses that reported GHG emissions in any year."""
+    """Addresses that reported in any year (see is_reported)."""
     out = set()
     for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
         with open(path, encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
-                if r["Total GHG Emissions (Metric Tons CO2e)"].strip():
+                if is_reported(r):
                     out.add(address_fixes.address(r, year_of(path)))
     return out
 

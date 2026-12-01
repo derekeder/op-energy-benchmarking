@@ -46,6 +46,8 @@
   function status(row) {
     if (row._unlisted) return { text: "Not on Village list", cls: "missing" };
     if (isReported(row)) return { text: "Reported", cls: "reported" };
+    // Filed something (GHG of 0, or GHG alone) that doesn't meet the reporting rule.
+    if (num(row[COL.ghg]) !== null) return { text: "Incomplete report", cls: "missing" };
     if (row._listed === false) return { text: "Missing from list", cls: "missing" };
     return { text: "Did not report", cls: "missing" };
   }
@@ -53,7 +55,7 @@
   function notFound() {
     document.getElementById("building-title").textContent = "Building not found";
     document.getElementById("building-subtitle").innerHTML =
-      'No building with ID “' + esc(id) + '”. <a href="' + baseurl + '/?view=list">Browse all buildings</a>.';
+      'No building with ID “' + esc(id) + '”. <a href="' + baseurl + '/">Back to the map</a>.';
     document.querySelector(".building-top").hidden = true;
     document.querySelector(".building-years").hidden = true;
   }
@@ -148,7 +150,8 @@
   }
 
   function renderTrendChart(rows, opts) {
-    var data = YEARS.map(function (y) { return { year: y, v: num(rows[y][opts.col]) }; });
+    // Only years that count as reported (OPData.isReported) are plotted.
+    var data = YEARS.map(function (y) { return { year: y, v: isReported(rows[y]) ? num(rows[y][opts.col]) : null }; });
     var values = data.filter(function (d) { return d.v !== null; }).map(function (d) { return d.v; });
     var section = document.getElementById(opts.sectionId);
     if (!values.length) { section.hidden = true; return; }
@@ -388,7 +391,9 @@
     document.getElementById("years-note").textContent = any._unlisted
       ? "This building has no benchmarking data: it isn’t on the Village’s list in any year."
       : "“Missing from list” means the building wasn’t in that year’s benchmarking export. " +
-        "A building counts as reported only when it has a GHG emissions value.";
+        "A year counts as reported when the report has GHG emissions above zero and at least one " +
+        "other figure (energy use, water use or an ENERGY STAR score); “Incomplete report” means " +
+        "something was filed that doesn’t meet that. Charts show reported years only.";
   }
 
   var parcels = fetch(baseurl + "/data/parcels.geojson")
