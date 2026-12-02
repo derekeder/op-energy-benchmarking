@@ -15,7 +15,7 @@
   var COL = OPData.COL;
   var num = OPData.num;
   var TOP = 25;
-  var FLAG_KG_PER_SF = 75;
+  var FLAG_KG_PER_SF = OPData.FLAG_KG_PER_SF;
 
   var root = document.querySelector(".emissions-ranking");
   var ASC = root.dataset.order === "asc";

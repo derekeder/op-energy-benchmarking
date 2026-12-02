@@ -367,16 +367,46 @@ window.OPData = (function () {
     return value === "none" ? !t : t === value;
   }
 
+  // Reports above this many kg CO2e per ft² are treated as data errors and left out
+  // of every emissions ranking (in 2024 one building reported 45,776 t CO2e on
+  // 24,545 ft², more than every other reporting building combined).
+  var FLAG_KG_PER_SF = 75;
+  function intensityOf(row) {
+    var ghg = num(row[COL.ghg]), gfa = num(row[COL.gfa]);
+    return ghg !== null && gfa ? (1000 * ghg) / gfa : null;
+  }
+  // A reported row that goes into the emissions rankings.
+  function isRankable(row) {
+    var i = intensityOf(row);
+    return isReported(row) && !(i !== null && i > FLAG_KG_PER_SF);
+  }
+
+  // GHG rank of each building in one year's rows, 1 = highest emissions, among all
+  // ranked buildings and among those of the same type (typeLabel):
+  // { featureId: { rank, of, type, typeRank, typeOf } }. Matches the Highest
+  // emissions page.
+  function ghgRanks(rows) {
+    var ranked = rows.filter(isRankable).sort(function (a, b) { return num(b[COL.ghg]) - num(a[COL.ghg]); });
+    var out = {}, typeCount = {};
+    ranked.forEach(function (r, i) {
+      var t = typeLabel(r);
+      if (t) typeCount[t] = (typeCount[t] || 0) + 1;
+      out[r[COL.id]] = { rank: i + 1, of: ranked.length, type: t, typeRank: t ? typeCount[t] : null };
+    });
+    Object.keys(out).forEach(function (id) { var o = out[id]; o.typeOf = o.type ? typeCount[o.type] : null; });
+    return out;
+  }
+
   // Link to a building's detail page.
   function buildingUrl(baseurl, id) {
     return (baseurl || "") + "/building/?id=" + encodeURIComponent(id);
   }
 
-  // Total GHG emissions (t CO2e) color scale, sequential yellow-orange-brown (light
-  // = low, dark = high): the decarbmystate.com choropleth steps plus one darker brown
-  // for 500+. Breaks match the GHG filter ranges. Used by the map and detail pages.
+  // Total GHG emissions (t CO2e) color scale, green (least) through pale yellow to
+  // magenta (most): ColorBrewer PiYG with a pale yellow middle. Breaks match the GHG filter ranges. Used by the map,
+  // the emissions bars and the detail pages.
   var GHG_BREAKS = [50, 100, 250, 500];
-  var GHG_COLORS = ["#fed98e", "#fe9929", "#d95f0e", "#993404", "#521d03"];
+  var GHG_COLORS = ["#4dac26", "#b8e186", "#feffbb", "#f1b6da", "#d01c8b"];
   function ghgColor(v) {
     var i = 0;
     while (i < GHG_BREAKS.length && v >= GHG_BREAKS[i]) i++;
@@ -389,5 +419,5 @@ window.OPData = (function () {
     return expr;
   }
 
-  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, parseCSV: parseCSV, loadYears: loadYears };
+  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
 })();

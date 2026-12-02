@@ -1,6 +1,6 @@
 /* Site styles on top of Bootstrap 5.3 (loaded first in _layouts/default.html).
    Bootstrap supplies the base type, forms, buttons, tables, badges and grid; this
-   file sets the brown theme and styles the map app, charts and data tables. */
+   file sets the neutral theme and styles the map app, charts and data tables. */
 
 :root {
   --surface: #fcfcfb;
@@ -9,11 +9,11 @@
   --text-secondary: #52514e;
   --text-muted: #7a7974;
   --grid: #e9e8e4;
-  --reported: #993404; /* dark brown from the map's GHG scale */
-  --reported-dark: #7a2a03;
-  /* Detail-page trend charts: browns from the map's GHG scale */
-  --trend: #993404;
-  --trend-fill: #d95f0e;
+  --reported: #3d3c39; /* neutral charcoal accent, kept apart from the emissions colors */
+  --reported-dark: #262523;
+  /* Detail-page trend charts: the neutral accent */
+  --trend: #3d3c39;
+  --trend-fill: #7a7974;
   --missing: #c3c2b7;
   --sidebar-width: 440px;
 
@@ -23,23 +23,23 @@
   --bs-body-bg: var(--surface);
   --bs-secondary-color: var(--text-secondary);
   --bs-border-color: var(--border);
-  --bs-primary: #993404;
-  --bs-primary-rgb: 153, 52, 4;
+  --bs-primary: #3d3c39;
+  --bs-primary-rgb: 61, 60, 57;
   --bs-link-color: var(--text-secondary);
   --bs-link-color-rgb: 82, 81, 78;
   --bs-link-hover-color: var(--text-primary);
   --bs-link-hover-color-rgb: 11, 11, 11;
-  --bs-focus-ring-color: rgba(153, 52, 4, 0.25);
+  --bs-focus-ring-color: rgba(61, 60, 57, 0.25);
 }
 
 /* Bootstrap compiles its primary blue into buttons and focus styles, so restate
-   them in brown. */
+   them in the neutral accent. */
 .btn-primary, .btn-outline-primary {
   --bs-btn-hover-bg: var(--reported-dark);
   --bs-btn-hover-border-color: var(--reported-dark);
   --bs-btn-active-bg: var(--reported);
   --bs-btn-active-border-color: var(--reported);
-  --bs-btn-focus-shadow-rgb: 153, 52, 4;
+  --bs-btn-focus-shadow-rgb: 61, 60, 57;
 }
 .btn-primary { --bs-btn-bg: var(--reported); --bs-btn-border-color: var(--reported); }
 .btn-outline-primary {
@@ -51,7 +51,7 @@
   --bs-btn-hover-border-color: var(--border);
 }
 .form-select:focus, .form-control:focus {
-  border-color: #d9a184;
+  border-color: #a3a29c;
   box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
 }
 .btn-link { --bs-btn-color: var(--text-secondary); --bs-btn-hover-color: var(--text-primary); }
@@ -73,7 +73,7 @@
 .sources a { color: var(--text-secondary); }
 
 /* ---------- site navbar (_includes/navbar.html) ---------- */
-.site-navbar { background: #fdf5e4; border-bottom: 1px solid #efe0bf; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* a pale tint of the "Under 50" tan */
+.site-navbar { background: #b8e186; border-bottom: 1px solid #9fca6b; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* the light green from the emissions scale */
 .site-navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; color: var(--text-primary); }
 .site-navbar .nav-link { --bs-navbar-color: var(--text-secondary); --bs-navbar-hover-color: var(--text-primary); --bs-navbar-active-color: var(--text-primary); }
 .site-navbar .navbar-toggler { border-color: rgba(11, 11, 11, 0.25); }
@@ -119,7 +119,7 @@ html, body { height: 100%; }
 .map-legend { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; display: grid; gap: 4px; }
 .map-legend li { display: flex; align-items: center; gap: 8px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #333; flex: none; }
-.dot-hollow { background: #fff; border: 2px solid #7a7974; }
+.dot-hollow { background: #c3c2b7; border: 2px solid #7a7974; } /* matches non-reporting buildings on the map */
 
 .popup h3 { margin: 0 0 0.25rem; font-size: 1rem; }
 .popup p { margin: 0 0 0.4rem; font-size: 0.85rem; }
@@ -211,10 +211,17 @@ html, body { height: 100%; }
 .never-table .owner { color: var(--text-secondary); font-size: 0.85rem; }
 
 /* ---------- building detail page ---------- */
-.building-status { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 8px; max-width: 75ch; }
+.building-status { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 8px; }
 .badge { border-radius: var(--bs-border-radius-pill); font-size: 0.78rem; font-weight: 600; }
-.badge.reported { background: #fbe9d7; color: var(--reported-dark); }
+.badge.reported { background: var(--reported); color: #fff; }
 .badge.missing { background: #eeede9; color: var(--text-secondary); }
+/* Emissions rank badges by quartile, in the map's emissions colors without the middle
+   yellow (q1 = highest 25%, magenta; q4 = lowest 25%, green). */
+.badge.rank { white-space: normal; text-align: left; }
+.badge.rank.q1 { background: #d01c8b; color: #fff; }
+.badge.rank.q2 { background: #f1b6da; color: #0b0b0b; }
+.badge.rank.q3 { background: #b8e186; color: #0b0b0b; }
+.badge.rank.q4 { background: #4dac26; color: #0b0b0b; }
 .building-map { height: 320px; border: 1px solid var(--border); border-radius: var(--bs-border-radius-lg); overflow: hidden; }
 .building-map.no-map { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.9rem; background: #f4f3f0; }
 .building-chart { min-width: 0; }

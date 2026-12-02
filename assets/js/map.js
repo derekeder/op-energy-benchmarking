@@ -23,6 +23,7 @@
   // are colored.
   var FILL_COLOR = OPData.ghgStepExpression("ghgValue");
   var MISSING_STROKE = "#7a7974";
+  var MISSING_FILL = "#c3c2b7"; // non-reporting buildings (matches --missing in style.css)
 
   var select = OPData.yearPicker("year-select");
   var filterSelects = Array.prototype.slice.call(
@@ -216,8 +217,9 @@
   });
   map.addControl(new maplibregl.NavigationControl(), "top-right");
 
-  function properties(row) {
+  function properties(row, ranks) {
     var score = num(row[COL.score]);
+    var rank = (ranks && ranks[row[COL.id]]) || {};
     return {
       id: row[COL.id],
       name: row[COL.name] || "",
@@ -237,12 +239,18 @@
       estimated: !!row._estimated,
       estSf: row._est_sf || 0,
       assessorDesc: row._assessor_desc || "",
+      // GHG rank this year (OPData.ghgRanks); 0 when not ranked.
+      rank: rank.rank || 0,
+      rankOf: rank.of || 0,
+      rankType: rank.type || "",
+      typeRank: rank.typeRank || 0,
+      typeRankOf: rank.typeOf || 0,
     };
   }
 
   // Building footprint when one was found on the matched parcel, then the parcel
   // polygon, then the geocoded point.
-  function toGeoJSON(rows) {
+  function toGeoJSON(rows, ranks) {
     var parcelIndex = {};
     if (parcels) {
       parcels.features.forEach(function (f) {
@@ -260,7 +268,7 @@
         if (coords) geom = { type: "Point", coordinates: coords };
       }
       if (geom) {
-        var props = properties(row);
+        var props = properties(row, ranks);
         // Parcels draw above footprints: a building whose parcel sits inside another
         // building's footprint (see scripts/match_footprints.py) stays visible.
         props.onTop = footprints[key] && !parcelShaped[key] ? 0 : 1;
@@ -337,10 +345,13 @@
       fields = [
         ["Type", p.type],
         ["Floor area (ft²)", n(p.gfa)],
-        ["GHG (t CO2e)", n(p.ghg, 1)],
+        ["Emissions (t CO2e)", n(p.ghg, 1)],
+        // 1 = highest emissions; implausible reports aren't ranked (OPData.isRankable).
+        ["Emissions rank, all buildings", p.rank ? p.rank + " / " + p.rankOf : "Not ranked (implausible report)"],
         ["Site EUI (kBtu/ft²)", n(p.eui, 1)],
         ["ENERGY STAR score", p.score >= 0 ? p.score + " / 100" : ""],
       ];
+      if (p.typeRankOf > 1) fields.splice(4, 0, ["Emissions rank, " + p.rankType, p.typeRank + " / " + p.typeRankOf]);
     }
     var rows = fields
       .map(function (f) {
@@ -431,8 +442,9 @@
       filter: POLYGON,
       layout: { "fill-sort-key": ["get", "onTop"] },
       paint: {
-        "fill-color": ["case", ["get", "reported"], FILL_COLOR, "#ffffff"],
-        "fill-opacity": ["case", ["get", "reported"], 0.8, 0.4],
+        // Non-reporting buildings are grey, apart from the light middle emissions color.
+        "fill-color": ["case", ["get", "reported"], FILL_COLOR, MISSING_FILL],
+        "fill-opacity": ["case", ["get", "reported"], 0.8, 0.6],
       },
     });
     map.addLayer({
@@ -454,7 +466,7 @@
       layout: { "circle-sort-key": ["case", ["get", "reported"], 1, 0] },
       paint: {
         "circle-radius": 6,
-        "circle-color": ["case", ["get", "reported"], FILL_COLOR, "#ffffff"],
+        "circle-color": ["case", ["get", "reported"], FILL_COLOR, MISSING_FILL],
         "circle-stroke-color": [
           "case",
           ["get", "reported"],
@@ -749,13 +761,14 @@
     });
   }
 
+  var rankCache = {}; // year -> OPData.ghgRanks of every building that year
   function updateMap() {
     var year = select.value,
       filters = activeFilters();
     var rows = (rowsByYear[year] || []).filter(function (r) {
       return matches(r, filters, year);
     });
-    var geojson = toGeoJSON(rows);
+    var geojson = toGeoJSON(rows, rankCache[year] || (rankCache[year] = OPData.ghgRanks(rowsByYear[year] || [])));
     if (map.getSource("buildings")) map.getSource("buildings").setData(geojson);
     filterHint.hidden = !filters.length;
     document.getElementById("filter-hint-text").hidden = !filters.some(

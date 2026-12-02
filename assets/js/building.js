@@ -7,7 +7,7 @@
   // Rows of the yearly table: [label, CSV column, decimals] (decimals null = text).
   var FIELDS = [
     ["Residential units", "Multifamily Housing - Total Number of Residential Living Units", 0],
-    ["Total GHG emissions (t CO2e)", COL.ghg, 1],
+    ["Total emissions (t CO2e)", COL.ghg, 1],
     ["Site EUI, weather normalized (kBtu/ft²)", COL.eui, 1],
     ["Difference from national median site EUI (%)", "% Difference from National Median Site EUI", 1],
     ["ENERGY STAR score", COL.score, 0],
@@ -48,7 +48,6 @@
     if (isReported(row)) return { text: "Reported", cls: "reported" };
     // Filed something (GHG of 0, or GHG alone) that doesn't meet the reporting rule.
     if (num(row[COL.ghg]) !== null) return { text: "Incomplete report", cls: "missing" };
-    if (row._listed === false) return { text: "Missing from list", cls: "missing" };
     return { text: "Did not report", cls: "missing" };
   }
 
@@ -68,11 +67,12 @@
   // Building footprint filled, inside a dashed outline of its parcel. Either may
   // be missing; with neither, there's no map. fill is the building's GHG color from
   // the main map (its latest reported year), or null if it never reported: then it's
-  // drawn like a non-reporting building on the main map (white, grey outline).
+  // drawn like a non-reporting building on the main map (grey fill and outline).
   var MISSING_STROKE = "#7a7974";
   function renderMap(parcel, footprint, fill) {
-    var shapeFill = fill || "#ffffff", shapeOpacity = fill ? 0.85 : 0.6;
+    var shapeFill = fill || "#c3c2b7", shapeOpacity = fill ? 0.85 : 0.6;
     var shapeLine = fill ? "#333333" : MISSING_STROKE, shapeWidth = fill ? 1 : 2;
+    var shapePaint = { "line-color": shapeLine, "line-width": shapeWidth };
     var mapEl = document.getElementById("building-map");
     if (!parcel && !footprint) {
       mapEl.classList.add("no-map");
@@ -107,14 +107,14 @@
         map.addLayer({ id: "parcel-line", type: "line", source: "parcel",
           paint: footprint
             ? { "line-color": MISSING_STROKE, "line-width": 1.5, "line-dasharray": [2, 2] }
-            : { "line-color": shapeLine, "line-width": shapeWidth } });
+            : shapePaint });
       }
       if (footprint) {
         map.addSource("footprint", { type: "geojson", data: { type: "Feature", geometry: footprint, properties: {} } });
         map.addLayer({ id: "footprint-fill", type: "fill", source: "footprint",
           paint: { "fill-color": shapeFill, "fill-opacity": shapeOpacity } });
         map.addLayer({ id: "footprint-line", type: "line", source: "footprint",
-          paint: { "line-color": shapeLine, "line-width": shapeWidth } });
+          paint: shapePaint });
       }
     });
   }
@@ -272,7 +272,8 @@
     chart.appendChild(tip);
   }
 
-  function render(rows, parcelsByAddress, footprintsByKey, medians) {
+  // ranks: year -> this building's OPData.ghgRanks entry (missing when not ranked).
+  function render(rows, parcelsByAddress, footprintsByKey, medians, ranks) {
     var any = rows[YEARS[YEARS.length - 1]] || rows[YEARS[0]];
     var address = latest(rows, COL.address) || latest(rows, COL.address1);
     var name = latest(rows, COL.name);
@@ -295,6 +296,21 @@
     } else {
       statusEl.innerHTML = '<span class="badge ' + (reportedYears.length ? "reported" : "missing") + '">Reported ' +
         reportedYears.length + " of " + YEARS.length + " years</span>";
+      // Emissions ranks for the latest ranked year, in the map popups' X / Y format,
+      // colored by quartile with the map's emissions colors (q1 = highest 25%).
+      // The type rank is left out when the building is the only one of its type.
+      var rankYear = YEARS.filter(function (y) { return ranks[y]; }).pop();
+      var rank = rankYear ? ranks[rankYear] : null;
+      var rankBadge = function (label, r, of) {
+        var q = Math.min(4, Math.ceil((4 * r) / of));
+        var desc = ["highest", "second-highest", "second-lowest", "lowest"][q - 1] + " quarter";
+        return ' <span class="badge rank q' + q + '" title="' + rankYear + ": " + desc + '">' +
+          label + ": " + r + " / " + of + '<span class="visually-hidden"> (' + rankYear + ", " + desc + ")</span></span>";
+      };
+      if (rank) {
+        statusEl.innerHTML += rankBadge("Emissions rank, all buildings", rank.rank, rank.of) +
+          (rank.typeOf > 1 ? rankBadge("Emissions rank, " + esc(rank.type), rank.typeRank, rank.typeOf) : "");
+      }
     }
 
     // Parcel shape and PINs: unlisted buildings carry their own; listed ones are
@@ -334,15 +350,13 @@
       var a = (rows[y][COL.address] || "").trim();
       if (a && addresses.indexOf(a) === -1) addresses.push(a);
     });
-    var selfSf = latest(rows, COL.gfa);
     var details = [
       ["Address", addresses.length ? addresses.join("<br>") : esc(any._addresses || address || "—"), true],
       ["Property type", latest(rows, COL.type) || (any._assessor_desc || "")],
       ["Owner", latest(rows, COL.owner)],
       ["Data administrator", latest(rows, "Property Data Administrator")],
-      ["Floor area (self-reported)", selfSf ? fmt(num(selfSf)) + " ft²" : ""],
+      // Only the Assessor's building area; tax-exempt buildings have none, so no row.
       ["Floor area (Cook County Assessor)", any._assessor_sf ? fmt(any._assessor_sf) + " ft²" : ""],
-      ["Floor area (estimated from footprint)", any._est_sf ? fmt(any._est_sf) + " ft²" : ""],
       ["Residential units", (function (u) { return u === null ? "" : fmt(u); })(num(latest(rows, "Multifamily Housing - Total Number of Residential Living Units")))],
       ["Parcel PINs", pins.map(formatPin).join(", ")],
       ["Oak Park Feature ID", any._unlisted ? "" : id]
@@ -386,14 +400,22 @@
         return '<td class="num">' + (n === null ? esc(v) : fmt(n, f[2])) + "</td>";
       }).join("") + "</tr>";
     }).join("");
+
     table.querySelector("tbody").innerHTML = statusRow + fieldRows;
 
     document.getElementById("years-note").textContent = any._unlisted
       ? "This building has no benchmarking data: it isn’t on the Village’s list in any year."
-      : "“Missing from list” means the building wasn’t in that year’s benchmarking export. " +
-        "A year counts as reported when the report has GHG emissions above zero and at least one " +
-        "other figure (energy use, water use or an ENERGY STAR score); “Incomplete report” means " +
-        "something was filed that doesn’t meet that. Charts show reported years only.";
+      : "A year counts as reported when the report has emissions above zero and at least one " +
+        "other figure (energy use, water use or an ENERGY STAR score)." +
+        (YEARS.some(function (y) { return status(rows[y]).text === "Incomplete report"; })
+          ? " “Incomplete report” means something was filed that doesn’t meet that." : "") +
+        (function (y) {
+          return y ? " The emissions ranks at the top are for " + y + ", the most recent year the building " +
+            "reported: 1 is the highest emissions among buildings that reported that year, leaving out reports over " +
+            OPData.FLAG_KG_PER_SF + " kg CO2e per ft², which are likely errors. Each is shaded by quarter, " +
+            "darkest for the highest-emitting 25%." : "";
+        })(YEARS.filter(function (y) { return ranks[y]; }).pop()) +
+        " Charts show reported years only.";
   }
 
   var parcels = fetch(baseurl + "/data/parcels.geojson")
@@ -416,6 +438,8 @@
     res[1].features.forEach(function (f) { parcelsByAddress[f.properties.address] = f; });
     var footprintsByKey = {};
     res[2].features.forEach(function (f) { footprintsByKey[f.properties.key] = f; });
-    render(rows, parcelsByAddress, footprintsByKey, medianIndex(res[3]));
+    var ranks = {};
+    YEARS.forEach(function (y) { ranks[y] = OPData.ghgRanks(byYear[y])[id]; });
+    render(rows, parcelsByAddress, footprintsByKey, medianIndex(res[3]), ranks);
   });
 })();

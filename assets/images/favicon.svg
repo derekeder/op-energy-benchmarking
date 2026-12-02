@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#993404"/>
-  <!-- two buildings, colored with the light end of the map's emissions scale -->
+  <rect width="64" height="64" rx="12" fill="#3d3c39"/>
+  <!-- two buildings, on the site's neutral accent -->
   <path fill="#fdf5e4" d="M12 52V26l14-6v32zM30 52V12l22 8v32z"/>
-  <path fill="#993404" d="M35 20h4v4h-4zM43 23h4v4h-4zM35 29h4v4h-4zM43 31h4v4h-4zM35 38h4v4h-4zM43 39h4v4h-4zM16 30h3v4h-3zM21 28h3v4h-3zM16 38h3v4h-3zM21 37h3v4h-3z"/>
-  <rect x="8" y="51" width="48" height="3" rx="1.5" fill="#fed98e"/>
+  <path fill="#3d3c39" d="M35 20h4v4h-4zM43 23h4v4h-4zM35 29h4v4h-4zM43 31h4v4h-4zM35 38h4v4h-4zM43 39h4v4h-4zM16 30h3v4h-3zM21 28h3v4h-3zM16 38h3v4h-3zM21 37h3v4h-3z"/>
+  <rect x="8" y="51" width="48" height="3" rx="1.5" fill="#a3a29c"/>
 </svg>
