@@ -74,7 +74,14 @@
 
 /* ---------- site navbar (_includes/navbar.html) ---------- */
 .site-navbar { background: #b8e186; border-bottom: 1px solid #9fca6b; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* the light green from the emissions scale */
-.site-navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; color: var(--text-primary); }
+.site-navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.5rem; }
+.site-navbar .navbar-icon { flex: none; border-radius: 6px; }
+/* Phones: keep the icon, title and menu button on one line. */
+@media (max-width: 480px) {
+  .site-navbar .navbar-brand { font-size: 0.98rem; gap: 0.4rem; margin-right: 0.5rem; }
+  .site-navbar .navbar-icon { width: 24px; height: 24px; }
+  .site-navbar .navbar-toggler { padding: 0.2rem 0.5rem; }
+}
 .site-navbar .nav-link { --bs-navbar-color: var(--text-secondary); --bs-navbar-hover-color: var(--text-primary); --bs-navbar-active-color: var(--text-primary); }
 .site-navbar .navbar-toggler { border-color: rgba(11, 11, 11, 0.25); }
 .site-navbar .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
@@ -121,12 +128,14 @@ html, body { height: 100%; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #333; flex: none; }
 .dot-hollow { background: #c3c2b7; border: 2px solid #7a7974; } /* matches non-reporting buildings on the map */
 
-.popup h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.popup h3 { margin: 0 0 0.25rem; font-size: 1rem; overflow-wrap: break-word; }
 .popup p { margin: 0 0 0.4rem; font-size: 0.85rem; }
 .popup .muted { color: var(--text-secondary); }
-.popup table { --bs-table-bg: transparent; font-size: 0.85rem; min-width: 220px; }
-.popup th { color: var(--text-secondary); font-weight: 400; white-space: nowrap; padding-left: 0; }
-.popup td { font-variant-numeric: tabular-nums; padding-right: 0; }
+/* Fixed layout at the popup's width (maxWidth in map.js), so long labels like
+   "Emissions rank, Supermarket/Grocery Store" wrap instead of overflowing. */
+.popup table { --bs-table-bg: transparent; font-size: 0.85rem; width: 100%; min-width: 220px; table-layout: fixed; }
+.popup th { color: var(--text-secondary); font-weight: 400; width: 52%; padding-left: 0; }
+.popup td { font-variant-numeric: tabular-nums; padding-right: 0; overflow-wrap: break-word; }
 .popup tr:last-child > * { border-bottom: 0; }
 .popup .popup-address { color: var(--text-secondary); margin-bottom: 2px; }
 .popup .popup-link { margin-bottom: 6px; }

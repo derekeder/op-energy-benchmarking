@@ -217,6 +217,22 @@
   });
   map.addControl(new maplibregl.NavigationControl(), "top-right");
 
+  // Most recent non-blank owner for each building across years (later exports
+  // often leave it blank), as on the detail page.
+  var ownerCache = null;
+  function ownerOf(id) {
+    if (!ownerCache) {
+      ownerCache = {};
+      YEARS.forEach(function (y) {
+        (rowsByYear[y] || []).forEach(function (r) {
+          var o = (r[COL.owner] || "").trim();
+          if (o) ownerCache[r[COL.id]] = o;
+        });
+      });
+    }
+    return ownerCache[id] || "";
+  }
+
   function properties(row, ranks) {
     var score = num(row[COL.score]);
     var rank = (ranks && ranks[row[COL.id]]) || {};
@@ -225,6 +241,7 @@
       name: row[COL.name] || "",
       address: row[COL.address] || "",
       type: row[COL.type] || "",
+      owner: row._unlisted ? "" : ownerOf(row[COL.id]),
       gfa: row[COL.gfa] || "",
       eui: row[COL.eui] || "",
       ghg: row[COL.ghg] || "",
@@ -344,6 +361,7 @@
               (p.listed ? "" : " (missing from this year\u2019s list)"),
         ],
         ["Type", p.type],
+        ["Owner", p.owner],
         ["Floor area (ft²)", n(p.gfa)],
       ].filter(function (f) {
         return f[1];
@@ -351,6 +369,7 @@
     } else {
       fields = [
         ["Type", p.type],
+        ["Owner", p.owner],
         ["Floor area (ft²)", n(p.gfa)],
         ["Emissions (t CO2e)", n(p.ghg, 1)],
         // 1 = highest emissions; implausible reports aren't ranked (OPData.isRankable).
@@ -358,15 +377,16 @@
         ["Site EUI (kBtu/ft²)", n(p.eui, 1)],
         ["ENERGY STAR score", p.score >= 0 ? p.score + " / 100" : ""],
       ];
-      if (p.typeRankOf > 1) fields.splice(4, 0, ["Emissions rank, " + p.rankType, p.typeRank + " / " + p.typeRankOf]);
+      if (p.typeRankOf > 1) fields.splice(5, 0, ["Emissions rank, " + p.rankType, p.typeRank + " / " + p.typeRankOf]);
     }
     var rows = fields
       .map(function (f) {
+        // Long values and labels can break after a slash ("Supermarket/Grocery Store").
         var v =
           f[1] !== "" && f[1] !== null && f[1] !== undefined
-            ? esc(f[1])
+            ? esc(f[1]).replace(/\/(?=\S)/g, "/<wbr>")
             : "&mdash;";
-        return '<tr><th scope="row">' + f[0] + "</th><td>" + v + "</td></tr>";
+        return '<tr><th scope="row">' + esc(f[0]).replace(/\/(?=\S)/g, "/<wbr>") + "</th><td>" + v + "</td></tr>";
       })
       .join("");
     return (
