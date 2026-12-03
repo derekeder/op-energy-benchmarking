@@ -19,6 +19,13 @@ A footprint (or a group of touching footprints) becomes an estimated building wh
   - footprint area x floors >= MIN_SF. Floors come from Overture's num_floors, else
     the lidar height / FLOOR_HEIGHT, else 1 (no height: assume the smallest).
 
+data/added_buildings.csv lists footprints to include anyway, by hand: buildings the
+Assessor undersizes, or splits into small parcels (townhouse rows), that are 10,000
+ft² or more by eye. Its overture_ids (space-separated) become one building whatever
+the Assessor size, floor-area estimate or mapped parcels say; address and name, when
+given, replace the ones looked up; floors, when given, replaces the floor count
+(and so the estimate). They get the property added: true.
+
 These are estimates. Floors from roof height overcount tall single-story spaces
 (churches, gyms) and undercount nothing, so some will turn out under 10,000 ft².
 
@@ -26,7 +33,8 @@ Inputs
   data/overture/buildings.geojson, data/boundary.geojson, data/footprints.geojson,
   data/parcels.geojson, data/unlisted_buildings.geojson,
   data/ccgisdata_-_Parcel_*.geojson (Cook County parcels, for PINs),
-  data/parcel_addresses.csv, data/assessor/*.csv (cached by assessor_review.py)
+  data/parcel_addresses.csv, data/assessor/*.csv (cached by assessor_review.py),
+  data/added_buildings.csv
 
 Output
   data/estimated_buildings.geojson   one feature per building, geometry = footprint.
@@ -60,6 +68,18 @@ MAPPED_SHARE = 0.5   # skip a footprint this much inside an already-mapped parce
 def load(path):
     with open(path) as f:
         return json.load(f)["features"]
+
+
+def added_buildings():
+    """overture id -> data/added_buildings.csv row."""
+    out = {}
+    path = os.path.join(DATA, "added_buildings.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                for i in r["overture_ids"].split():
+                    out[i] = r
+    return out
 
 
 def floors(props):
@@ -104,6 +124,7 @@ def main():
     parcel_tree = STRtree([g for _, g in parcels])
     assessed = assessed_pins()
     addresses = parcel_addresses()
+    added = added_buildings()
 
     candidates = []
     for b in load(os.path.join(DATA, "overture", "buildings.geojson")):
@@ -113,7 +134,7 @@ def main():
         g = make_valid(shape(b["geometry"]))
         if not boundary.contains(g.centroid):
             continue
-        if any(mapped[i].intersection(g).area >= MAPPED_SHARE * g.area
+        if b["id"] not in added and any(mapped[i].intersection(g).area >= MAPPED_SHARE * g.area
                for i in mapped_tree.query(g, predicate="intersects")):
             continue
         candidates.append({"id": b["id"], "geom": g, "props": p,
@@ -139,18 +160,23 @@ def main():
     out, skipped_assessed = [], 0
     for members in groups.values():
         est = sum(c["sf"] for c in members)
-        if est < MIN_SF:
+        forced = next((added[c["id"]] for c in members if c["id"] in added), None)
+        forced_floors = int(num((forced or {}).get("floors")) or 0)
+        if forced_floors:
+            est = sum(area(c["geom"]) for c in members) * SQFT_PER_M2 * forced_floors
+        if est < MIN_SF and not forced:
             continue
         geom = unary_union([c["geom"] for c in members])
         pins = sorted({pin for n in parcel_tree.query(geom, predicate="intersects")
                        for pin, pg in [parcels[int(n)]]
-                       if pg.intersection(geom).area >= 0.1 * geom.area})
-        if not pins or any(pin in assessed or pin in mapped_pins for pin in pins):
+                       # A hand-added building can span many small parcels (townhouses).
+                       if pg.intersection(geom).area >= (0.02 if forced else 0.1) * geom.area})
+        if not forced and (not pins or any(pin in assessed or pin in mapped_pins for pin in pins)):
             skipped_assessed += 1
             continue
         main_part = max(members, key=lambda c: c["sf"])
         names = [(c["props"].get("names") or {}).get("primary") for c in members]
-        name = next((n for n in names if n), "")
+        name = (forced or {}).get("name", "").strip() or next((n for n in names if n), "")
         polys = [list(mapping(poly)["coordinates"]) for poly in polygons(geom)]
         out.append({
             "type": "Feature",
@@ -158,16 +184,19 @@ def main():
                 [[[round(x, 7), round(y, 7)] for x, y in ring] for ring in poly] for poly in polys]},
             "properties": {
                 "id": "estimated:" + (pins[0] if len(pins) == 1 else main_part["id"]),
-                "address": next((addresses[p] for p in pins if p in addresses), ""),
+                "address": (forced or {}).get("address", "").strip()
+                           or next((addresses[p] for p in pins if p in addresses), ""),
                 "pins": pins,
                 "name": name,
                 "description": main_part["props"].get("class") or "",
                 "est_sf": round(est, -2),
-                "floors": floors(main_part["props"]),
+                "floors": forced_floors or floors(main_part["props"]),
                 "footprint_sf": round(sum(area(c["geom"]) for c in members) * SQFT_PER_M2),
                 "overture_ids": [c["id"] for c in members],
             },
         })
+        if forced:  # from data/added_buildings.csv, so the site explains it differently
+            out[-1]["properties"]["added"] = True
     ids = [f["properties"]["id"] for f in out]
     dupes = {i for i in ids if ids.count(i) > 1}
     for f in out:  # two buildings on one parcel: tell them apart

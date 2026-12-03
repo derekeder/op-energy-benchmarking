@@ -33,7 +33,8 @@
   <script>
     window.SITE = {
       baseurl: "{{ site.baseurl }}",
-      years: {{ site.benchmarking_years | jsonify }}
+      years: {{ site.benchmarking_years | jsonify }},
+      mapbox_token: {{ site.mapbox_token | default: "" | jsonify }}
     };
   </script>
   {% for script in page.scripts %}

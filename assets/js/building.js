@@ -125,6 +125,7 @@
         map.addLayer({ id: "point", type: "circle", source: "point",
           paint: { "circle-radius": 8, "circle-color": shapeFill, "circle-stroke-color": shapeLine, "circle-stroke-width": 2 } });
       }
+      OPData.addSatelliteToggle(map, footprint ? "footprint-fill" : "point");
     });
   }
 
@@ -302,7 +303,10 @@
     var statusEl = document.getElementById("building-status");
     if (any._estimated) {
       statusEl.innerHTML = '<span class="badge missing">Not on the Village’s benchmarking list</span> ' +
-        "This building has no Cook County Assessor size (usually because it’s tax-exempt). " +
+        (any._added
+          ? "The Cook County Assessor’s records don’t show this building at 10,000 ft² or more " +
+            "(they undersize it, or split it across several small parcels). "
+          : "This building has no Cook County Assessor size (usually because it’s tax-exempt). ") +
         "From its OpenStreetMap footprint and height it’s an estimated " + fmt(any._est_sf) +
         " ft², over the 10,000 ft² threshold, but it doesn’t appear in any year’s benchmarking export.";
     } else if (any._unlisted) {

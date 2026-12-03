@@ -190,7 +190,8 @@ window.OPData = (function () {
         var p = f.properties;
         var row = { _listed: false, _unlisted: true, _geometry: f.geometry, _pins: p.pins,
                     _addresses: p.addresses, _assessor_sf: p.assessor_sf || null,
-                    _assessor_desc: p.description, _estimated: !!p.est_sf, _est_sf: p.est_sf || null };
+                    _assessor_desc: p.description, _estimated: !!p.est_sf, _est_sf: p.est_sf || null,
+                    _added: !!p.added };
         IDENTITY.forEach(function (c) { row[c] = ""; });
         row[COL.id] = p.id;
         row[COL.name] = p.name || "";
@@ -437,5 +438,72 @@ window.OPData = (function () {
     return expr;
   }
 
-  return { ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
+  // Satellite basemap toggle (Mapbox satellite-streets-v12 as raster tiles, which
+  // already carry street names). Adds a button to the map's top-right controls and,
+  // when on, draws the imagery over the Carto basemap and under the site's layers
+  // (beforeId, the site's lowest layer). Needs SITE.mapbox_token (_config.yml);
+  // without one there's no button. The choice is kept in the URL (?basemap=satellite,
+  // so a shared link opens the same way) and remembered across pages; the URL wins.
+  var BASEMAP_KEY = "op-basemap";
+  function setBasemapParam(on) {
+    var q = new URLSearchParams(window.location.search);
+    if (on) q.set("basemap", "satellite"); else q.delete("basemap");
+    var s = q.toString().replace(/%2F/g, "/"); // keep ?map=zoom/lat/lng readable
+    history.replaceState(null, "", window.location.pathname + (s ? "?" + s : "") + window.location.hash);
+  }
+  function addSatelliteToggle(map, beforeId) {
+    var token = (window.SITE && window.SITE.mapbox_token) || "";
+    if (!token) return;
+    var on = false;
+    var fromURL = new URLSearchParams(window.location.search).get("basemap");
+    try {
+      if (fromURL) {
+        on = fromURL === "satellite";
+        window.localStorage.setItem(BASEMAP_KEY, on ? "satellite" : "map");
+      } else {
+        on = window.localStorage.getItem(BASEMAP_KEY) === "satellite";
+      }
+    } catch (e) { on = fromURL === "satellite"; }
+    setBasemapParam(on);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "basemap-toggle";
+    function render() {
+      button.textContent = on ? "Map" : "Satellite";
+      button.setAttribute("aria-label", on ? "Show street map" : "Show satellite imagery");
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      if (map.getLayer("satellite")) map.setLayoutProperty("satellite", "visibility", on ? "visible" : "none");
+    }
+    button.addEventListener("click", function () {
+      on = !on;
+      try { window.localStorage.setItem(BASEMAP_KEY, on ? "satellite" : "map"); } catch (e) {}
+      setBasemapParam(on);
+      render();
+    });
+    map.addControl({
+      onAdd: function () {
+        var box = document.createElement("div");
+        box.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        box.appendChild(button);
+        return box;
+      },
+      onRemove: function () {}
+    }, "top-right");
+    function addLayer() {
+      map.addSource("satellite", {
+        type: "raster",
+        tiles: ["https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=" + encodeURIComponent(token)],
+        tileSize: 512,
+        maxzoom: 22,
+        attribution: '\u00a9 <a href="https://www.mapbox.com/about/maps/">Mapbox</a> \u00a9 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/">Improve this map</a>'
+      });
+      map.addLayer({ id: "satellite", type: "raster", source: "satellite", layout: { visibility: "none" } },
+        beforeId && map.getLayer(beforeId) ? beforeId : undefined);
+      render();
+    }
+    if (map.isStyleLoaded()) addLayer(); else map.once("load", addLayer);
+    render();
+  }
+
+  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
 })();

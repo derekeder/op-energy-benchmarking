@@ -5,6 +5,11 @@ url: ""
 
 benchmarking_years: [2022, 2023, 2024, 2025]
 
+# Mapbox public access token (pk.…) for the satellite basemap toggle. Public tokens
+# are meant for browser code; restrict it to the site's URLs in your Mapbox account.
+# Leave blank to hide the toggle.
+mapbox_token: "pk.eyJ1IjoiZGF0YW1hZGUiLCJhIjoiaXhhVGNrayJ9.0yaccougI3vSAnrKaB00vA"
+
 exclude:
   - README.md
   - LICENSE

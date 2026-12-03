@@ -254,6 +254,7 @@
       unlisted: !!row._unlisted,
       assessorSf: row._assessor_sf || 0,
       estimated: !!row._estimated,
+      added: !!row._added,
       estSf: row._est_sf || 0,
       assessorDesc: row._assessor_desc || "",
       // GHG rank this year (OPData.ghgRanks); 0 when not ranked.
@@ -334,7 +335,9 @@
       fields = [
         [
           "Status",
-          "Not on the Village\u2019s list; no Assessor size (usually tax-exempt)",
+          p.added
+            ? "Not on the Village\u2019s list; Assessor size too small or split across parcels"
+            : "Not on the Village\u2019s list; no Assessor size (usually tax-exempt)",
         ],
         ["Type (OpenStreetMap)", p.assessorDesc],
         [
@@ -904,6 +907,7 @@
   var mapReady = new Promise(function (resolve) {
     map.on("load", function () {
       addLayers();
+      OPData.addSatelliteToggle(map, "outside-mask");
       resolve();
     });
   });
