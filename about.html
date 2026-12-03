@@ -1,0 +1,108 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<main class="container-lg py-4">
+  <article class="about">
+    <h1 class="h3 mb-3">About this project</h1>
+
+    <p class="page-lede">
+      In the Village of Oak Park, 72% of all our emissions come from buildings. In order to meet the <a href='https://www.sustainoakpark.com/oak-parks-climate-action'>ambitious goal</a> of a 60% reduction in greenhouse gases by 2030 and 100% by 2050, there needs to be a concerted effort to quickly electrify as many buildings as possible.
+    </p>
+
+    <p class="page-lede">
+      The first step to accomplish this is to create an inventory of buildings, starting with the largest ones, to track their energy usage and emissions. In 2023, the Village of Oak Park passed an ordinance that <a target="_blank" href='https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking'>requires buildings 10,000 square feet and larger to report</a> their annual emissions, energy and water consumption. This project takes the publicly available data published by the Village since 2022 and maps it to building footprints.
+    </p>
+
+    <p>The goals of this site are to:</p>
+
+    <ul>
+      <li>Identify the most and least polluting large buildings in Oak Park</li>
+      <li>Keep and publicize a list of buildings that have not yet reported to help with outreach and compliance</li>
+      <li>Provide an easy to use tool for staff and residents to track buildings over time</li>
+    </ul>
+
+    <h2 class="h5">What’s on this site</h2>
+    <ul>
+      <li>
+        <a href="{{ '/' | relative_url }}">Map</a>: every covered building, colored by total emissions in
+        the selected year, with filters for size, building type, emissions and energy use, and a
+        summary of how many buildings reported.
+      </li>
+      <li>
+        <a href="{{ '/highest-emissions/' | relative_url }}">Highest</a> and
+        <a href="{{ '/lowest-emissions/' | relative_url }}">lowest emissions</a>: buildings ranked by total
+        emissions.
+      </li>
+      <li>
+        <a href="{{ '/never-reported/' | relative_url }}">Never reported</a>: covered buildings with no
+        report in any year.
+      </li>
+      <li>
+        A page for each building, with its reported data by year, emissions and energy use over time,
+        and its emissions rank among all buildings and among buildings of its type.
+      </li>
+    </ul>
+
+    <h2 class="h5">Which buildings count</h2>
+    <p>
+      The Village’s list of buildings is the starting point. Not every large building is on it, so the
+      site also counts buildings of 10,000 square feet or more that the list leaves out:
+    </p>
+    <ul>
+      <li>buildings the Cook County Assessor’s records put at 10,000 square feet or more, and</li>
+      <li>
+        large buildings with no Assessor size, mostly tax-exempt property such as schools, churches and
+        public buildings. Their floor area is estimated from the building’s footprint and height.
+      </li>
+    </ul>
+    <p>
+      Buildings on the list that report less than 10,000 square feet are left out, unless the
+      Assessor’s records show they’re larger.
+    </p>
+
+    <h2 class="h5">What counts as reported</h2>
+    <p>
+      A building counts as reported for a year when its report includes total greenhouse gas emissions
+      and at least one other measure, such as energy use. A report with emissions alone, or emissions of
+      zero, is shown as incomplete. Reports of more than 75 kg CO2e per square foot are far beyond
+      what buildings emit and are almost certainly data entry errors. They’re marked as likely errors
+      and left out of the rankings.
+    </p>
+
+    <h2 class="h5">Data sources</h2>
+    <ul>
+      <li>
+        <a href="https://oakpark-il.beam-portal.org/map/15/properties/">Village of Oak Park benchmarking data</a>
+        (BEAM), {{ site.benchmarking_years | first }}–{{ site.benchmarking_years | last }}: the
+        buildings and what they reported.
+      </li>
+      <li>
+        <a href="https://datacatalog.cookcountyil.gov/">Cook County Assessor and Cook County GIS</a>:
+        building sizes and parcels.
+      </li>
+      <li>
+        <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, through
+        <a href="https://overturemaps.org/">Overture Maps</a>: building footprints, heights and the
+        village boundary.
+      </li>
+      <li>
+        <a href="https://geocoding.geo.census.gov/">U.S. Census Bureau geocoder</a>: locations for
+        addresses.
+      </li>
+    </ul>
+
+    <h2 class="h5">Limitations</h2>
+    <p>
+      Benchmarking reports are self-reported and not verified here. Some reports have errors, some
+      buildings appear under more than one address or ID, and some addresses match the wrong parcel.
+      Many have been corrected by hand, but some surely remain. Floor-area estimates for buildings
+      without an Assessor size are rough. If you spot a mistake, please get in touch.
+    </p>
+
+    <footer class="sources">
+      Website by <a href="https://derekeder.com">Derek Eder</a> and OPCAN with help from Claude
+    </footer>
+  </article>
+</main>
