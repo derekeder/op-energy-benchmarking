@@ -14,7 +14,9 @@ Inputs
                                     The listed footprints are used for that building as-is
                                     (no parcel test or size check) and are taken away from
                                     every other building. Leave overture_ids empty to show
-                                    the parcel shape instead of any footprint, or write
+                                    a point instead of any footprint, write "parcel" to draw
+                                    the building's parcel outline as its footprint (for a
+                                    building OpenStreetMap doesn't have yet), or write
                                     "hide" to leave the building off the map entirely
                                     (it stays in the list), e.g. a parcel that's part of
                                     another building's campus.
@@ -145,7 +147,7 @@ def load_footprints():
 
 def load_overrides(by_id):
     """{key: [footprint, ...]} from data/footprint_overrides.csv; [] means no footprint,
-    None means hide the building."""
+    None means hide the building, "parcel" means draw its parcel as its footprint."""
     out = {}
     if not os.path.exists(OVERRIDES):
         return out
@@ -154,6 +156,9 @@ def load_overrides(by_id):
             ids = r["overture_ids"].split()
             if ids == ["hide"]:
                 out[r["key"].strip()] = None
+                continue
+            if ids == ["parcel"]:
+                out[r["key"].strip()] = "parcel"
                 continue
             unknown = [i for i in ids if i not in by_id]
             if unknown:
@@ -179,7 +184,7 @@ def floor_areas():
                     gfa = float(r["Property GFA - Self-Reported (ft²)"])
                 except ValueError:
                     gfa = 0
-                out[address] = max(out.get(address, 0), gfa, sizes.get(r["Oak Park Feature ID"], 0))
+                out[address] = max(out.get(address, 0), gfa, sizes.get(address_fixes.feature_id(r, year_of(path)), 0))
     with open(UNLISTED) as f:
         for feat in json.load(f)["features"]:
             out[feat["properties"]["id"]] = feat["properties"].get("assessor_sf") or 0
@@ -203,7 +208,7 @@ def buildings():
             for r in csv.DictReader(f):
                 address = address_fixes.address(r, year_of(path))
                 if address:
-                    parent[find("addr:" + address)] = find("id:" + r["Oak Park Feature ID"])
+                    parent[find("addr:" + address)] = find("id:" + address_fixes.feature_id(r, year_of(path)))
     return lambda key: find("addr:" + key) if "addr:" + key in parent else "key:" + key
 
 
@@ -314,6 +319,14 @@ def feature(key, kind, pieces):
     }
 
 
+def parcel_feature(key, kind, geom):
+    """A building drawn with its parcel's outline (override "parcel"): for a building
+    that exists but has no footprint in OpenStreetMap/Overture yet."""
+    f = feature(key, kind, [(geom, area(geom), None, None, None)])
+    f["properties"].update({"count": 0, "overture_ids": [], "from_parcel": True})
+    return f
+
+
 def hidden(key, kind):
     return {"type": "Feature", "geometry": None,
             "properties": {"key": key, "kind": kind, "hidden": True}}
@@ -323,7 +336,7 @@ def main():
     footprints, by_id = load_footprints()
     tree = STRtree([fp["geom"] for fp in footprints])
     overrides = load_overrides(by_id)
-    claimed = {fp["id"] for fps in overrides.values() if fps for fp in fps}
+    claimed = {fp["id"] for fps in overrides.values() if isinstance(fps, list) for fp in fps}
     sizes = floor_areas()
     building_of = buildings()
     out, missing, too_small, seen, matched, kinds, parcel_geoms = [], [], [], set(), {}, {}, {}
@@ -339,6 +352,8 @@ def main():
                 if key in overrides:
                     if overrides[key] is None:
                         out.append(hidden(key, kind))
+                    elif overrides[key] == "parcel":
+                        out.append(parcel_feature(key, kind, parcel_geoms[key]))
                     elif overrides[key]:
                         out.append(feature(key, kind, [piece(fp) for fp in overrides[key]]))
                     continue
@@ -358,7 +373,8 @@ def main():
     # doesn't change when the export lists the building under another address.
     union = {}
     for key in seen:
-        own = matched[key][1] if key in matched else [piece(fp) for fp in overrides.get(key) or []]
+        fps = overrides.get(key)
+        own = matched[key][1] if key in matched else [piece(fp) for fp in fps] if isinstance(fps, list) else []
         pieces = union.setdefault(building_of(key), [])
         pieces += [pc for pc in own if pc[2] not in {q[2] for q in pieces}]
     unified = 0
@@ -384,6 +400,8 @@ def main():
     for key, fps in overrides.items():
         if key not in seen and fps is None:
             out.append(hidden(key, "unlisted" if ":" in key else "listed"))
+        elif key not in seen and fps == "parcel":
+            print("  footprint_overrides.csv: %s has no parcel to draw" % key)
         elif key not in seen and fps:
             out.append(feature(key, "unlisted" if ":" in key else "listed", [piece(fp) for fp in fps]))
     by_fp = {}

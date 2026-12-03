@@ -38,6 +38,8 @@ import re
 import urllib.parse
 import urllib.request
 
+import address_fixes
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 ADDRESSES = os.path.join(DATA, "parcel_addresses.csv")
@@ -158,9 +160,13 @@ def main():
     addresses = set()
     for path in glob.glob(os.path.join(DATA, "op-benchmarking-*.csv")):
         with open(path, encoding="utf-8-sig", newline="") as f:
+            year = re.search(r"(\d{4})", os.path.basename(path)).group(1)
             for r in csv.DictReader(f):
-                if r["CPL Property Address"].strip():
-                    addresses.add(r["CPL Property Address"].strip())
+                # The export's address and the fixed one (data/address_fixes.csv),
+                # which can fill in a blank address.
+                for a in (r["CPL Property Address"].strip(), address_fixes.address(r, year)):
+                    if a:
+                        addresses.add(a)
 
     points = load_geocoded()
     centroids = {}

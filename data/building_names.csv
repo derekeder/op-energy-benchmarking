@@ -1,2 +1,5 @@
-feature_id,name,type,note
-2622634,West Suburban Medical Center,Hospital (General Medical & Surgical),"Hospital campus at 1-3 Erie Ct (owner listed as MacNeal Hospital); the Village's exports leave the property name and type blank"
+feature_id,name,type,est_sf,note
+2622634,West Suburban Medical Center,Hospital (General Medical & Surgical),,Hospital campus at 1-3 Erie Ct (owner listed as MacNeal Hospital); the Village's exports leave the property name and type blank
+261038,Saint Catherine of Siena Roman Catholic Church,Worship Facility,44000,"38 N Austin Blvd (St. Catherine of Siena-St. Lucy parish); the exports leave the name blank; est_sf is the footprint estimate from scripts/estimated_buildings.py (14,664 ft² footprint x 3 floors from lidar height), since it's tax-exempt with no Assessor size"
+2622171,De Vere Apartments,,,"317 S Oak Park Ave; the exports name it ""ed canedo"" (a person's name)"
+2622620,Grace Episcopal Church,Worship Facility,42400,"924 Lake St; the exports leave the name blank (owner Grace Episcopal Church). est_sf: 21,221 ft² OSM footprint x 2 floors (6.7 m lidar height / 3.5 m), as in scripts/estimated_buildings.py; tax-exempt with no Assessor size"

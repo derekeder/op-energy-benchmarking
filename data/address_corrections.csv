@@ -53,3 +53,7 @@ address,corrected_address,pins,note
 612 HARRISON ST,,1618227026,Clarence and Harrison I; Assessor building on same block matches self-reported size (4%) - verify
 123 MADISON ST,,1617104035 1617104032,Village Hall; tax-exempt parcel listed by the Assessor as 529 S Lyman Ave
 900 S EAST AVE,,1618411001,East Ave Fire Station; tax-exempt parcel
+708 LAKE ST,,1607218032,"District House condominiums (147 N Euclid), Assessor condo keypin; the address matched the AT&T building parcels at 714 Lake"
+638 HARRISON ST,,1618226032,"Greenplan Harrison, 638-642 Harrison St: the Assessor lists it as 642 Harrison (1618226032, 16,638 ft², the same as the self-reported area); the address matched the parcel next door"
+914 MADISON ST,,1607325018,"National Shopping Plazas (2622000): the building is on the parcel directly west, 916 Madison (Dollar Tree); the Assessor groups both parcels in one retail record"
+6209 NORTH AVE,,1605102032,"DDI Holdings (266356): the Assessor lists the building as 6201 North (1605102032, 13,697 ft² retail); the address had matched a parcel by nearest house number"

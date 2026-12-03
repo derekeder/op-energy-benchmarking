@@ -63,14 +63,6 @@ window.OPData = (function () {
 
   // Rows filed under the wrong Feature ID, moved to the right building. The
   // address is cleared so the row takes the building's address from another year.
-  var ID_FIXES = [
-    // 2022: the garage's report (named "OPRF Garage", 90,900 ft²) was filed under
-    // the high school's ID, at the school's address.
-    { year: "2022", from: "269818", to: "2621397", name: "OPRF Garage", clearAddress: true },
-    // 2023-2025: Oak Park Pleasant Building was filed as "02622166", a typo of its
-    // 2022 ID. (Its address is fixed in data/address_fixes.csv.)
-    { from: "02622166", to: "2622166" }
-  ];
 
   function num(v) {
     var n = parseFloat(v);
@@ -111,7 +103,7 @@ window.OPData = (function () {
     });
   }
 
-  function buildYears(raw, years, unlisted, addressFixes, names) {
+  function buildYears(raw, years, unlisted, addressFixes, names, idFixes) {
     // Address fixes first: they're keyed by the export's Feature ID.
     years.forEach(function (y) {
       raw[y].forEach(function (row) {
@@ -122,25 +114,37 @@ window.OPData = (function () {
         if (fix) row[COL.address] = fix.address;
       });
     });
-    ID_FIXES.forEach(function (fix) {
-      (fix.year ? [fix.year] : years).forEach(function (y) {
+    // Rows filed under another building's Feature ID (data/id_fixes.csv; the
+    // scripts apply the same file via scripts/address_fixes.py).
+    (idFixes || []).forEach(function (fix) {
+      var fixYears = (fix.years || "").trim() ? fix.years.trim().split(/\s+/) : years;
+      fixYears.forEach(function (y) {
         (raw[y] || []).forEach(function (row) {
-          if ((row[COL.id] || "").trim() !== fix.from) return;
-          if (fix.name && (row[COL.name] || "").trim() !== fix.name) return;
-          row[COL.id] = fix.to;
-          if (fix.clearAddress) row[COL.address] = "";
+          if ((row[COL.id] || "").trim() !== fix.from_id.trim()) return;
+          if ((fix.name || "").trim() && (row[COL.name] || "").trim() !== fix.name.trim()) return;
+          row[COL.id] = fix.to_id.trim();
+          row._moved = true;
+          if ((fix.clear_address || "").trim().toLowerCase() === "yes") row[COL.address] = "";
         });
       });
     });
-    // Names and property types for buildings the exports leave blank
-    // (data/building_names.csv). Only fills blanks.
+    // A moved row can land in a year where the building has its own row (the same
+    // report filed under both IDs, or a blank listing): keep the reported one, then
+    // the building's own row (a moved row can carry the other building's owner),
+    // then the one with more fields filled in.
+    function completeness(row) {
+      return (isReported(row) ? 10000 : 0) + (num(row[COL.ghg]) !== null ? 1000 : 0) + (row._moved ? 0 : 500) +
+        Object.keys(row).filter(function (k) { return typeof row[k] === "string" && row[k].trim(); }).length;
+    }
+    // Names and property types from data/building_names.csv. A name there replaces
+    // the export's (which can be blank or a person's name); a type only fills a blank.
     var infoById = {};
     (names || []).forEach(function (n) { if (n.feature_id) infoById[n.feature_id.trim()] = n; });
     years.forEach(function (y) {
       raw[y].forEach(function (row) {
         var info = infoById[(row[COL.id] || "").trim()];
         if (!info) return;
-        if ((info.name || "").trim() && !(row[COL.name] || "").trim()) row[COL.name] = info.name.trim();
+        if ((info.name || "").trim()) row[COL.name] = info.name.trim();
         if ((info.type || "").trim() && !(row[COL.type] || "").trim()) row[COL.type] = info.type.trim();
       });
     });
@@ -151,15 +155,16 @@ window.OPData = (function () {
         var id = (row[COL.id] || "").trim();
         if (!id) return;
         row._listed = true;
-        (byId[id] = byId[id] || {})[y] = row;
         var g = num(row[COL.gfa]);
         if (g !== null) maxGfa[id] = Math.max(maxGfa[id] || 0, g);
+        var rows = byId[id] = byId[id] || {};
+        if (!rows[y] || completeness(row) > completeness(rows[y])) rows[y] = row;
       });
     });
 
-    // Some exports leave the address blank (OPRF Garage in 2023 and 2024, and the
-    // ID_FIXES rows above). Map
-    // shapes are matched by address, so borrow it from the nearest year that has one.
+    // Some exports leave the address blank (OPRF Garage in 2023 and 2024, and rows
+    // moved with clear_address in id_fixes.csv). Map shapes are matched by address,
+    // so borrow it from the nearest year that has one.
     Object.keys(byId).forEach(function (id) {
       var withAddress = Object.keys(byId[id]).filter(function (y) {
         return (byId[id][y][COL.address] || "").trim();
@@ -248,11 +253,12 @@ window.OPData = (function () {
         return parseCSV(baseurl + "/data/op-benchmarking-" + y + ".csv");
       }).concat([unlisted, parseCSV(baseurl + "/data/assessor_sizes.csv"),
                  parseCSV(baseurl + "/data/address_fixes.csv"), hidden,
-                 parseCSV(baseurl + "/data/building_names.csv")])).then(function (lists) {
+                 parseCSV(baseurl + "/data/building_names.csv"),
+                 parseCSV(baseurl + "/data/id_fixes.csv")])).then(function (lists) {
         var raw = {};
         years.forEach(function (y, i) { raw[y] = lists[i]; });
         var rowsByYear = buildYears(raw, years, lists[years.length], lists[years.length + 2] || [],
-                                    lists[years.length + 4] || []);
+                                    lists[years.length + 4] || [], lists[years.length + 5] || []);
         // Assessor building area for listed buildings, by Feature ID.
         var sizes = {};
         lists[years.length + 1].forEach(function (r) {
@@ -262,6 +268,18 @@ window.OPData = (function () {
         years.forEach(function (y) {
           rowsByYear[y].forEach(function (row) {
             if (!row._assessor_sf && sizes[row[COL.id]]) row._assessor_sf = sizes[row[COL.id]];
+          });
+        });
+        // Footprint floor-area estimates for listed buildings with no Assessor size
+        // (est_sf in data/building_names.csv), used like an estimated building's.
+        var estSizes = {};
+        (lists[years.length + 4] || []).forEach(function (r) {
+          var sf = num(r.est_sf);
+          if (sf !== null) estSizes[(r.feature_id || "").trim()] = sf;
+        });
+        years.forEach(function (y) {
+          rowsByYear[y].forEach(function (row) {
+            if (!row._est_sf && estSizes[row[COL.id]]) row._est_sf = estSizes[row[COL.id]];
           });
         });
         return dropHidden(rowsByYear, years, lists[years.length + 3] || {});

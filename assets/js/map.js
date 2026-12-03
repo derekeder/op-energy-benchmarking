@@ -248,8 +248,17 @@
     };
   }
 
-  // Building footprint when one was found on the matched parcel, then the parcel
-  // polygon, then the geocoded point.
+  // Building footprint when one was found (or estimated, for unlisted tax-exempt
+  // buildings); otherwise a point, so parcel lines never show on the map. The point
+  // is the geocoded address, else the middle of the building's parcel.
+  function centerOf(geom) {
+    if (!geom) return null;
+    var rings = geom.type === "Polygon" ? [geom.coordinates[0]]
+      : geom.type === "MultiPolygon" ? geom.coordinates.map(function (p) { return p[0]; }) : [];
+    var x = 0, y = 0, n = 0;
+    rings.forEach(function (ring) { ring.forEach(function (c) { x += c[0]; y += c[1]; n++; }); });
+    return n ? [x / n, y / n] : null;
+  }
   function toGeoJSON(rows, ranks) {
     var parcelIndex = {};
     if (parcels) {
@@ -262,17 +271,15 @@
       var address = (row[COL.address] || "").trim();
       var key = row._unlisted ? row[COL.id] : address;
       if (hidden[key]) return; // part of another building's campus (footprint_overrides.csv)
-      var geom = footprints[key] || row._geometry || parcelIndex[address];
+      // Combined parcels (parcelShaped) aren't a footprint either.
+      var geom = (!parcelShaped[key] && footprints[key]) || (row._estimated ? row._geometry : null);
       if (!geom) {
-        var coords = geocoded[address];
+        var coords = geocoded[address] ||
+          centerOf(row._geometry || parcelIndex[address] || footprints[key]);
         if (coords) geom = { type: "Point", coordinates: coords };
       }
       if (geom) {
-        var props = properties(row, ranks);
-        // Parcels draw above footprints: a building whose parcel sits inside another
-        // building's footprint (see scripts/match_footprints.py) stays visible.
-        props.onTop = footprints[key] && !parcelShaped[key] ? 0 : 1;
-        features.push({ type: "Feature", geometry: geom, properties: props });
+        features.push({ type: "Feature", geometry: geom, properties: properties(row, ranks) });
       }
     });
     return { type: "FeatureCollection", features: features };
@@ -440,7 +447,6 @@
       type: "fill",
       source: "buildings",
       filter: POLYGON,
-      layout: { "fill-sort-key": ["get", "onTop"] },
       paint: {
         // Non-reporting buildings are grey, apart from the light middle emissions color.
         "fill-color": ["case", ["get", "reported"], FILL_COLOR, MISSING_FILL],
@@ -452,7 +458,6 @@
       type: "line",
       source: "buildings",
       filter: POLYGON,
-      layout: { "line-sort-key": ["get", "onTop"] },
       paint: {
         "line-color": ["case", ["get", "reported"], "#333333", MISSING_STROKE],
         "line-width": ["case", ["get", "reported"], 0.5, 1.5],

@@ -204,14 +204,16 @@ def benchmarking_buildings():
         year = re.search(r"(\d{4})", os.path.basename(path)).group(1)
         with open(path, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
-                fid = r[ID].strip()
-                if not fid:
+                if not r[ID].strip():
                     continue
+                fid = address_fixes.feature_id(r, year)  # data/id_fixes.csv
                 r[ADDR] = address_fixes.address(r, year)
                 b = buildings.setdefault(fid, {"names": [], "addresses": [], "max_gfa": None,
                                                "years_listed": [], "years_reported": []})
-                b["years_listed"].append(year)
-                if num(r[GHG]) is not None:
+                # A moved row can share a year with the building's own row (id_fixes.csv).
+                if year not in b["years_listed"]:
+                    b["years_listed"].append(year)
+                if num(r[GHG]) is not None and year not in b["years_reported"]:
                     b["years_reported"].append(year)
                 for k, col in (("names", NAME), ("addresses", ADDR)):
                     v = r[col].strip()

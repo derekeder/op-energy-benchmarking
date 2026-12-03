@@ -172,6 +172,8 @@ html, body { height: 100%; }
 .years-table tbody th { text-align: left; font-weight: 400; color: var(--text-secondary); }
 .years-table .text { text-align: right; }
 .years-table .empty { color: var(--text-muted); }
+.years-table .flagged { color: var(--text-muted); text-decoration: line-through; text-decoration-color: #d01c8b; }
+.badge.likely-error { background: #fbe3f0; color: #8a1259; text-decoration: none; display: inline-block; margin-top: 2px; }
 
 /* ---------- emissions ranking pages (highest, lowest) ---------- */
 .page-lede { max-width: 70ch; }

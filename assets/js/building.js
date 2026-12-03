@@ -51,6 +51,17 @@
     return { text: "Did not report", cls: "missing" };
   }
 
+  // A report that counts as reported but whose emissions per ft² are implausible
+  // (over OPData.FLAG_KG_PER_SF): left out of the rankings and flagged here.
+  function likelyError(row) {
+    return isReported(row) && !OPData.isRankable(row);
+  }
+  function errorNote(row) {
+    var gfa = num(row[COL.gfa]);
+    return "Likely error: " + fmt(1000 * num(row[COL.ghg]) / gfa, 0) + " kg CO2e per ft², over the " +
+      OPData.FLAG_KG_PER_SF + " kg limit used to rank buildings";
+  }
+
   function notFound() {
     document.getElementById("building-title").textContent = "Building not found";
     document.getElementById("building-subtitle").innerHTML =
@@ -64,24 +75,29 @@
     return geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates];
   }
 
-  // Building footprint filled, inside a dashed outline of its parcel. Either may
-  // be missing; with neither, there's no map. fill is the building's GHG color from
-  // the main map (its latest reported year), or null if it never reported: then it's
-  // drawn like a non-reporting building on the main map (grey fill and outline).
+  // The building's footprint, filled; with no footprint, a dot in the middle of its
+  // parcel (parcel lines aren't drawn, as on the main map). With neither, there's no
+  // map. fill is the building's GHG color from the main map (its latest reported
+  // year), or null if it never reported: then it's drawn like a non-reporting
+  // building on the main map (grey fill and outline).
   var MISSING_STROKE = "#7a7974";
   function renderMap(parcel, footprint, fill) {
     var shapeFill = fill || "#c3c2b7", shapeOpacity = fill ? 0.85 : 0.6;
     var shapeLine = fill ? "#333333" : MISSING_STROKE, shapeWidth = fill ? 1 : 2;
-    var shapePaint = { "line-color": shapeLine, "line-width": shapeWidth };
     var mapEl = document.getElementById("building-map");
-    if (!parcel && !footprint) {
+    var coords = [];
+    (footprint ? polygonsOf(footprint) : polygonsOf(parcel))
+      .forEach(function (poly) { poly[0].forEach(function (p) { coords.push(p); }); });
+    if (!coords.length) {
       mapEl.classList.add("no-map");
       mapEl.textContent = "No building or parcel shape available for this building.";
       return;
     }
-    var coords = [];
-    polygonsOf(parcel).concat(polygonsOf(footprint))
-      .forEach(function (poly) { poly[0].forEach(function (p) { coords.push(p); }); });
+    var point = null;
+    if (!footprint) {
+      var sum = coords.reduce(function (a, p) { return [a[0] + p[0], a[1] + p[1]]; }, [0, 0]);
+      point = [sum[0] / coords.length, sum[1] / coords.length];
+    }
     var bounds = coords.reduce(function (b, p) {
       return [[Math.min(b[0][0], p[0]), Math.min(b[0][1], p[1])], [Math.max(b[1][0], p[0]), Math.max(b[1][1], p[1])]];
     }, [[Infinity, Infinity], [-Infinity, -Infinity]]);
@@ -98,23 +114,16 @@
     // the canvas sized to its box.
     if (window.ResizeObserver) new ResizeObserver(function () { map.resize(); }).observe(mapEl);
     map.on("load", function () {
-      if (parcel) {
-        // With a footprint, the parcel is context only: a dashed grey outline.
-        // Without one, the parcel is the building's shape, as on the main map.
-        map.addSource("parcel", { type: "geojson", data: { type: "Feature", geometry: parcel, properties: {} } });
-        map.addLayer({ id: "parcel-fill", type: "fill", source: "parcel",
-          paint: { "fill-color": footprint ? MISSING_STROKE : shapeFill, "fill-opacity": footprint ? 0.06 : shapeOpacity } });
-        map.addLayer({ id: "parcel-line", type: "line", source: "parcel",
-          paint: footprint
-            ? { "line-color": MISSING_STROKE, "line-width": 1.5, "line-dasharray": [2, 2] }
-            : shapePaint });
-      }
       if (footprint) {
         map.addSource("footprint", { type: "geojson", data: { type: "Feature", geometry: footprint, properties: {} } });
         map.addLayer({ id: "footprint-fill", type: "fill", source: "footprint",
           paint: { "fill-color": shapeFill, "fill-opacity": shapeOpacity } });
         map.addLayer({ id: "footprint-line", type: "line", source: "footprint",
-          paint: shapePaint });
+          paint: { "line-color": shapeLine, "line-width": shapeWidth } });
+      } else {
+        map.addSource("point", { type: "geojson", data: { type: "Feature", geometry: { type: "Point", coordinates: point }, properties: {} } });
+        map.addLayer({ id: "point", type: "circle", source: "point",
+          paint: { "circle-radius": 8, "circle-color": shapeFill, "circle-stroke-color": shapeLine, "circle-stroke-width": 2 } });
       }
     });
   }
@@ -151,7 +160,12 @@
 
   function renderTrendChart(rows, opts) {
     // Only years that count as reported (OPData.isReported) are plotted.
-    var data = YEARS.map(function (y) { return { year: y, v: isReported(rows[y]) ? num(rows[y][opts.col]) : null }; });
+    // opts.flagErrors: leave out likely-error years (likelyError), labeled as such.
+    var data = YEARS.map(function (y) {
+      var err = !!opts.flagErrors && likelyError(rows[y]);
+      return { year: y, v: isReported(rows[y]) && !err ? num(rows[y][opts.col]) : null,
+               err: err ? num(rows[y][opts.col]) : null, note: err ? errorNote(rows[y]) : "" };
+    });
     var values = data.filter(function (d) { return d.v !== null; }).map(function (d) { return d.v; });
     var section = document.getElementById(opts.sectionId);
     if (!values.length) { section.hidden = true; return; }
@@ -242,7 +256,7 @@
           fill: "var(--text-primary)" }, fmt(d.v, d.v < 10 ? 1 : opts.digits)));
       } else {
         g.appendChild(el("text", { x: cx, y: y(0) - 6, "text-anchor": "middle", "font-size": 11,
-          fill: "var(--text-muted)" }, "No data"));
+          fill: "var(--text-muted)" }, d.err !== null ? "Likely error" : "No data"));
       }
       g.appendChild(el("text", { x: cx, y: H - 6, "text-anchor": "middle", "font-size": 12,
         fill: "var(--text-secondary)" }, d.year));
@@ -252,6 +266,8 @@
         var box = chart.getBoundingClientRect();
         tip.innerHTML = "<strong>" + d.year + "</strong><br>" + (d.v !== null
           ? fmt(d.v, 1) + ' <span class="muted">' + opts.unit + "</span>"
+          : d.err !== null ? fmt(d.err, 1) + ' <span class="muted">' + opts.unit + "</span><br>" +
+            '<span class="muted">' + d.note + "</span>"
           : '<span class="muted">No value reported</span>') +
           (ref[i] != null ? '<br><span class="muted">' + opts.reference.label + ": " + fmt(ref[i], 1) + "</span>" : "");
         tip.hidden = false;
@@ -357,6 +373,8 @@
       ["Data administrator", latest(rows, "Property Data Administrator")],
       // Only the Assessor's building area; tax-exempt buildings have none, so no row.
       ["Floor area (Cook County Assessor)", any._assessor_sf ? fmt(any._assessor_sf) + " ft²" : ""],
+      // With no Assessor size (tax-exempt), a listed building's footprint estimate.
+      ["Floor area (estimated from footprint)", !any._assessor_sf && !any._unlisted && any._est_sf ? fmt(any._est_sf) + " ft²" : ""],
       ["Residential units", (function (u) { return u === null ? "" : fmt(u); })(num(latest(rows, "Multifamily Housing - Total Number of Residential Living Units")))],
       ["Parcel PINs", pins.map(formatPin).join(", ")],
       ["Oak Park Feature ID", any._unlisted ? "" : id]
@@ -366,7 +384,7 @@
       .map(function (d) { return "<dt>" + d[0] + "</dt><dd>" + (d[2] ? d[1] : esc(d[1])) + "</dd>"; })
       .join("");
 
-    renderTrendChart(rows, { col: COL.ghg, sectionId: "ghg-section", chartId: "ghg-chart", unit: "t CO2e", digits: 0 });
+    renderTrendChart(rows, { col: COL.ghg, sectionId: "ghg-section", chartId: "ghg-chart", unit: "t CO2e", digits: 0, flagErrors: true });
     // National median for the building's property type in each year (its latest
     // type for years without a report).
     var latestType = latest(rows, COL.type);
@@ -397,6 +415,11 @@
         if (!v || v === ".") return '<td class="num empty">—</td>';
         if (f[2] === null) return '<td class="text">' + esc(v) + "</td>";
         var n = num(v);
+        // Total emissions in a likely-error year: the value, tagged.
+        if (f[1] === COL.ghg && likelyError(rows[y])) {
+          return '<td class="num flagged" title="' + esc(errorNote(rows[y])) + '">' + fmt(n, f[2]) +
+            '<br><span class="badge likely-error">Likely error</span></td>';
+        }
         return '<td class="num">' + (n === null ? esc(v) : fmt(n, f[2])) + "</td>";
       }).join("") + "</tr>";
     }).join("");
@@ -415,6 +438,12 @@
             OPData.FLAG_KG_PER_SF + " kg CO2e per ft², which are likely errors. Each is shaded by quarter, " +
             "darkest for the highest-emitting 25%." : "";
         })(YEARS.filter(function (y) { return ranks[y]; }).pop()) +
+        (function (errYears) {
+          return errYears.length ? " The " + errYears.join(" and ") + " emissions " +
+            (errYears.length > 1 ? "values are" : "value is") + " marked as a likely error: more than " +
+            OPData.FLAG_KG_PER_SF + " kg CO2e per square foot, far above any other building, so " +
+            (errYears.length > 1 ? "they're" : "it's") + " left out of the chart and the rankings." : "";
+        })(YEARS.filter(function (y) { return likelyError(rows[y]); })) +
         " Charts show reported years only.";
   }
 

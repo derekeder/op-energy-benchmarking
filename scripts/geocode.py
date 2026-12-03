@@ -12,7 +12,10 @@ import glob
 import io
 import os
 import urllib.request
+import re
 import uuid
+
+import address_fixes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -26,10 +29,13 @@ def source_addresses():
     addresses = set()
     for path in sorted(glob.glob(os.path.join(DATA, "op-benchmarking-*.csv"))):
         with open(path, encoding="utf-8-sig", newline="") as f:
+            year = re.search(r"(\d{4})", os.path.basename(path)).group(1)
             for row in csv.DictReader(f):
-                a = row[ADDRESS_COL].strip()
-                if a:
-                    addresses.add(a)
+                # The export's address and the fixed one (data/address_fixes.csv),
+                # which can fill in a blank address.
+                for a in (row[ADDRESS_COL].strip(), address_fixes.address(row, year)):
+                    if a:
+                        addresses.add(a)
     return addresses
 
 
