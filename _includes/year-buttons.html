@@ -5,4 +5,7 @@
     <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-year="{{ y }}" aria-checked="{% if forloop.last %}true{% else %}false{% endif %}" tabindex="{% if forloop.last %}0{% else %}-1{% endif %}">{{ y }}</button>
     {% endfor %}
   </div>
+  {%- for p in site.partial_years %}
+  <p class="hint year-note mt-1 mb-0" data-year-note="{{ p[0] }}" hidden>{{ p[0] }} reports are still coming in (deadline {{ p[1] }}), so its numbers are partial.</p>
+  {%- endfor %}
 </div>

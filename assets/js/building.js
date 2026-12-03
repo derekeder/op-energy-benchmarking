@@ -448,6 +448,10 @@
             OPData.FLAG_KG_PER_SF + " kg CO2e per square foot, far above any other building, so " +
             (errYears.length > 1 ? "they're" : "it's") + " left out of the chart and the rankings." : "";
         })(YEARS.filter(function (y) { return likelyError(rows[y]); })) +
+        Object.keys(window.SITE.partial_years || {}).map(function (y) {
+          return " " + y + " reports are still coming in (deadline " + window.SITE.partial_years[y] +
+            "), so “Did not report” for " + y + " may change.";
+        }).join("") +
         " Charts show reported years only.";
   }
 

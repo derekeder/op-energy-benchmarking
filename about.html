@@ -71,6 +71,13 @@ permalink: /about/
       and left out of the rankings.
     </p>
 
+    {%- for p in site.partial_years %}
+    <p>
+      {{ p[0] }} is still partial: owners have until {{ p[1] }} to report {{ p[0] }} data, so more
+      {{ p[0] }} reports will come in, and buildings shown as not reporting may still report.
+    </p>
+    {%- endfor %}
+
     <h2 class="h5">Data sources</h2>
     <ul>
       <li>

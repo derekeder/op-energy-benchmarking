@@ -306,8 +306,15 @@ window.OPData = (function () {
         b.setAttribute("aria-checked", on ? "true" : "false");
         b.tabIndex = on ? 0 : -1;
       });
+      showNote(String(year));
       if (fire && changed) listeners.forEach(function (fn) { fn(); });
     }
+    // The selected year's partial-year note (site.partial_years), if any.
+    var notes = Array.prototype.slice.call(root.parentNode.querySelectorAll("[data-year-note]"));
+    function showNote(year) {
+      notes.forEach(function (n) { n.hidden = n.dataset.yearNote !== year; });
+    }
+    showNote(current().dataset.year);
     buttons.forEach(function (b, i) {
       b.addEventListener("click", function () { set(b.dataset.year, true); });
       b.addEventListener("keydown", function (e) {

@@ -12,6 +12,9 @@ scripts:
     <p class="text-body-secondary mb-0 page-lede">
       Covered buildings, 10,000 square feet and larger, that haven't reported their energy use in
       any year since {{ site.benchmarking_years | first }}<span id="nr-count"></span>. Largest first.
+      {%- for p in site.partial_years %}
+      {{ p[0] }} reports are still coming in (deadline {{ p[1] }}), so some of these may still report.
+      {%- endfor %}
     </p>
   </header>
 
