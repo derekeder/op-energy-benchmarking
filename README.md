@@ -41,6 +41,10 @@ under the buildings. It needs a Mapbox public token (`pk.…`) in `mapbox_token`
 design, so restrict the token to the site's URLs (and `http://localhost:4000`) in your
 Mapbox account. Restart Jekyll after changing `_config.yml`.
 
+Google Analytics (`google_analytics` in `_config.yml`, a GA4 measurement ID) is only
+added to production builds (`JEKYLL_ENV=production`, set by the Pages workflow), so
+local development isn't tracked.
+
 ## Data
 
 - `data/op-benchmarking-YYYY.csv`: yearly benchmarking exports from the BEAM portal. To add a year, drop in the CSV and add the year to `benchmarking_years` in `_config.yml`.

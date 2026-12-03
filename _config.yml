@@ -11,6 +11,10 @@ benchmarking_years: [2022, 2023, 2024, 2025]
 partial_years:
   2025: December 31, 2026
 
+# Google Analytics 4 measurement ID. Only loaded in production builds (the Pages
+# workflow sets JEKYLL_ENV=production), so local visits aren't counted.
+google_analytics: G-V1PPSB8PJP
+
 # Mapbox public access token (pk.…) for the satellite basemap toggle. Public tokens
 # are meant for browser code; restrict it to the site's URLs in your Mapbox account.
 # Leave blank to hide the toggle.

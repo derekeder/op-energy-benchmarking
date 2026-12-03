@@ -255,3 +255,8 @@ html, body { height: 100%; }
 .about p, .about li { line-height: 1.6; }
 .about li + li { margin-top: 0.35rem; }
 .site-navbar .nav-link { white-space: nowrap; }
+
+/* Building page: prompt owners to report (links to the Village's BEAM help desk). */
+.report-alert { background: #e8f1fb; border: 1px solid #a9c8ec; color: #123a63; padding: 10px 14px; font-size: 0.95rem; }
+.report-alert a { color: #0b4f9c; font-weight: 600; }
+.report-alert a:hover { color: #083a73; }
