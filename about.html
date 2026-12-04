@@ -47,8 +47,8 @@ permalink: /about/
 
     <h2 class="h5">Which buildings count</h2>
     <p>
-      The Village’s list of buildings is the starting point. Not every large building is on it, so the
-      site also counts buildings of 10,000 square feet or more that the list leaves out:
+      The Village’s list of buildings is the starting point. However, not every large building is on it, so the
+      site also counts buildings that are 10,000 square feet or more that the list leaves out from:
     </p>
     <ul>
       <li>buildings the Cook County Assessor’s records put at 10,000 square feet or more, and</li>
@@ -102,14 +102,40 @@ permalink: /about/
 
     <h2 class="h5">Limitations</h2>
     <p>
-      Benchmarking reports are self-reported and not verified here. Some reports have errors, some
-      buildings appear under more than one address or ID, and some addresses match the wrong parcel.
-      Many have been corrected by hand, but some surely remain. Floor-area estimates for buildings
-      without an Assessor size are rough. If you spot a mistake, please get in touch.
+      Benchmarking reports are self-reported and not verified. Some reports have errors, some
+      buildings appear under more than one address or ID, and some addresses match the wrong building footprint or parcel.
+      Many have been corrected by hand, but some likely remain. Floor-area estimates for buildings
+      without an Assessor size are rough. If you spot a mistake, please email <a href="mailto:hello@opcan.org">hello@opcan.org</a>.
+    </p>
+    <p>
+      If you are a building owner, <a href='https://oakpark-il.beam-portal.org/helpdesk/kb/'>report your energy and water use data here</a>.
+    </p>
+
+    <h2 class="h5">How it was built</h2>
+    <p>
+      The site is open source. The code, the data and the scripts that process it are on
+      <a href="https://github.com/derekeder/op-energy-benchmarking">GitHub</a>.
+    </p>
+    <ul>
+      <li><a href="https://jekyllrb.com/">Jekyll</a>: static site generator, hosted on <a href="https://pages.github.com/">GitHub Pages</a></li>
+      <li><a href="https://maplibre.org/">MapLibre GL JS</a>: the maps</li>
+      <li><a href="https://carto.com/basemaps">CARTO Positron</a> and <a href="https://www.mapbox.com/maps/satellite">Mapbox Satellite</a>: basemaps</li>
+      <li><a href="https://getbootstrap.com/">Bootstrap</a>: layout and styling</li>
+      <li><a href="https://www.papaparse.com/">Papa Parse</a>: reading the benchmarking data in the browser</li>
+      <li><a href="https://www.python.org/">Python</a> and <a href="https://shapely.readthedocs.io/">Shapely</a>: matching buildings to parcels and footprints, and estimating floor area</li>
+      <li><a href="https://claude.com/product/claude-code">Claude Code</a>: help writing the code</li>
+    </ul>
+
+    <h2 class="h5">Wait, you used Claude? Isn't AI bad for the environment?</h2>
+    <p>
+      Yes, <a href='https://claude.com/product/claude-code'>Claude Code</a> was used to speed up the development of this website. Derek has built many websites like this by hand, but taking on a project of this size and complexity was not something he had time to do. Instead of taking several months, he was able to complete it over a few nights and weekends.
+    </p>
+    <p>
+      If you are curious about the environmental impact, approximately 260M tokens were used with Claude Opus 5.5. This equates to ~12 kg of CO2, equivalent to driving a gas car 30 miles or what the median building in Oak Park emits in about an hour. If this site leads to one building reducing its emissions by 1%, the tradeoff will be more than worth it.
     </p>
 
     <footer class="sources">
-      Website by <a href="https://derekeder.com">Derek Eder</a> and OPCAN with help from Claude
+      Website by <a href="https://derekeder.com">Derek Eder</a> and <a href='https://opcan.org/'>Oak Park Climate Action Network (OPCAN)</a> with help from Claude
     </footer>
   </article>
 </main>
