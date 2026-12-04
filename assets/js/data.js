@@ -423,9 +423,55 @@ window.OPData = (function () {
     return out;
   }
 
-  // Link to a building's detail page.
+  // Each building has a static page at /building/<slug>/, generated at build time
+  // (scripts/building_pages.js writes _data/buildings.json; _plugins/building_pages.rb
+  // makes the pages). The slug is the ID with ":" (Assessor and estimated IDs, like
+  // "estimated:1617131013") swapped for "-". The old /building/?id=<id> URLs redirect.
+  function buildingSlug(id) {
+    return String(id).replace(/:/g, "-");
+  }
   function buildingUrl(baseurl, id) {
-    return (baseurl || "") + "/building/?id=" + encodeURIComponent(id);
+    return (baseurl || "") + "/building/" + encodeURIComponent(buildingSlug(id)) + "/";
+  }
+
+  // A building's page title and one-sentence description, from its rows by year
+  // ({year: row}) and emissions ranks ({year: OPData.ghgRanks entry}). Used for the
+  // page metadata, both at build time (scripts/building_pages.js) and in the browser.
+  // e.g. "De Vere Apartments, 317 S OAK PARK AVE, Oak Park, IL. Multifamily Housing,
+  // 20,176 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025).
+  // 2025 emissions: 127 t CO2e, rank 103 of 202 buildings."
+  function buildingSummary(rows, years, ranks) {
+    function latest(col) {
+      for (var i = years.length - 1; i >= 0; i--) {
+        var v = rows[years[i]] && (rows[years[i]][col] || "").trim();
+        if (v && v !== ".") return v;
+      }
+      return "";
+    }
+    function fmt(n) { return n.toLocaleString("en-US", { maximumFractionDigits: 0 }); }
+    var any = rows[years[years.length - 1]] || rows[years[0]];
+    var name = latest(COL.name);
+    var address = latest(COL.address) || latest(COL.address1);
+    var parts = [[name, address].filter(Boolean).join(", ") + ", Oak Park, IL."];
+    var type = latest(COL.type) || typeLabel(any);
+    var sf = any._assessor_sf || any._est_sf;
+    var facts = [type, sf ? (any._assessor_sf ? "" : "about ") + fmt(sf) + " ft²" : ""].filter(Boolean);
+    if (facts.length) parts.push(facts.join(", ") + ".");
+    if (any._unlisted) {
+      parts.push("Not on the Village’s building energy benchmarking list.");
+    } else {
+      var reported = years.filter(function (y) { return isReported(rows[y]); });
+      parts.push("Reported " + reported.length + " of " + years.length + " years of building energy benchmarking (" +
+        years[0] + "–" + years[years.length - 1] + ").");
+      // Latest reported year, skipping likely errors (reported but not rankable).
+      var y = reported.filter(function (yr) { return isRankable(rows[yr]); }).pop();
+      if (y) {
+        var r = ranks[y];
+        parts.push(y + " emissions: " + fmt(num(rows[y][COL.ghg])) + " t CO2e" +
+          (r ? ", rank " + r.rank + " of " + r.of + " buildings" : "") + ".");
+      }
+    }
+    return { title: name || address || "Building", description: parts.join(" ") };
   }
 
   // Total GHG emissions (t CO2e) color scale, green (least) through pale yellow to
@@ -512,5 +558,5 @@ window.OPData = (function () {
     render();
   }
 
-  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
+  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, buildingSlug: buildingSlug, buildingSummary: buildingSummary, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
 })();

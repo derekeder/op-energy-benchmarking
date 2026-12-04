@@ -1,0 +1,3344 @@
+[
+ {
+  "id": "251018977",
+  "slug": "251018977",
+  "title": "717 SOUTH BLVD",
+  "description": "717 SOUTH BLVD, Oak Park, IL. 6,789 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2610057",
+  "slug": "2610057",
+  "title": "320 CHICAGO AVE",
+  "description": "320 CHICAGO AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2610079",
+  "slug": "2610079",
+  "title": "508 N CUYLER AVE",
+  "description": "508 N CUYLER AVE, Oak Park, IL. 11,157 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261021",
+  "slug": "261021",
+  "title": "Harvey Sr.",
+  "description": "Harvey Sr., 415 S HARVEY AVE, Oak Park, IL. Multifamily Housing, 15,294 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 94 t CO2e, rank 130 of 202 buildings."
+ },
+ {
+  "id": "261038",
+  "slug": "261038",
+  "title": "Saint Catherine of Siena Roman Catholic Church",
+  "description": "Saint Catherine of Siena Roman Catholic Church, 38 N AUSTIN BLVD, Oak Park, IL. Worship Facility, about 44,000 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261040",
+  "slug": "261040",
+  "title": "16-24",
+  "description": "16-24, 16 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 28,062 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 149 t CO2e, rank 91 of 202 buildings."
+ },
+ {
+  "id": "2610423",
+  "slug": "2610423",
+  "title": "Fair Oaks Presbyterian Church",
+  "description": "Fair Oaks Presbyterian Church, 744 FAIR OAKS AVE, Oak Park, IL. Worship Facility. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 68 t CO2e, rank 168 of 202 buildings."
+ },
+ {
+  "id": "261198",
+  "slug": "261198",
+  "title": "301 W Chicago Ave - Oak Park",
+  "description": "301 W Chicago Ave - Oak Park, 301 W CHICAGO AVE, Oak Park, IL. Multifamily Housing, 15,912 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 79 t CO2e, rank 149 of 202 buildings."
+ },
+ {
+  "id": "261203088",
+  "slug": "261203088",
+  "title": "835 Lake Street",
+  "description": "835 Lake Street, 835 LAKE ST, Oak Park, IL. Multifamily Housing. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 270 t CO2e, rank 49 of 202 buildings."
+ },
+ {
+  "id": "2612167",
+  "slug": "2612167",
+  "title": "005235-Oak Park, IL",
+  "description": "005235-Oak Park, IL, 6412 ROOSEVELT RD, Oak Park, IL. Retail Store, 12,727 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 93 t CO2e, rank 132 of 202 buildings."
+ },
+ {
+  "id": "2612208",
+  "slug": "2612208",
+  "title": "West Suburban Montessori School",
+  "description": "West Suburban Montessori School, 1039 S EAST AVE, Oak Park, IL. Other - Education. Reported 1 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 16 t CO2e, rank 200 of 202 buildings."
+ },
+ {
+  "id": "2612459",
+  "slug": "2612459",
+  "title": "Irving Elementary",
+  "description": "Irving Elementary, 1125 S CUYLER AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 476 t CO2e, rank 24 of 202 buildings."
+ },
+ {
+  "id": "2612894",
+  "slug": "2612894",
+  "title": "GP Wesley LLC",
+  "description": "GP Wesley LLC, 901 WESLEY, Oak Park, IL. Multifamily Housing, 33,477 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 208 t CO2e, rank 62 of 202 buildings."
+ },
+ {
+  "id": "2612958",
+  "slug": "2612958",
+  "title": "Garfield Terrace Condominium Association",
+  "description": "Garfield Terrace Condominium Association, 637 GARFIELD ST, Oak Park, IL. Multifamily Housing, 149,715 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 78 t CO2e, rank 153 of 223 buildings."
+ },
+ {
+  "id": "2612984",
+  "slug": "2612984",
+  "title": "Clarence and Harrison II, LLC",
+  "description": "Clarence and Harrison II, LLC, 628 HARRISON ST, Oak Park, IL. Multifamily Housing, 22,212 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 114 t CO2e, rank 112 of 202 buildings."
+ },
+ {
+  "id": "2613018",
+  "slug": "2613018",
+  "title": "Clarence and Harrison I, LLC",
+  "description": "Clarence and Harrison I, LLC, 612 HARRISON ST, Oak Park, IL. Multifamily Housing, 27,624 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 82 t CO2e, rank 159 of 232 buildings."
+ },
+ {
+  "id": "2613028",
+  "slug": "2613028",
+  "title": "Oak Park Conservatory",
+  "description": "Oak Park Conservatory, 615 GARFIELD ST, Oak Park, IL. Other - Public Services. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 406 t CO2e, rank 30 of 202 buildings."
+ },
+ {
+  "id": "2613100",
+  "slug": "2613100",
+  "title": "East Ave Fire Station",
+  "description": "East Ave Fire Station, 900 S EAST AVE, Oak Park, IL. Fire Station. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 32 t CO2e, rank 195 of 202 buildings."
+ },
+ {
+  "id": "2613188",
+  "slug": "2613188",
+  "title": "Elmwood & Garfield",
+  "description": "Elmwood & Garfield, 941 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 14,062 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 81 t CO2e, rank 147 of 202 buildings."
+ },
+ {
+  "id": "2613284",
+  "slug": "2613284",
+  "title": "Lucile Rose Gardens, LLC (CE)",
+  "description": "Lucile Rose Gardens, LLC (CE), 319 HARRISON ST, Oak Park, IL. Multifamily Housing, 12,106 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 60 t CO2e, rank 176 of 202 buildings."
+ },
+ {
+  "id": "2613286",
+  "slug": "2613286",
+  "title": "Harrison and Highland",
+  "description": "Harrison and Highland, 901 HIGHLAND AVE, Oak Park, IL. Multifamily Housing, 15,600 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 95 t CO2e, rank 129 of 202 buildings."
+ },
+ {
+  "id": "2613646",
+  "slug": "2613646",
+  "title": "Longfellow Elementary",
+  "description": "Longfellow Elementary, 715 S HIGHLAND AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 704 t CO2e, rank 16 of 202 buildings."
+ },
+ {
+  "id": "2613766",
+  "slug": "2613766",
+  "title": "741 CLARENCE AVE",
+  "description": "741 CLARENCE AVE, Oak Park, IL. 18,198 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261381128",
+  "slug": "261381128",
+  "title": "435 MADISON ST",
+  "description": "435 MADISON ST, Oak Park, IL. 68,440 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261384698",
+  "slug": "261384698",
+  "title": "Turano Baking Co Office",
+  "description": "Turano Baking Co Office, 6500 ROOSEVELT RD, Oak Park, IL. Office, 25,256 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 432 t CO2e, rank 30 of 232 buildings."
+ },
+ {
+  "id": "261394",
+  "slug": "261394",
+  "title": "Madison and Lombard",
+  "description": "Madison and Lombard, 128 MADISON ST, Oak Park, IL. Multifamily Housing, 15,506 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 161 t CO2e, rank 83 of 202 buildings."
+ },
+ {
+  "id": "2614035",
+  "slug": "2614035",
+  "title": "Wesley House Condominium Association",
+  "description": "Wesley House Condominium Association, 746 S WESLEY AVE, Oak Park, IL. Multifamily Housing, 9,643 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2022 emissions: 12 t CO2e, rank 136 of 140 buildings."
+ },
+ {
+  "id": "2614079",
+  "slug": "2614079",
+  "title": "705 JACKSON BLVD",
+  "description": "705 JACKSON BLVD, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261411",
+  "slug": "261411",
+  "title": "44 MADISON ST",
+  "description": "44 MADISON ST, Oak Park, IL. 12,728 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261417",
+  "slug": "261417",
+  "title": "OAK PARK, Site #43808",
+  "description": "OAK PARK, Site #43808, 11 MADISON ST, Oak Park, IL. Bank Branch, 26,018 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 194 t CO2e, rank 67 of 202 buildings."
+ },
+ {
+  "id": "261431",
+  "slug": "261431",
+  "title": "118 S AUSTIN BVD",
+  "description": "118 S AUSTIN BVD, Oak Park, IL. 13,644 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614376",
+  "slug": "2614376",
+  "title": "845 MADISON ST",
+  "description": "845 MADISON ST, Oak Park, IL. 10,368 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614419",
+  "slug": "2614419",
+  "title": "GFW Oak Park",
+  "description": "GFW Oak Park, 853 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 44,865 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 174 t CO2e, rank 79 of 202 buildings."
+ },
+ {
+  "id": "2614420",
+  "slug": "2614420",
+  "title": "420 Kenilworth Condo Association",
+  "description": "420 Kenilworth Condo Association, 420 S KENILWORTH, Oak Park, IL. Multifamily Housing, 11,640 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 57 t CO2e, rank 200 of 232 buildings."
+ },
+ {
+  "id": "2614508",
+  "slug": "2614508",
+  "title": "Grove Apartments",
+  "description": "Grove Apartments, 442 S GROVE AVE, Oak Park, IL. Multifamily Housing, 49,116 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 106 t CO2e, rank 118 of 202 buildings."
+ },
+ {
+  "id": "2614655",
+  "slug": "2614655",
+  "title": "403 S Kenilworth",
+  "description": "403 S Kenilworth, 403 S KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 26,529 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 131 t CO2e, rank 100 of 202 buildings."
+ },
+ {
+  "id": "2614678",
+  "slug": "2614678",
+  "title": "800 WASHINGTON BLVD",
+  "description": "800 WASHINGTON BLVD, Oak Park, IL. 31,535 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614679",
+  "slug": "2614679",
+  "title": "Tudor Oaks Condominium",
+  "description": "Tudor Oaks Condominium, 801 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 15,594 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 66 t CO2e, rank 182 of 232 buildings."
+ },
+ {
+  "id": "2614696",
+  "slug": "2614696",
+  "title": "P R Condominium",
+  "description": "P R Condominium, 224 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 41,355 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 108 t CO2e, rank 133 of 232 buildings."
+ },
+ {
+  "id": "2614700",
+  "slug": "2614700",
+  "title": "200 S OAK PARK AVE",
+  "description": "200 S OAK PARK AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614720",
+  "slug": "2614720",
+  "title": "710 WASHINGTON BLVD",
+  "description": "710 WASHINGTON BLVD, Oak Park, IL. 22,302 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614721",
+  "slug": "2614721",
+  "title": "720 Washington Blvd",
+  "description": "720 Washington Blvd, 720 WASHINGTON, Oak Park, IL. Multifamily Housing, 14,886 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 71 t CO2e, rank 163 of 202 buildings."
+ },
+ {
+  "id": "2614722",
+  "slug": "2614722",
+  "title": "Euclid Ave United Methodist Church",
+  "description": "Euclid Ave United Methodist Church, 405 S EUCLID AVE, Oak Park, IL. Worship Facility. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 34 t CO2e, rank 213 of 223 buildings."
+ },
+ {
+  "id": "2614788",
+  "slug": "2614788",
+  "title": "401 S GROVE AVE",
+  "description": "401 S GROVE AVE, Oak Park, IL. 34,423 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2614830",
+  "slug": "2614830",
+  "title": "832-840 Washington Boulevard",
+  "description": "832-840 Washington Boulevard, 832 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 42,648 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 254 t CO2e, rank 53 of 202 buildings."
+ },
+ {
+  "id": "2614868",
+  "slug": "2614868",
+  "title": "The Jordan",
+  "description": "The Jordan, 814 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 21,942 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 119 t CO2e, rank 110 of 202 buildings."
+ },
+ {
+  "id": "2614891",
+  "slug": "2614891",
+  "title": "209 Oak Park",
+  "description": "209 Oak Park, 209 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 24,690 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 81 t CO2e, rank 146 of 202 buildings."
+ },
+ {
+  "id": "2614974",
+  "slug": "2614974",
+  "title": "Weston Place Condo Association",
+  "description": "Weston Place Condo Association, 615 WASHINGTON AVE, Oak Park, IL. Multifamily Housing, 47,973 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 65 t CO2e, rank 171 of 202 buildings."
+ },
+ {
+  "id": "2614976",
+  "slug": "2614976",
+  "title": "Brooks Middle",
+  "description": "Brooks Middle, 325 S KENILWORTH AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 783 t CO2e, rank 12 of 202 buildings."
+ },
+ {
+  "id": "2614991",
+  "slug": "2614991",
+  "title": "Lu-Viola Condominium Association",
+  "description": "Lu-Viola Condominium Association, 815 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 33,042 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2022 emissions: 135 t CO2e, rank 68 of 140 buildings."
+ },
+ {
+  "id": "2615032",
+  "slug": "2615032",
+  "title": "Iglesia Fuente de Agua Viva",
+  "description": "Iglesia Fuente de Agua Viva, 1045 S KENILWORTH AVE, Oak Park, IL. Worship Facility, 2,763 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 56 t CO2e, rank 179 of 202 buildings."
+ },
+ {
+  "id": "2615047",
+  "slug": "2615047",
+  "title": "6900 ROOSEVELT RD",
+  "description": "6900 ROOSEVELT RD, Oak Park, IL. 33,129 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615067",
+  "slug": "2615067",
+  "title": "146601 - Rush Oak Park MOB",
+  "description": "146601 - Rush Oak Park MOB, 610 S MAPLE AVE, Oak Park, IL. Medical Office, 141,982 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,315 t CO2e, rank 7 of 202 buildings."
+ },
+ {
+  "id": "2615154",
+  "slug": "2615154",
+  "title": "Pleasant and Kenilworth",
+  "description": "Pleasant and Kenilworth, 201 S KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 26,253 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 190 t CO2e, rank 73 of 202 buildings."
+ },
+ {
+  "id": "2615170",
+  "slug": "2615170",
+  "title": "921 Lake Street",
+  "description": "921 Lake Street, 921 LAKE ST, Oak Park, IL. Multifamily Housing, 16,924 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 96 t CO2e, rank 126 of 202 buildings."
+ },
+ {
+  "id": "2615178",
+  "slug": "2615178",
+  "title": "Greenplan 914 NB LLC",
+  "description": "Greenplan 914 NB LLC, 914 NORTH BLVD, Oak Park, IL. Multifamily Housing, 16,283 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 63 t CO2e, rank 174 of 202 buildings."
+ },
+ {
+  "id": "2615184",
+  "slug": "2615184",
+  "title": "875 LAKE ST",
+  "description": "875 LAKE ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615186",
+  "slug": "2615186",
+  "title": "110 N Kenilworth Avenue",
+  "description": "110 N Kenilworth Avenue, 110 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 59,277 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 271 t CO2e, rank 48 of 202 buildings."
+ },
+ {
+  "id": "2615231",
+  "slug": "2615231",
+  "title": "855 Lake Street",
+  "description": "855 Lake Street, 855 LAKE ST, Oak Park, IL. Multifamily Housing, 36,151 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 199 t CO2e, rank 66 of 202 buildings."
+ },
+ {
+  "id": "2615259",
+  "slug": "2615259",
+  "title": "Euclid Commons Condo Association",
+  "description": "Euclid Commons Condo Association, 711 LAKE ST, Oak Park, IL. Other, 60,000 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 88 t CO2e, rank 141 of 223 buildings."
+ },
+ {
+  "id": "2615261",
+  "slug": "2615261",
+  "title": "OAK PARK IL OAK PARK AVE, Site #11190",
+  "description": "OAK PARK IL OAK PARK AVE, Site #11190, 100 N OAK PARK AVE, Oak Park, IL. Bank Branch, 27,488 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 314 t CO2e, rank 39 of 202 buildings."
+ },
+ {
+  "id": "2615262",
+  "slug": "2615262",
+  "title": "The Avenue Garage",
+  "description": "The Avenue Garage, 720 NORTH BLVD, Oak Park, IL. Parking. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 136 t CO2e, rank 96 of 202 buildings."
+ },
+ {
+  "id": "2615266",
+  "slug": "2615266",
+  "title": "150 S Oak Park Condo Association",
+  "description": "150 S Oak Park Condo Association, 150 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 29,345 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 40 t CO2e, rank 220 of 232 buildings."
+ },
+ {
+  "id": "2615268",
+  "slug": "2615268",
+  "title": "182 S OAK PARK AVE",
+  "description": "182 S OAK PARK AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615295",
+  "slug": "2615295",
+  "title": "Oak Park City Apartments",
+  "description": "Oak Park City Apartments, 675 LAKE ST, Oak Park, IL. Multifamily Housing, 123,989 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 657 t CO2e, rank 18 of 202 buildings."
+ },
+ {
+  "id": "2615324",
+  "slug": "2615324",
+  "title": "103 S GROVE AVE",
+  "description": "103 S GROVE AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615330",
+  "slug": "2615330",
+  "title": "151 N Kenilworth Condominium Association",
+  "description": "151 N Kenilworth Condominium Association, 151 N KENILWORTH, Oak Park, IL. Multifamily Housing, 87,412 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 453 t CO2e, rank 29 of 232 buildings."
+ },
+ {
+  "id": "2615331",
+  "slug": "2615331",
+  "title": "175 N KENILWORTH AVE",
+  "description": "175 N KENILWORTH AVE, Oak Park, IL. 30,305 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615332",
+  "slug": "2615332",
+  "title": "901 ONTARIO ST",
+  "description": "901 ONTARIO ST, Oak Park, IL. 27,028 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615334",
+  "slug": "2615334",
+  "title": "203 N KENILWORTH AVE",
+  "description": "203 N KENILWORTH AVE, Oak Park, IL. 67,038 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615354",
+  "slug": "2615354",
+  "title": "Kenilworth Apartments LLC",
+  "description": "Kenilworth Apartments LLC, 210-220 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 13,638 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 160 t CO2e, rank 93 of 232 buildings."
+ },
+ {
+  "id": "2615367",
+  "slug": "2615367",
+  "title": "Villa Grove Condo Association",
+  "description": "Villa Grove Condo Association, 225 N GROVE AVE, Oak Park, IL. Multifamily Housing, 18,795 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 120 t CO2e, rank 109 of 223 buildings."
+ },
+ {
+  "id": "2615371",
+  "slug": "2615371",
+  "title": "Greenplan 201 Grove LLC",
+  "description": "Greenplan 201 Grove LLC, 201 N GROVE AVE, Oak Park, IL. Multifamily Housing, 17,463 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 74 t CO2e, rank 156 of 202 buildings."
+ },
+ {
+  "id": "2615374",
+  "slug": "2615374",
+  "title": "GP Grove LLC",
+  "description": "GP Grove LLC, 171 N GROVE AVE, Oak Park, IL. Multifamily Housing, 79,823 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 302 t CO2e, rank 41 of 202 buildings."
+ },
+ {
+  "id": "2615376",
+  "slug": "2615376",
+  "title": "Oak Park Public Library - Main Branch",
+  "description": "Oak Park Public Library - Main Branch, 834 LAKE ST, Oak Park, IL. Library. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 1,268 t CO2e, rank 8 of 232 buildings."
+ },
+ {
+  "id": "2615378",
+  "slug": "2615378",
+  "title": "222 N GROVE AVE",
+  "description": "222 N GROVE AVE, Oak Park, IL. 10,661 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615379",
+  "slug": "2615379",
+  "title": "The Write Inn",
+  "description": "The Write Inn, 211 N OAK PARK AVE, Oak Park, IL. Hotel, 30,092 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 187 t CO2e, rank 78 of 232 buildings."
+ },
+ {
+  "id": "2615380",
+  "slug": "2615380",
+  "title": "First Baptist Church of Oak Park",
+  "description": "First Baptist Church of Oak Park, 820 ONTARIO ST, Oak Park, IL. Pre-school/Daycare. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 236 t CO2e, rank 59 of 232 buildings."
+ },
+ {
+  "id": "2615383",
+  "slug": "2615383",
+  "title": "Greenplan 301 LLC",
+  "description": "Greenplan 301 LLC, 301 N OAK PARK AVE, Oak Park, IL. Multifamily Housing, 50,817 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 295 t CO2e, rank 44 of 202 buildings."
+ },
+ {
+  "id": "2615387",
+  "slug": "2615387",
+  "title": "12 Oaks Condominium Association",
+  "description": "12 Oaks Condominium Association, 325 N OAK PARK AVE, Oak Park, IL. Multifamily Housing, 16,128 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2022 emissions: 118 t CO2e, rank 76 of 140 buildings."
+ },
+ {
+  "id": "2615414",
+  "slug": "2615414",
+  "title": "720 ERIE ST",
+  "description": "720 ERIE ST, Oak Park, IL. 34,725 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615420",
+  "slug": "2615420",
+  "title": "222 N OAK PARK AVE",
+  "description": "222 N OAK PARK AVE, Oak Park, IL. 135,228 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2615421",
+  "slug": "2615421",
+  "title": "Free Church",
+  "description": "Free Church, 200 N OAK PARK AVE, Oak Park, IL. Worship Facility. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 61 t CO2e, rank 195 of 232 buildings."
+ },
+ {
+  "id": "2615422",
+  "slug": "2615422",
+  "title": "Oak Park Club Condo Association",
+  "description": "Oak Park Club Condo Association, 721 ONTARIO ST, Oak Park, IL. Multifamily Housing, 53,787 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 208 t CO2e, rank 67 of 232 buildings."
+ },
+ {
+  "id": "2615443",
+  "slug": "2615443",
+  "title": "Q66010/OKPKILOP/714 LAKE ST/OAK PARK/IL",
+  "description": "Q66010/OKPKILOP/714 LAKE ST/OAK PARK/IL, 714 LAKE ST, Oak Park, IL. Other, 74,521 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 788 t CO2e, rank 11 of 202 buildings."
+ },
+ {
+  "id": "261586",
+  "slug": "261586",
+  "title": "Terra Cotta Condo Association",
+  "description": "Terra Cotta Condo Association, 237 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 44,589 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 87 t CO2e, rank 138 of 202 buildings."
+ },
+ {
+  "id": "261588",
+  "slug": "261588",
+  "title": "Boulevard Pointe Condominium Association",
+  "description": "Boulevard Pointe Condominium Association, 408 S LOMBARD AVE, Oak Park, IL. Multifamily Housing, 26,802 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 111 t CO2e, rank 115 of 202 buildings."
+ },
+ {
+  "id": "261603",
+  "slug": "261603",
+  "title": "Greenplan Properties XVI LLC",
+  "description": "Greenplan Properties XVI LLC, 427 S TAYLOR AVE, Oak Park, IL. Multifamily Housing, 49,275 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 322 t CO2e, rank 38 of 202 buildings."
+ },
+ {
+  "id": "261611",
+  "slug": "261611",
+  "title": "422 S TAYLOR AVE",
+  "description": "422 S TAYLOR AVE, Oak Park, IL. 25,936 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2616165",
+  "slug": "2616165",
+  "title": "Mann Elementary",
+  "description": "Mann Elementary, 921 N KENILWORTH, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 476 t CO2e, rank 23 of 202 buildings."
+ },
+ {
+  "id": "261636",
+  "slug": "261636",
+  "title": "Farrelly-Muriello Apartments",
+  "description": "Farrelly-Muriello Apartments, 435 S HUMPHREY, Oak Park, IL. Multifamily Housing. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 67 t CO2e, rank 169 of 202 buildings."
+ },
+ {
+  "id": "2616454",
+  "slug": "2616454",
+  "title": "6819-6821 North Avenue",
+  "description": "6819-6821 North Avenue, 6819 NORTH AVE, Oak Park, IL. Office, 12,655 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 104 t CO2e, rank 120 of 202 buildings."
+ },
+ {
+  "id": "261654",
+  "slug": "261654",
+  "title": "433 Lombard Condo Association",
+  "description": "433 Lombard Condo Association, 427 S LOMBARD AVE, Oak Park, IL. Multifamily Housing, 21,284 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261664",
+  "slug": "261664",
+  "title": "427 N LOMBARD AVE",
+  "description": "427 N LOMBARD AVE, Oak Park, IL. 46,821 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2616853",
+  "slug": "2616853",
+  "title": "420 HOME AVE",
+  "description": "420 HOME AVE, Oak Park, IL. 59,235 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2616932",
+  "slug": "2616932",
+  "title": "Lincoln Elementary",
+  "description": "Lincoln Elementary, 1111 S GROVE AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 540 t CO2e, rank 22 of 202 buildings."
+ },
+ {
+  "id": "2617063",
+  "slug": "2617063",
+  "title": "Greenplan Oak Park LLC",
+  "description": "Greenplan Oak Park LLC, 803 FILMORE ST, Oak Park, IL. Multifamily Housing, 14,520 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 85 t CO2e, rank 141 of 202 buildings."
+ },
+ {
+  "id": "2617088",
+  "slug": "2617088",
+  "title": "02844 - Roosevelt Road - Oak Park",
+  "description": "02844 - Roosevelt Road - Oak Park, 6724 ROOSEVELT RD, Oak Park, IL. Retail Store, 6,462 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 75 t CO2e, rank 155 of 202 buildings."
+ },
+ {
+  "id": "261720",
+  "slug": "261720",
+  "title": "Brandon 400 Taylor LLC",
+  "description": "Brandon 400 Taylor LLC, 400 N TAYLOR AVE, Oak Park, IL. Multifamily Housing, 29,490 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 107 t CO2e, rank 117 of 202 buildings."
+ },
+ {
+  "id": "261721",
+  "slug": "261721",
+  "title": "Greenplan Taylor LLC",
+  "description": "Greenplan Taylor LLC, 408 N TAYLOR AVE, Oak Park, IL. Multifamily Housing, 27,156 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 73 t CO2e, rank 159 of 202 buildings."
+ },
+ {
+  "id": "261725",
+  "slug": "261725",
+  "title": "OPRC II LLC",
+  "description": "OPRC II LLC, 426 N TAYLOR AVE, Oak Park, IL. Multifamily Housing, 1,535 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 98 t CO2e, rank 124 of 202 buildings."
+ },
+ {
+  "id": "2617262",
+  "slug": "2617262",
+  "title": "Lexington Oak Park, LLC",
+  "description": "Lexington Oak Park, LLC, 946 S OAK PARK AVE, Oak Park, IL. Mixed Use Property, 45,093 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 174 t CO2e, rank 78 of 202 buildings."
+ },
+ {
+  "id": "2617277",
+  "slug": "2617277",
+  "title": "1028 S. Oak Park Ave",
+  "description": "1028 S. Oak Park Ave, 1028 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 14,394 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 76 t CO2e, rank 158 of 223 buildings."
+ },
+ {
+  "id": "2617401",
+  "slug": "2617401",
+  "title": "Grove Garfield Building",
+  "description": "Grove Garfield Building, 837 GARFIELD ST, Oak Park, IL. Multifamily Housing, 15,272 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 68 t CO2e, rank 166 of 202 buildings."
+ },
+ {
+  "id": "2617451",
+  "slug": "2617451",
+  "title": "1019 S. Oak Park Ave.",
+  "description": "1019 S. Oak Park Ave., 1019 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 12,831 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 87 t CO2e, rank 151 of 232 buildings."
+ },
+ {
+  "id": "2617477",
+  "slug": "2617477",
+  "title": "900-910SOakParkAve",
+  "description": "900-910SOakParkAve, 902 S OAK PARK AVE, Oak Park, IL. Mixed Use Property, 11,330 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 126 t CO2e, rank 105 of 202 buildings."
+ },
+ {
+  "id": "261756",
+  "slug": "261756",
+  "title": "Augusta Fire Station",
+  "description": "Augusta Fire Station, 212 AUGUSTA ST, Oak Park, IL. Fire Station. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 28 t CO2e, rank 198 of 202 buildings."
+ },
+ {
+  "id": "2617685",
+  "slug": "2617685",
+  "title": "641 S OAK PARK AVE",
+  "description": "641 S OAK PARK AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2617733",
+  "slug": "2617733",
+  "title": "New Wave Real Estate, LLC",
+  "description": "New Wave Real Estate, LLC, 432 CLINTON AVE, Oak Park, IL. Multifamily Housing, 6,142 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 30 t CO2e, rank 197 of 202 buildings."
+ },
+ {
+  "id": "261776",
+  "slug": "261776",
+  "title": "930",
+  "description": "930, 930 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 13,890 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 77 t CO2e, rank 151 of 202 buildings."
+ },
+ {
+  "id": "2617773",
+  "slug": "2617773",
+  "title": "Imperial Manor - Oak Park",
+  "description": "Imperial Manor - Oak Park, 425 HOME AVE, Oak Park, IL. Multifamily Housing, 46,574 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 164 t CO2e, rank 92 of 232 buildings."
+ },
+ {
+  "id": "2617837",
+  "slug": "2617837",
+  "title": "1041 SUSAN COLLINS LN",
+  "description": "1041 SUSAN COLLINS LN, Oak Park, IL. 18,128 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2617867",
+  "slug": "2617867",
+  "title": "Wisconsin Windings Condo Association",
+  "description": "Wisconsin Windings Condo Association, 417 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 18,603 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 86 t CO2e, rank 139 of 202 buildings."
+ },
+ {
+  "id": "2617881",
+  "slug": "2617881",
+  "title": "513 S MAPLE AVE",
+  "description": "513 S MAPLE AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2617916",
+  "slug": "2617916",
+  "title": "Bon Villa",
+  "description": "Bon Villa, 320 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 44,416 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 223 t CO2e, rank 57 of 202 buildings."
+ },
+ {
+  "id": "2617921",
+  "slug": "2617921",
+  "title": "1035 Washington",
+  "description": "1035 Washington, 1035 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 25,230 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 105 t CO2e, rank 119 of 202 buildings."
+ },
+ {
+  "id": "2617940",
+  "slug": "2617940",
+  "title": "1116 Washington, LLC",
+  "description": "1116 Washington, LLC, 1116 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 30,924 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 103 t CO2e, rank 121 of 202 buildings."
+ },
+ {
+  "id": "2617941",
+  "slug": "2617941",
+  "title": "Lions Gate Condo Association",
+  "description": "Lions Gate Condo Association, 336 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 57,546 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 221 t CO2e, rank 63 of 232 buildings."
+ },
+ {
+  "id": "2617945",
+  "slug": "2617945",
+  "title": "400 S Maple Ave",
+  "description": "400 S Maple Ave, 400 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 56,820 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 361 t CO2e, rank 36 of 202 buildings."
+ },
+ {
+  "id": "2617951",
+  "slug": "2617951",
+  "title": "300 S Maple Avenue",
+  "description": "300 S Maple Avenue, 300 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 28,548 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 166 t CO2e, rank 81 of 202 buildings."
+ },
+ {
+  "id": "2617956",
+  "slug": "2617956",
+  "title": "Greenplan 254 Maple LLC",
+  "description": "Greenplan 254 Maple LLC, 254 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 26,592 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2617965",
+  "slug": "2617965",
+  "title": "1139 RANDOLPH ST",
+  "description": "1139 RANDOLPH ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2617972",
+  "slug": "2617972",
+  "title": "South Mall Court Condo Association",
+  "description": "South Mall Court Condo Association, 1138 WASHINGTON AVE, Oak Park, IL. Multifamily Housing, 20,508 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 130 t CO2e, rank 101 of 202 buildings."
+ },
+ {
+  "id": "2618008",
+  "slug": "2618008",
+  "title": "Clinton Court",
+  "description": "Clinton Court, 935 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 26,100 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 161 t CO2e, rank 84 of 202 buildings."
+ },
+ {
+  "id": "2618069",
+  "slug": "2618069",
+  "title": "950 WASHINTON BLVD",
+  "description": "950 WASHINTON BLVD, Oak Park, IL. 31,743 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618120",
+  "slug": "2618120",
+  "title": "1027 WASHINGTON BLVD",
+  "description": "1027 WASHINGTON BLVD, Oak Park, IL. 42,000 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618121",
+  "slug": "2618121",
+  "title": "1020 WASHINGTON BLVD",
+  "description": "1020 WASHINGTON BLVD, Oak Park, IL. 11,094 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618124",
+  "slug": "2618124",
+  "title": "Greenplan 1026 Washington LLC",
+  "description": "Greenplan 1026 Washington LLC, 1026 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 13,650 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 58 t CO2e, rank 178 of 202 buildings."
+ },
+ {
+  "id": "2618125",
+  "slug": "2618125",
+  "title": "1032 Washington",
+  "description": "1032 Washington, 1032 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 8,200 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 49 t CO2e, rank 185 of 202 buildings."
+ },
+ {
+  "id": "2618130",
+  "slug": "2618130",
+  "title": "Bon Villa",
+  "description": "Bon Villa, 320 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 44,416 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 208 t CO2e, rank 69 of 232 buildings."
+ },
+ {
+  "id": "2618137",
+  "slug": "2618137",
+  "title": "Tara Hall Condo Association",
+  "description": "Tara Hall Condo Association, 1025 RANDOLPH ST, Oak Park, IL. Multifamily Housing, 55,107 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 178 t CO2e, rank 77 of 223 buildings."
+ },
+ {
+  "id": "2618138",
+  "slug": "2618138",
+  "title": "OPRC III LLC",
+  "description": "OPRC III LLC, 1024 RANDOLPH ST, Oak Park, IL. Multifamily Housing, 39,492 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 154 t CO2e, rank 88 of 202 buildings."
+ },
+ {
+  "id": "2618147",
+  "slug": "2618147",
+  "title": "949 LAKE ST",
+  "description": "949 LAKE ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618161",
+  "slug": "2618161",
+  "title": "946 NORTH BLVD",
+  "description": "946 NORTH BLVD, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618162",
+  "slug": "2618162",
+  "title": "The Excelsior House",
+  "description": "The Excelsior House, 938 NORTH BLVD, Oak Park, IL. Multifamily Housing, 4,110 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 108 t CO2e, rank 131 of 232 buildings."
+ },
+ {
+  "id": "2618163",
+  "slug": "2618163",
+  "title": "Goldman Investments 930 N Blvd LP",
+  "description": "Goldman Investments 930 N Blvd LP, 930 NORTH BLVD, Oak Park, IL. Multifamily Housing, 67,144 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 415 t CO2e, rank 28 of 202 buildings."
+ },
+ {
+  "id": "2618165",
+  "slug": "2618165",
+  "title": "1001-1011 Lake Avenue",
+  "description": "1001-1011 Lake Avenue, 1001 LAKE ST, Oak Park, IL. Office, 61,383 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 380 t CO2e, rank 31 of 202 buildings."
+ },
+ {
+  "id": "2618170",
+  "slug": "2618170",
+  "title": "Shaker Building 2",
+  "description": "Shaker Building 2, 1101 LAKE ST, Oak Park, IL. Office, 25,560 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 50 t CO2e, rank 182 of 202 buildings."
+ },
+ {
+  "id": "2618176",
+  "slug": "2618176",
+  "title": "401 N HARLEM AVE",
+  "description": "401 N HARLEM AVE, Oak Park, IL. 45,324 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618183",
+  "slug": "2618183",
+  "title": "1136 Pleasant",
+  "description": "1136 Pleasant, 1136 PLEASANT ST, Oak Park, IL. Multifamily Housing, 25,947 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 5 t CO2e, rank 232 of 232 buildings."
+ },
+ {
+  "id": "2618184",
+  "slug": "2618184",
+  "title": "201 Maple Place - Oak Park",
+  "description": "201 Maple Place - Oak Park, 201 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 53,936 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 142 t CO2e, rank 93 of 202 buildings."
+ },
+ {
+  "id": "2618186",
+  "slug": "2618186",
+  "title": "Pleasant Maple Condominium",
+  "description": "Pleasant Maple Condominium, 200 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 106,216 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 262 t CO2e, rank 51 of 202 buildings."
+ },
+ {
+  "id": "2618187",
+  "slug": "2618187",
+  "title": "41 CHICAGO AVE",
+  "description": "41 CHICAGO AVE, Oak Park, IL. 47,458 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618194",
+  "slug": "2618194",
+  "title": "112-122 South Maple Avenue",
+  "description": "112-122 South Maple Avenue, 112 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 33,162 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 207 t CO2e, rank 63 of 202 buildings."
+ },
+ {
+  "id": "2618204",
+  "slug": "2618204",
+  "title": "Porter (po259)",
+  "description": "Porter (po259), 1105 PLEASANT ST, Oak Park, IL. Multifamily Housing. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 553 t CO2e, rank 21 of 202 buildings."
+ },
+ {
+  "id": "2618208",
+  "slug": "2618208",
+  "title": "Thrive Counseling",
+  "description": "Thrive Counseling, 120 S MARION ST, Oak Park, IL. Medical Office, 78,144 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 67 t CO2e, rank 170 of 202 buildings."
+ },
+ {
+  "id": "2618210",
+  "slug": "2618210",
+  "title": "1033 SOUTH BLVD",
+  "description": "1033 SOUTH BLVD, Oak Park, IL. 11,634 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618212",
+  "slug": "2618212",
+  "title": "1000 PLEASANT ST",
+  "description": "1000 PLEASANT ST, Oak Park, IL. 35,748 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618226",
+  "slug": "2618226",
+  "title": "Mills Park (mi035)",
+  "description": "Mills Park (mi035), 1033 PLESANT ST, Oak Park, IL. Multifamily Housing, 57,510 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 364 t CO2e, rank 35 of 202 buildings."
+ },
+ {
+  "id": "2618229",
+  "slug": "2618229",
+  "title": "1110 Pleasant Street",
+  "description": "1110 Pleasant Street, 123 S MARION AVE, Oak Park, IL. Hotel, 98,287 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 665 t CO2e, rank 16 of 223 buildings."
+ },
+ {
+  "id": "2618233",
+  "slug": "2618233",
+  "title": "Kenton House, LLC",
+  "description": "Kenton House, LLC, 112 HOME AVE, Oak Park, IL. Multifamily Housing, 12,228 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 8 t CO2e, rank 202 of 202 buildings."
+ },
+ {
+  "id": "2618235",
+  "slug": "2618235",
+  "title": "935 SOUTH BLVD",
+  "description": "935 SOUTH BLVD, Oak Park, IL. 26,350 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618240",
+  "slug": "2618240",
+  "title": "200 Home Association",
+  "description": "200 Home Association, 200 HOME AVE, Oak Park, IL. Multifamily Housing, 14,117 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618305",
+  "slug": "2618305",
+  "title": "930 Ontario Condos - Oak Park",
+  "description": "930 Ontario Condos - Oak Park, 930 ONTARIO ST, Oak Park, IL. Multifamily Housing, 29,412 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 165 t CO2e, rank 82 of 202 buildings."
+ },
+ {
+  "id": "2618310",
+  "slug": "2618310",
+  "title": "Greenplan Ontario LLC",
+  "description": "Greenplan Ontario LLC, 922 ONTARIO ST, Oak Park, IL. Multifamily Housing, 11,052 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 49 t CO2e, rank 184 of 202 buildings."
+ },
+ {
+  "id": "2618311",
+  "slug": "2618311",
+  "title": "Sanctuary of Oak Park Condos",
+  "description": "Sanctuary of Oak Park Condos, 1033 ONTARIO ST, Oak Park, IL. Multifamily Housing, 62,656 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 62 t CO2e, rank 184 of 223 buildings."
+ },
+ {
+  "id": "2618313",
+  "slug": "2618313",
+  "title": "The Colonial House",
+  "description": "The Colonial House, 211 N MARION ST, Oak Park, IL. Multifamily Housing, 10,011 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261832",
+  "slug": "261832",
+  "title": "Greenplan Properties XIV LLC",
+  "description": "Greenplan Properties XIV LLC, 511 S CUYLER AVE, Oak Park, IL. Multifamily Housing, 30,216 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 52 t CO2e, rank 180 of 202 buildings."
+ },
+ {
+  "id": "2618321",
+  "slug": "2618321",
+  "title": "50670-Brookdale Oak Park",
+  "description": "50670-Brookdale Oak Park, 1111 ONTARIO ST, Oak Park, IL. Multifamily Housing. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,411 t CO2e, rank 6 of 202 buildings."
+ },
+ {
+  "id": "2618323",
+  "slug": "2618323",
+  "title": "Holley Court Condo Association",
+  "description": "Holley Court Condo Association, 159 N MARION ST, Oak Park, IL. Multifamily Housing, 50,621 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 191 t CO2e, rank 72 of 202 buildings."
+ },
+ {
+  "id": "261833",
+  "slug": "261833",
+  "title": "03163 - Madison Street - Oak Park",
+  "description": "03163 - Madison Street - Oak Park, 337 MADISON ST, Oak Park, IL. Retail Store, 10,856 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 84 t CO2e, rank 145 of 202 buildings."
+ },
+ {
+  "id": "2618335",
+  "slug": "2618335",
+  "title": "178 FOREST AVE",
+  "description": "178 FOREST AVE, Oak Park, IL. 15,642 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618506",
+  "slug": "2618506",
+  "title": "OPRC IV LLC 1040",
+  "description": "OPRC IV LLC 1040, 1040 CHICAGO AVE, Oak Park, IL. Multifamily Housing, 27,624 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 73 t CO2e, rank 158 of 202 buildings."
+ },
+ {
+  "id": "2618637",
+  "slug": "2618637",
+  "title": "1142 CHICAGO AVE",
+  "description": "1142 CHICAGO AVE, Oak Park, IL. 17,876 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618641",
+  "slug": "2618641",
+  "title": "1101 CHICAGO AVE",
+  "description": "1101 CHICAGO AVE, Oak Park, IL. 16,910 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618662",
+  "slug": "2618662",
+  "title": "625 N HARLEM AVE",
+  "description": "625 N HARLEM AVE, Oak Park, IL. 44,062 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618691",
+  "slug": "2618691",
+  "title": "412 N MARION ST",
+  "description": "412 N MARION ST, Oak Park, IL. 13,326 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618775",
+  "slug": "2618775",
+  "title": "1040 Erie Condominium Association",
+  "description": "1040 Erie Condominium Association, 1040 ERIE ST, Oak Park, IL. Multifamily Housing, 58,984 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 283 t CO2e, rank 46 of 202 buildings."
+ },
+ {
+  "id": "2618788",
+  "slug": "2618788",
+  "title": "Maple & Erie Townhome Condo Association",
+  "description": "Maple & Erie Townhome Condo Association, 300 N MAPLE AVE, Oak Park, IL. Multifamily Housing. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2618791",
+  "slug": "2618791",
+  "title": "315 Maple",
+  "description": "315 Maple, 315 N MAPLE AVE, Oak Park, IL. Multifamily Housing, 38,888 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 113 t CO2e, rank 114 of 202 buildings."
+ },
+ {
+  "id": "261897",
+  "slug": "261897",
+  "title": "6525 NORTH AVE",
+  "description": "6525 NORTH AVE, Oak Park, IL. 25,435 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261904",
+  "slug": "261904",
+  "title": "716 ONTARIO ST",
+  "description": "716 ONTARIO ST, Oak Park, IL. 12,978 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619084",
+  "slug": "2619084",
+  "title": "Living Sanctuary of Faith COGIC",
+  "description": "Living Sanctuary of Faith COGIC, 701 BELLEFORTE AVE, Oak Park, IL. Worship Facility. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 31 t CO2e, rank 196 of 202 buildings."
+ },
+ {
+  "id": "261909",
+  "slug": "261909",
+  "title": "Oak Park Towers Condominium Association",
+  "description": "Oak Park Towers Condominium Association, 165 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 54,375 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 219 t CO2e, rank 60 of 202 buildings."
+ },
+ {
+  "id": "261910",
+  "slug": "261910",
+  "title": "First United Church of Oak Park",
+  "description": "First United Church of Oak Park, 848 LAKE ST, Oak Park, IL. Worship Facility. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 239 t CO2e, rank 56 of 202 buildings."
+ },
+ {
+  "id": "2619328",
+  "slug": "2619328",
+  "title": "1205 N HARLEM AVE",
+  "description": "1205 N HARLEM AVE, Oak Park, IL. 9,220 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619330",
+  "slug": "2619330",
+  "title": "1135 N HARLEM AVE",
+  "description": "1135 N HARLEM AVE, Oak Park, IL. 19,200 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "261946",
+  "slug": "261946",
+  "title": "Holmes Elementary",
+  "description": "Holmes Elementary, 508 N KENILWORTH AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 419 t CO2e, rank 26 of 202 buildings."
+ },
+ {
+  "id": "2619587",
+  "slug": "2619587",
+  "title": "6909 NORTH AVE",
+  "description": "6909 NORTH AVE, Oak Park, IL. 11,562 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619681",
+  "slug": "2619681",
+  "title": "6931 NORTH AVE",
+  "description": "6931 NORTH AVE, Oak Park, IL. 12,599 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619683",
+  "slug": "2619683",
+  "title": "6955 NORTH AVE",
+  "description": "6955 NORTH AVE, Oak Park, IL. 12,500 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619691",
+  "slug": "2619691",
+  "title": "7101 NORTH AVE",
+  "description": "7101 NORTH AVE, Oak Park, IL. 23,482 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2619692",
+  "slug": "2619692",
+  "title": "1515 North Harlem Avenue",
+  "description": "1515 North Harlem Avenue, 1515 N HARLEM AVE, Oak Park, IL. Medical Office, 53,039 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 379 t CO2e, rank 32 of 202 buildings."
+ },
+ {
+  "id": "2619787",
+  "slug": "2619787",
+  "title": "1227 N MARION ST",
+  "description": "1227 N MARION ST, Oak Park, IL. 2,117 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2620016",
+  "slug": "2620016",
+  "title": "Clinton Property, LLC",
+  "description": "Clinton Property, LLC, 901 CLINTON AVE, Oak Park, IL. Multifamily Housing, 20,403 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 95 t CO2e, rank 128 of 202 buildings."
+ },
+ {
+  "id": "2620129",
+  "slug": "2620129",
+  "title": "3236AS - Oak Park, IL",
+  "description": "3236AS - Oak Park, IL, 7036 ROOSEVELT RD, Oak Park, IL. Supermarket/Grocery Store, 26,854 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 756 t CO2e, rank 13 of 202 buildings."
+ },
+ {
+  "id": "2620605",
+  "slug": "2620605",
+  "title": "1140 GARFIELD ST",
+  "description": "1140 GARFIELD ST, Oak Park, IL. 24,991 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2620607",
+  "slug": "2620607",
+  "title": "1116 GARFIELD ST",
+  "description": "1116 GARFIELD ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621071",
+  "slug": "2621071",
+  "title": "1045 COLUMBIAN AVE",
+  "description": "1045 COLUMBIAN AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621092",
+  "slug": "2621092",
+  "title": "Whittier Elementary",
+  "description": "Whittier Elementary, 715 N HARVEY, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 556 t CO2e, rank 20 of 202 buildings."
+ },
+ {
+  "id": "2621156",
+  "slug": "2621156",
+  "title": "Euclid Building",
+  "description": "Euclid Building, 419 S EUCLID AVE, Oak Park, IL. Multifamily Housing, 17,964 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 107 t CO2e, rank 134 of 232 buildings."
+ },
+ {
+  "id": "2621223",
+  "slug": "2621223",
+  "title": "405 N EUCLID AVE",
+  "description": "405 N EUCLID AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621377",
+  "slug": "2621377",
+  "title": "Main Fire Station",
+  "description": "Main Fire Station, 100 N EUCLID AVE, Oak Park, IL. Fire Station. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 110 t CO2e, rank 116 of 202 buildings."
+ },
+ {
+  "id": "2621389",
+  "slug": "2621389",
+  "title": "Hatch Elementary",
+  "description": "Hatch Elementary, 1000 N RIDGELAND AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 411 t CO2e, rank 29 of 202 buildings."
+ },
+ {
+  "id": "2621395",
+  "slug": "2621395",
+  "title": "Rush Oak Park Hospital",
+  "description": "Rush Oak Park Hospital, 520 S MAPLE AVE, Oak Park, IL. Hospital (General Medical & Surgical). Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 9,922 t CO2e, rank 1 of 202 buildings."
+ },
+ {
+  "id": "2621397",
+  "slug": "2621397",
+  "title": "OPRF Garage",
+  "description": "OPRF Garage, 137 SCOVILLE, Oak Park, IL. Parking. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 41 t CO2e, rank 191 of 202 buildings."
+ },
+ {
+  "id": "2621601",
+  "slug": "2621601",
+  "title": "Central Pump Station",
+  "description": "Central Pump Station, 102 N LOMBARD AVE, Oak Park, IL. Drinking Water Treatment & Distribution. Reported 1 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 551 t CO2e, rank 23 of 223 buildings."
+ },
+ {
+  "id": "2621608",
+  "slug": "2621608",
+  "title": "Avenue Square Condominium Association",
+  "description": "Avenue Square Condominium Association, 217 N OAK PARK AVE, Oak Park, IL. Multifamily Housing, 69,404 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621619",
+  "slug": "2621619",
+  "title": "255 Maple",
+  "description": "255 Maple, 255 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 10,688 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 71 t CO2e, rank 162 of 202 buildings."
+ },
+ {
+  "id": "2621633",
+  "slug": "2621633",
+  "title": "841 S OAK PARK AVE",
+  "description": "841 S OAK PARK AVE, Oak Park, IL. 27,214 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621640",
+  "slug": "2621640",
+  "title": "932 PLEASANT ST",
+  "description": "932 PLEASANT ST, Oak Park, IL. 2,667 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621641",
+  "slug": "2621641",
+  "title": "Mills Park Tower",
+  "description": "Mills Park Tower, 1025 PLEASANT PL, Oak Park, IL. Multifamily Housing. Reported 1 of 4 years of building energy benchmarking (2022–2025). 2022 emissions: 1,066 t CO2e, rank 5 of 140 buildings."
+ },
+ {
+  "id": "2621644",
+  "slug": "2621644",
+  "title": "Public Works",
+  "description": "Public Works, 201 SOUTH BLVD, Oak Park, IL. Transportation Terminal/Station. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 876 t CO2e, rank 9 of 202 buildings."
+ },
+ {
+  "id": "2621669",
+  "slug": "2621669",
+  "title": "OPRF Infant Welfare Society",
+  "description": "OPRF Infant Welfare Society, 28 MADISON ST, Oak Park, IL. Medical Office, 4,350 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 160 t CO2e, rank 85 of 202 buildings."
+ },
+ {
+  "id": "2621677",
+  "slug": "2621677",
+  "title": "100 S OAK PARK AVE",
+  "description": "100 S OAK PARK AVE, Oak Park, IL. 10,282 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621681",
+  "slug": "2621681",
+  "title": "213 WASHINGTON BLVD",
+  "description": "213 WASHINGTON BLVD, Oak Park, IL. 33,765 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621682",
+  "slug": "2621682",
+  "title": "221 WASHINGTON BLVD",
+  "description": "221 WASHINGTON BLVD, Oak Park, IL. 34,311 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621701",
+  "slug": "2621701",
+  "title": "6206 ROOSEVELT RD",
+  "description": "6206 ROOSEVELT RD, Oak Park, IL. 5,600 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621722",
+  "slug": "2621722",
+  "title": "106 S RIDGELAND AVE",
+  "description": "106 S RIDGELAND AVE, Oak Park, IL. 83,553 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621735",
+  "slug": "2621735",
+  "title": "Clarence Square Townhome Association",
+  "description": "Clarence Square Townhome Association, 1192 CLARENCE AVE, Oak Park, IL. Multifamily Housing, 44,792 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621739",
+  "slug": "2621739",
+  "title": "The West Cook Young Men's Christian Association Inc.",
+  "description": "The West Cook Young Men's Christian Association Inc., 255 S MARION ST, Oak Park, IL. Mixed Use Property. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 293 t CO2e, rank 45 of 202 buildings."
+ },
+ {
+  "id": "2621752",
+  "slug": "2621752",
+  "title": "1136 Ontario Association",
+  "description": "1136 Ontario Association, 1136 ONTARIO ST, Oak Park, IL. Multifamily Housing, 13,383 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 61 t CO2e, rank 193 of 232 buildings."
+ },
+ {
+  "id": "2621753",
+  "slug": "2621753",
+  "title": "Holley Court Garage",
+  "description": "Holley Court Garage, 1123 HOLLEY CT, Oak Park, IL. Parking. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 64 t CO2e, rank 172 of 202 buildings."
+ },
+ {
+  "id": "2621754",
+  "slug": "2621754",
+  "title": "Shaker Building",
+  "description": "Shaker Building, 1100 LAKE ST, Oak Park, IL. Office, 88,400 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 358 t CO2e, rank 36 of 232 buildings."
+ },
+ {
+  "id": "2621756",
+  "slug": "2621756",
+  "title": "1140 LAKE ST",
+  "description": "1140 LAKE ST, Oak Park, IL. 64,790 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621758",
+  "slug": "2621758",
+  "title": "1120 Club Condo Assn",
+  "description": "1120 Club Condo Assn, 1124 LAKE ST, Oak Park, IL. Multifamily Housing, 137,595 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 91 t CO2e, rank 133 of 202 buildings."
+ },
+ {
+  "id": "2621759",
+  "slug": "2621759",
+  "title": "Oak Park Place Apartments (oa108)",
+  "description": "Oak Park Place Apartments (oa108), 479 N HARLEM AVE, Oak Park, IL. Multifamily Housing, 211,748 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,451 t CO2e, rank 5 of 202 buildings."
+ },
+ {
+  "id": "2621764",
+  "slug": "2621764",
+  "title": "14 LAKE ST",
+  "description": "14 LAKE ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621822",
+  "slug": "2621822",
+  "title": "Harrison East",
+  "description": "Harrison East, 906 S HUMPHREY ST, Oak Park, IL. Multifamily Housing, 1,978 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 72 t CO2e, rank 161 of 202 buildings."
+ },
+ {
+  "id": "2621824",
+  "slug": "2621824",
+  "title": "Harrison West",
+  "description": "Harrison West, 911 S HUMPHREY ST, Oak Park, IL. Multifamily Housing, 29,454 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 132 t CO2e, rank 99 of 202 buildings."
+ },
+ {
+  "id": "2621825",
+  "slug": "2621825",
+  "title": "Lyman Harrison Building",
+  "description": "Lyman Harrison Building, 45 HARRISON ST, Oak Park, IL. Multifamily Housing, 41,186 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 192 t CO2e, rank 70 of 202 buildings."
+ },
+ {
+  "id": "2621826",
+  "slug": "2621826",
+  "title": "1106 MADISON ST",
+  "description": "1106 MADISON ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621831",
+  "slug": "2621831",
+  "title": "Maple Court Condo Association",
+  "description": "Maple Court Condo Association, 240 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 29,355 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 48 t CO2e, rank 212 of 232 buildings."
+ },
+ {
+  "id": "2621832",
+  "slug": "2621832",
+  "title": "230-238 South Maple Avenue",
+  "description": "230-238 South Maple Avenue, 230 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 29,088 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 156 t CO2e, rank 86 of 202 buildings."
+ },
+ {
+  "id": "2621843",
+  "slug": "2621843",
+  "title": "102-118 N Marion Street AKA 1040 North Blvd",
+  "description": "102-118 N Marion Street AKA 1040 North Blvd, 110 N MARION ST, Oak Park, IL. Strip Mall, 18,929 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 417 t CO2e, rank 27 of 202 buildings."
+ },
+ {
+  "id": "2621861",
+  "slug": "2621861",
+  "title": "122 N MARION ST",
+  "description": "122 N MARION ST, Oak Park, IL. 14,990 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621864",
+  "slug": "2621864",
+  "title": "212 South Marion Street",
+  "description": "212 South Marion Street, 212 S MARION ST, Oak Park, IL. Office, 1,722 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 89 t CO2e, rank 135 of 202 buildings."
+ },
+ {
+  "id": "2621873",
+  "slug": "2621873",
+  "title": "Greenplan 1228 Austin LLC",
+  "description": "Greenplan 1228 Austin LLC, 1228 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 11,316 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 64 t CO2e, rank 173 of 202 buildings."
+ },
+ {
+  "id": "2621875",
+  "slug": "2621875",
+  "title": "Greenplan Properties XXIII LLC",
+  "description": "Greenplan Properties XXIII LLC, 618 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 15,240 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 246 t CO2e, rank 54 of 202 buildings."
+ },
+ {
+  "id": "2621876",
+  "slug": "2621876",
+  "title": "822 S. Austin LLC",
+  "description": "822 S. Austin LLC, 822 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 24,528 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 192 t CO2e, rank 69 of 202 buildings."
+ },
+ {
+  "id": "2621877",
+  "slug": "2621877",
+  "title": "Greenplan 814 Austin LLC",
+  "description": "Greenplan 814 Austin LLC, 814 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 22,560 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 144 t CO2e, rank 92 of 202 buildings."
+ },
+ {
+  "id": "2621879",
+  "slug": "2621879",
+  "title": "GP Carpenter LLC",
+  "description": "GP Carpenter LLC, 730 CAPENTER AVE, Oak Park, IL. Multifamily Housing, 10,020 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 43 t CO2e, rank 190 of 202 buildings."
+ },
+ {
+  "id": "2621882",
+  "slug": "2621882",
+  "title": "206 CHICAGO AVE",
+  "description": "206 CHICAGO AVE, Oak Park, IL. 10,116 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621886",
+  "slug": "2621886",
+  "title": "300 Madison",
+  "description": "300 Madison, 300 MADISON ST, Oak Park, IL. Multifamily Housing, 21,154 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 38 t CO2e, rank 194 of 202 buildings."
+ },
+ {
+  "id": "2621890",
+  "slug": "2621890",
+  "title": "James Edward Place",
+  "description": "James Edward Place, 327 HARRISON ST, Oak Park, IL. Mixed Use Property, 11,706 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 48 t CO2e, rank 187 of 202 buildings."
+ },
+ {
+  "id": "2621920",
+  "slug": "2621920",
+  "title": "608 RANDOLPH ST",
+  "description": "608 RANDOLPH ST, Oak Park, IL. 10,138 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621948",
+  "slug": "2621948",
+  "title": "Greenplan Harrison LLC",
+  "description": "Greenplan Harrison LLC, 638 HARRISON ST, Oak Park, IL. Multifamily Housing, 16,638 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 102 t CO2e, rank 122 of 202 buildings."
+ },
+ {
+  "id": "2621989",
+  "slug": "2621989",
+  "title": "Kenilworth Terrace Association",
+  "description": "Kenilworth Terrace Association, 221 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 106,100 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2621990",
+  "slug": "2621990",
+  "title": "Kenilworth Building",
+  "description": "Kenilworth Building, 125 S KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 11,538 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622000",
+  "slug": "2622000",
+  "title": "914 MADISON ST",
+  "description": "914 MADISON ST, Oak Park, IL. 17,251 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622004",
+  "slug": "2622004",
+  "title": "Greenplan Properties XVII LLC",
+  "description": "Greenplan Properties XVII LLC, 123 N HUMPHREY AVE, Oak Park, IL. Multifamily Housing, 38,288 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 216 t CO2e, rank 61 of 202 buildings."
+ },
+ {
+  "id": "2622008",
+  "slug": "2622008",
+  "title": "316 LAKE ST",
+  "description": "316 LAKE ST, Oak Park, IL. 8,241 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622010",
+  "slug": "2622010",
+  "title": "Scoville Square",
+  "description": "Scoville Square, 137 N OAK PARK AVE, Oak Park, IL. Office, 68,350 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 369 t CO2e, rank 34 of 202 buildings."
+ },
+ {
+  "id": "2622011",
+  "slug": "2622011",
+  "title": "Courtland Condominium Association",
+  "description": "Courtland Condominium Association, 813 LAKE ST, Oak Park, IL. Multifamily Housing, 41,016 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 190 t CO2e, rank 74 of 202 buildings."
+ },
+ {
+  "id": "2622018",
+  "slug": "2622018",
+  "title": "138 N MARION ST",
+  "description": "138 N MARION ST, Oak Park, IL. 6,603 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622020",
+  "slug": "2622020",
+  "title": "1035-1049 Lake Street",
+  "description": "1035-1049 Lake Street, 1049 LAKE ST, Oak Park, IL. Office, 23,186 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 70 t CO2e, rank 164 of 202 buildings."
+ },
+ {
+  "id": "2622023",
+  "slug": "2622023",
+  "title": "Greenplan Properties XI LLC",
+  "description": "Greenplan Properties XI LLC, 321 MADISON ST, Oak Park, IL. Multifamily Housing, 23,518 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 138 t CO2e, rank 95 of 202 buildings."
+ },
+ {
+  "id": "2622041",
+  "slug": "2622041",
+  "title": "1100 CHICAGO AVE",
+  "description": "1100 CHICAGO AVE, Oak Park, IL. 12,917 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622045",
+  "slug": "2622045",
+  "title": "Belmont Village Oak Park",
+  "description": "Belmont Village Oak Park, 1033 MADISON ST, Oak Park, IL. Senior Living Community. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 867 t CO2e, rank 12 of 223 buildings."
+ },
+ {
+  "id": "2622046",
+  "slug": "2622046",
+  "title": "Belmont Village Oak Park",
+  "description": "Belmont Village Oak Park, 1035 MADISON ST, Oak Park, IL. Senior Living Community. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 885 t CO2e, rank 11 of 232 buildings."
+ },
+ {
+  "id": "2622047",
+  "slug": "2622047",
+  "title": "Greenplan Marion LLC",
+  "description": "Greenplan Marion LLC, 428 S SCOVILLE AVE, Oak Park, IL. Multifamily Housing, 5,356 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 91 t CO2e, rank 134 of 202 buildings."
+ },
+ {
+  "id": "2622052",
+  "slug": "2622052",
+  "title": "726-736 Lake Street AKA 144-150 North Oak Park Avenue",
+  "description": "726-736 Lake Street AKA 144-150 North Oak Park Avenue, 736 LAKE ST, Oak Park, IL. Retail Store, 20,331 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 376 t CO2e, rank 33 of 202 buildings."
+ },
+ {
+  "id": "2622053",
+  "slug": "2622053",
+  "title": "Scoville Park Residences",
+  "description": "Scoville Park Residences, 156 N OAK PARK AVE, Oak Park, IL. Multifamily Housing, 106,460 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 142 t CO2e, rank 108 of 232 buildings."
+ },
+ {
+  "id": "2622074",
+  "slug": "2622074",
+  "title": "Terraces of Oak Park",
+  "description": "Terraces of Oak Park, 101 N EUCLID AVE, Oak Park, IL. Multifamily Housing, 19,980 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 262 t CO2e, rank 52 of 232 buildings."
+ },
+ {
+  "id": "2622075",
+  "slug": "2622075",
+  "title": "116 N OAK PARK AVE",
+  "description": "116 N OAK PARK AVE, Oak Park, IL. 85,490 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622076",
+  "slug": "2622076",
+  "title": "100 Forest Place (fr018)",
+  "description": "100 Forest Place (fr018), 100 FOREST AVE, Oak Park, IL. Multifamily Housing, 307,678 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 734 t CO2e, rank 14 of 232 buildings."
+ },
+ {
+  "id": "2622087",
+  "slug": "2622087",
+  "title": "432-436 S. Maple",
+  "description": "432-436 S. Maple, 432 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 24,294 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 108 t CO2e, rank 119 of 223 buildings."
+ },
+ {
+  "id": "2622104",
+  "slug": "2622104",
+  "title": "101 N Marion LLC",
+  "description": "101 N Marion LLC, 101 N MARION ST, Oak Park, IL. Mixed Use Property, 12,510 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 43 t CO2e, rank 189 of 202 buildings."
+ },
+ {
+  "id": "2622112",
+  "slug": "2622112",
+  "title": "Niles on Marion Condo Association",
+  "description": "Niles on Marion Condo Association, 101 S MARION ST, Oak Park, IL. Multifamily Housing, 17,478 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622157",
+  "slug": "2622157",
+  "title": "6937 NORTH AVE",
+  "description": "6937 NORTH AVE, Oak Park, IL. 22,674 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622158",
+  "slug": "2622158",
+  "title": "6949 NORTH AVE",
+  "description": "6949 NORTH AVE, Oak Park, IL. 2,875 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622159",
+  "slug": "2622159",
+  "title": "Millenia Holdings LLC - 1010",
+  "description": "Millenia Holdings LLC - 1010, 1018 NORTH BLVD, Oak Park, IL. Mixed Use Property, 28,362 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 82 t CO2e, rank 161 of 232 buildings."
+ },
+ {
+  "id": "2622161",
+  "slug": "2622161",
+  "title": "Avenue Lake Condo Association",
+  "description": "Avenue Lake Condo Association, 101 N OAK PARK AVE, Oak Park, IL. Other, 48,478 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 23 t CO2e, rank 199 of 202 buildings."
+ },
+ {
+  "id": "2622166",
+  "slug": "2622166",
+  "title": "Oak Park Pleasant Building",
+  "description": "Oak Park Pleasant Building, 185 S OAK PARK AVE, Oak Park, IL. Mixed Use Property, 32,789 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622167",
+  "slug": "2622167",
+  "title": "Greenplan SOAK LLC",
+  "description": "Greenplan SOAK LLC, 171 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 10,000 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 72 t CO2e, rank 160 of 202 buildings."
+ },
+ {
+  "id": "2622170",
+  "slug": "2622170",
+  "title": "Greenplan Randolph LLC",
+  "description": "Greenplan Randolph LLC, 305 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 39,861 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 127 t CO2e, rank 104 of 202 buildings."
+ },
+ {
+  "id": "2622171",
+  "slug": "2622171",
+  "title": "De Vere Apartments",
+  "description": "De Vere Apartments, 317 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 20,176 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 127 t CO2e, rank 103 of 202 buildings."
+ },
+ {
+  "id": "2622173",
+  "slug": "2622173",
+  "title": "400 S OAK PARK AVE",
+  "description": "400 S OAK PARK AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622176",
+  "slug": "2622176",
+  "title": "817 Oak Park",
+  "description": "817 Oak Park, 817 S OAK PARK AVE, Oak Park, IL. Mixed Use Property, 14,800 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 48 t CO2e, rank 210 of 232 buildings."
+ },
+ {
+  "id": "2622194",
+  "slug": "2622194",
+  "title": "1168 S. Oak Park Ave.",
+  "description": "1168 S. Oak Park Ave., 1168 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 44,964 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 96 t CO2e, rank 143 of 232 buildings."
+ },
+ {
+  "id": "2622195",
+  "slug": "2622195",
+  "title": "Greenplan Properties XXV LLC",
+  "description": "Greenplan Properties XXV LLC, 1158 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 22,482 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 124 t CO2e, rank 108 of 202 buildings."
+ },
+ {
+  "id": "2622196",
+  "slug": "2622196",
+  "title": "421 S OAK PARK AVE",
+  "description": "421 S OAK PARK AVE, Oak Park, IL. 24,472 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622235",
+  "slug": "2622235",
+  "title": "741 MADISON ST",
+  "description": "741 MADISON ST, Oak Park, IL. 11,344 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622238",
+  "slug": "2622238",
+  "title": "703 MADISON ST",
+  "description": "703 MADISON ST, Oak Park, IL. 217,859 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622281",
+  "slug": "2622281",
+  "title": "Village Hall",
+  "description": "Village Hall, 123 MADISON ST, Oak Park, IL. Police Station. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 707 t CO2e, rank 15 of 202 buildings."
+ },
+ {
+  "id": "2622317",
+  "slug": "2622317",
+  "title": "6363000111 - Oak Park Lake",
+  "description": "6363000111 - Oak Park Lake, 1048 LAKE ST, Oak Park, IL. Bank Branch, 33,523 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 303 t CO2e, rank 40 of 202 buildings."
+ },
+ {
+  "id": "2622319",
+  "slug": "2622319",
+  "title": "Our Lady Immaculate Church",
+  "description": "Our Lady Immaculate Church, 410 WASHINGTON BLVD, Oak Park, IL. Worship Facility, 1,843 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 14 t CO2e, rank 201 of 202 buildings."
+ },
+ {
+  "id": "2622321",
+  "slug": "2622321",
+  "title": "Prairie Place 6436 - Oak Park",
+  "description": "Prairie Place 6436 - Oak Park, 6436 ROOSEVELT RD, Oak Park, IL. Multifamily Housing, 50,628 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 257 t CO2e, rank 52 of 202 buildings."
+ },
+ {
+  "id": "2622322",
+  "slug": "2622322",
+  "title": "John Hedges Administration Center",
+  "description": "John Hedges Administration Center, 218 MADISON ST, Oak Park, IL. Office. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 84 t CO2e, rank 144 of 202 buildings."
+ },
+ {
+  "id": "2622338",
+  "slug": "2622338",
+  "title": "Oak Park School District 97 Warehouse",
+  "description": "Oak Park School District 97 Warehouse, 541 MADISON ST, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 61 t CO2e, rank 175 of 202 buildings."
+ },
+ {
+  "id": "2622347",
+  "slug": "2622347",
+  "title": "6315 NORTH AVE",
+  "description": "6315 NORTH AVE, Oak Park, IL. 25,046 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622349",
+  "slug": "2622349",
+  "title": "6415 NORTH AVE",
+  "description": "6415 NORTH AVE, Oak Park, IL. 10,869 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622350",
+  "slug": "2622350",
+  "title": "6405 NORTH AVE",
+  "description": "6405 NORTH AVE, Oak Park, IL. 25,046 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622353",
+  "slug": "2622353",
+  "title": "6429 NORTH AVE",
+  "description": "6429 NORTH AVE, Oak Park, IL. 15,210 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622397",
+  "slug": "2622397",
+  "title": "830 North Boulevard",
+  "description": "830 North Boulevard, 830 NORTH BLVD, Oak Park, IL. Office, 24,000 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 134 t CO2e, rank 97 of 202 buildings."
+ },
+ {
+  "id": "2622401",
+  "slug": "2622401",
+  "title": "840 S OAK PARK AVE",
+  "description": "840 S OAK PARK AVE, Oak Park, IL. 24,672 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622404",
+  "slug": "2622404",
+  "title": "824 S OAK PARK AVE",
+  "description": "824 S OAK PARK AVE, Oak Park, IL. 13,038 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622437",
+  "slug": "2622437",
+  "title": "1029 SOUTH BLVD",
+  "description": "1029 SOUTH BLVD, Oak Park, IL. 34,518 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622439",
+  "slug": "2622439",
+  "title": "1023 SOUTH BLVD",
+  "description": "1023 SOUTH BLVD, Oak Park, IL. 34,518 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622451",
+  "slug": "2622451",
+  "title": "931 LAKE ST",
+  "description": "931 LAKE ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622452",
+  "slug": "2622452",
+  "title": "Lake Theatre Building (13)",
+  "description": "Lake Theatre Building (13), 1020 LAKE ST, Oak Park, IL. Movie Theater, 34,000 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 200 t CO2e, rank 65 of 202 buildings."
+ },
+ {
+  "id": "2622462",
+  "slug": "2622462",
+  "title": "011760-Oak Park, IL",
+  "description": "011760-Oak Park, IL, 811 MADISON ST, Oak Park, IL. Retail Store. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 191 t CO2e, rank 71 of 202 buildings."
+ },
+ {
+  "id": "2622585",
+  "slug": "2622585",
+  "title": "Gymnastics Recreation Center",
+  "description": "Gymnastics Recreation Center, 21 LAKE ST, Oak Park, IL. Other - Recreation, 4,704 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 118 t CO2e, rank 111 of 202 buildings."
+ },
+ {
+  "id": "2622586",
+  "slug": "2622586",
+  "title": "951 GARFIELD ST",
+  "description": "951 GARFIELD ST, Oak Park, IL. 8,125 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622612",
+  "slug": "2622612",
+  "title": "Danielle N Sandler",
+  "description": "Danielle N Sandler, 1235 N HARLEM AVE, Oak Park, IL. Worship Facility. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 176 t CO2e, rank 76 of 202 buildings."
+ },
+ {
+  "id": "2622620",
+  "slug": "2622620",
+  "title": "Grace Episcopal Church",
+  "description": "Grace Episcopal Church, 924 LAKE ST, Oak Park, IL. Worship Facility, about 42,400 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "2622634",
+  "slug": "2622634",
+  "title": "West Suburban Medical Center",
+  "description": "West Suburban Medical Center, 3 ERIES ST, Oak Park, IL. Hospital (General Medical & Surgical), 707,117 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "262475",
+  "slug": "262475",
+  "title": "206",
+  "description": "206, 206 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 28,548 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 193 t CO2e, rank 68 of 202 buildings."
+ },
+ {
+  "id": "262504",
+  "slug": "262504",
+  "title": "12 WASHINGTON BLVD",
+  "description": "12 WASHINGTON BLVD, Oak Park, IL. 27,995 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "262505",
+  "slug": "262505",
+  "title": "Greenplan Properties Washington Street Partners",
+  "description": "Greenplan Properties Washington Street Partners, 24 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 40,356 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 188 t CO2e, rank 75 of 202 buildings."
+ },
+ {
+  "id": "262525",
+  "slug": "262525",
+  "title": "Humphrey-Washington Oak Park",
+  "description": "Humphrey-Washington Oak Park, 38 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 24,327 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 153 t CO2e, rank 89 of 202 buildings."
+ },
+ {
+  "id": "262618",
+  "slug": "262618",
+  "title": "124",
+  "description": "124, 124 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 2,636 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 221 t CO2e, rank 59 of 202 buildings."
+ },
+ {
+  "id": "262700",
+  "slug": "262700",
+  "title": "630 N AUSTIN BLVD",
+  "description": "630 N AUSTIN BLVD, Oak Park, IL. 7,768 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "262798",
+  "slug": "262798",
+  "title": "Euclid Mansions",
+  "description": "Euclid Mansions, 801 S EUCLID AVE, Oak Park, IL. Multifamily Housing, 33,939 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 142 t CO2e, rank 107 of 232 buildings."
+ },
+ {
+  "id": "262941",
+  "slug": "262941",
+  "title": "62235 W NORTH AVE",
+  "description": "62235 W NORTH AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "262942",
+  "slug": "262942",
+  "title": "6249 NORTH AVE",
+  "description": "6249 NORTH AVE, Oak Park, IL. 11,916 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263019",
+  "slug": "263019",
+  "title": "801 S EAST AVE",
+  "description": "801 S EAST AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263021",
+  "slug": "263021",
+  "title": "601 VAN BUREN ST",
+  "description": "601 VAN BUREN ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263038",
+  "slug": "263038",
+  "title": "808 S EAST AVE",
+  "description": "808 S EAST AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263171",
+  "slug": "263171",
+  "title": "228 WASHINGTON BLVD",
+  "description": "228 WASHINGTON BLVD, Oak Park, IL. 14,925 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263172",
+  "slug": "263172",
+  "title": "Greenplan Properties XII LLC",
+  "description": "Greenplan Properties XII LLC, 238 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 48,171 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 272 t CO2e, rank 47 of 202 buildings."
+ },
+ {
+  "id": "263195",
+  "slug": "263195",
+  "title": "201 LAKE ST",
+  "description": "201 LAKE ST, Oak Park, IL. 163,881 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263203",
+  "slug": "263203",
+  "title": "Victoria Manor Condominium Association",
+  "description": "Victoria Manor Condominium Association, 336 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 23,868 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 99 t CO2e, rank 142 of 232 buildings."
+ },
+ {
+  "id": "263204",
+  "slug": "263204",
+  "title": "The Oaks",
+  "description": "The Oaks, 114 S HUMPHREY BLVD, Oak Park, IL. Multifamily Housing. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 323 t CO2e, rank 37 of 202 buildings."
+ },
+ {
+  "id": "263225",
+  "slug": "263225",
+  "title": "13 SOUTH BLVD",
+  "description": "13 SOUTH BLVD, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263232",
+  "slug": "263232",
+  "title": "South & Humphrey",
+  "description": "South & Humphrey, 111 S HUMPHREY AVE, Oak Park, IL. Multifamily Housing, 53,334 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 296 t CO2e, rank 43 of 202 buildings."
+ },
+ {
+  "id": "263315",
+  "slug": "263315",
+  "title": "117 SOUTH BLVD",
+  "description": "117 SOUTH BLVD, Oak Park, IL. 15,543 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263355",
+  "slug": "263355",
+  "title": "Greenplan Properties XV LLC",
+  "description": "Greenplan Properties XV LLC, 136 S HARVEY AVE, Oak Park, IL. Multifamily Housing, 26,097 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 156 t CO2e, rank 87 of 202 buildings."
+ },
+ {
+  "id": "263365",
+  "slug": "263365",
+  "title": "201 S LOMBARD AVE",
+  "description": "201 S LOMBARD AVE, Oak Park, IL. 26,732 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263414",
+  "slug": "263414",
+  "title": "Pleasant Circle South",
+  "description": "Pleasant Circle South, 232 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 18,782 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 84 t CO2e, rank 143 of 202 buildings."
+ },
+ {
+  "id": "263421",
+  "slug": "263421",
+  "title": "127-33 South Harvey LLC",
+  "description": "127-33 South Harvey LLC, 127 S HARVEY AVE, Oak Park, IL. Multifamily Housing, 13,260 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 76 t CO2e, rank 154 of 202 buildings."
+ },
+ {
+  "id": "263426",
+  "slug": "263426",
+  "title": "Greenplan South Boulevard LLC",
+  "description": "Greenplan South Boulevard LLC, 101 S HARVEY AVE, Oak Park, IL. Multifamily Housing, 51,522 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 301 t CO2e, rank 42 of 202 buildings."
+ },
+ {
+  "id": "263427",
+  "slug": "263427",
+  "title": "Greenplan Harvey LLC",
+  "description": "Greenplan Harvey LLC, 223 SOUTH BLVD, Oak Park, IL. Multifamily Housing, 32,604 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 171 t CO2e, rank 80 of 202 buildings."
+ },
+ {
+  "id": "26349",
+  "slug": "26349",
+  "title": "1252 N AUSTIN BLVD",
+  "description": "1252 N AUSTIN BLVD, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "263511",
+  "slug": "263511",
+  "title": "450",
+  "description": "450, 450 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 37,590 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 266 t CO2e, rank 50 of 202 buildings."
+ },
+ {
+  "id": "263512",
+  "slug": "263512",
+  "title": "Brandon 440 Austin LLC",
+  "description": "Brandon 440 Austin LLC, 440 N AUSTIN AVE, Oak Park, IL. Multifamily Housing, 32,868 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 125 t CO2e, rank 107 of 202 buildings."
+ },
+ {
+  "id": "263513",
+  "slug": "263513",
+  "title": "Greenplan 432 Austin LLC",
+  "description": "Greenplan 432 Austin LLC, 432 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 19,512 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 133 t CO2e, rank 98 of 202 buildings."
+ },
+ {
+  "id": "263515",
+  "slug": "263515",
+  "title": "Greenplan Properties IV LLC",
+  "description": "Greenplan Properties IV LLC, 130 N HUMPHREY AVE, Oak Park, IL. Multifamily Housing, 62,142 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 204 t CO2e, rank 64 of 202 buildings."
+ },
+ {
+  "id": "263812",
+  "slug": "263812",
+  "title": "227 CHICAGO AVE",
+  "description": "227 CHICAGO AVE, Oak Park, IL. 18,636 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "26417362",
+  "slug": "26417362",
+  "title": "ReNew Oak Park",
+  "description": "ReNew Oak Park, 150 FOREST AVENUE, Oak Park, IL. Multifamily Housing, 106,830 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,652 t CO2e, rank 4 of 202 buildings."
+ },
+ {
+  "id": "264219",
+  "slug": "264219",
+  "title": "1130 Ontario Condos - Oak Park",
+  "description": "1130 Ontario Condos - Oak Park, 1130 ONTARIO ST, Oak Park, IL. Multifamily Housing, 23,720 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 96 t CO2e, rank 127 of 202 buildings."
+ },
+ {
+  "id": "264223",
+  "slug": "264223",
+  "title": "Greenplan Properties VI LLC",
+  "description": "Greenplan Properties VI LLC, 1146 ONTARIO ST, Oak Park, IL. Multifamily Housing, 15,840 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 45 t CO2e, rank 188 of 202 buildings."
+ },
+ {
+  "id": "264238",
+  "slug": "264238",
+  "title": "221 N. Marion Condominium Association",
+  "description": "221 N. Marion Condominium Association, 221 N MARION ST, Oak Park, IL. Multifamily Housing, 8,193 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264241",
+  "slug": "264241",
+  "title": "1040 Ontario Condo Association",
+  "description": "1040 Ontario Condo Association, 1040 ONTARIO ST, Oak Park, IL. Multifamily Housing, 22,858 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264318",
+  "slug": "264318",
+  "title": "Iowa",
+  "description": "Iowa, 545 N HUMPHREY AVE, Oak Park, IL. Multifamily Housing, 16,611 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 77 t CO2e, rank 152 of 202 buildings."
+ },
+ {
+  "id": "264404",
+  "slug": "264404",
+  "title": "6101 W NORTH AVE",
+  "description": "6101 W NORTH AVE, Oak Park, IL. 27,910 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264587",
+  "slug": "264587",
+  "title": "Greenplan 326 Austin LLC",
+  "description": "Greenplan 326 Austin LLC, 326 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 27,510 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 151 t CO2e, rank 90 of 202 buildings."
+ },
+ {
+  "id": "264588",
+  "slug": "264588",
+  "title": "Greenplan Van Buren LLC",
+  "description": "Greenplan Van Buren LLC, 336 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 39,135 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 175 t CO2e, rank 77 of 202 buildings."
+ },
+ {
+  "id": "264596",
+  "slug": "264596",
+  "title": "504 S AUSTIN BLVD",
+  "description": "504 S AUSTIN BLVD, Oak Park, IL. 10,389 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264598",
+  "slug": "264598",
+  "title": "514 S AUSTIN BLVD",
+  "description": "514 S AUSTIN BLVD, Oak Park, IL. 10,554 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264673",
+  "slug": "264673",
+  "title": "104 S SCOVILE AVE",
+  "description": "104 S SCOVILE AVE, Oak Park, IL. 11,817 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "264675",
+  "slug": "264675",
+  "title": "433 South Blvd",
+  "description": "433 South Blvd, 433 SOUTH BLVD, Oak Park, IL. Other, 10,423 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 36 t CO2e, rank 223 of 232 buildings."
+ },
+ {
+  "id": "265067",
+  "slug": "265067",
+  "title": "Greenplan Properties XIII LLC",
+  "description": "Greenplan Properties XIII LLC, 425 N HUMPHREY AVE, Oak Park, IL. Multifamily Housing, 29,465 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 139 t CO2e, rank 94 of 202 buildings."
+ },
+ {
+  "id": "265096",
+  "slug": "265096",
+  "title": "722 N AUSTIN BLVD",
+  "description": "722 N AUSTIN BLVD, Oak Park, IL. 25,782 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "265099",
+  "slug": "265099",
+  "title": "Greenplan 710-712 Austin LLC",
+  "description": "Greenplan 710-712 Austin LLC, 712 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 13,038 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 73 t CO2e, rank 157 of 202 buildings."
+ },
+ {
+  "id": "265101",
+  "slug": "265101",
+  "title": "700 N AUSTIN BLVD",
+  "description": "700 N AUSTIN BLVD, Oak Park, IL. 27,705 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "265236",
+  "slug": "265236",
+  "title": "1022",
+  "description": "1022, 1022 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 12,066 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 68 t CO2e, rank 167 of 202 buildings."
+ },
+ {
+  "id": "26528274",
+  "slug": "26528274",
+  "title": "1129 LAKE ST",
+  "description": "1129 LAKE ST, Oak Park, IL. 101,106 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "26529473",
+  "slug": "26529473",
+  "title": "Oak Park School District 97",
+  "description": "Oak Park School District 97, 260 MADISON ST, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 245 t CO2e, rank 55 of 202 buildings."
+ },
+ {
+  "id": "265362",
+  "slug": "265362",
+  "title": "St GeorgeJSO Church",
+  "description": "St GeorgeJSO Church, 1125 N HUMPHREY AVE, Oak Park, IL. Worship Facility. Reported 1 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 40 t CO2e, rank 192 of 202 buildings."
+ },
+ {
+  "id": "265383",
+  "slug": "265383",
+  "title": "Greenplan Properties PRFB LLC",
+  "description": "Greenplan Properties PRFB LLC, 1414 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 13,773 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 87 t CO2e, rank 136 of 202 buildings."
+ },
+ {
+  "id": "26585812",
+  "slug": "26585812",
+  "title": "The Emerson",
+  "description": "The Emerson, 1135 WESTGATE ST, Oak Park, IL. Multifamily Housing, 11,344 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,771 t CO2e, rank 3 of 202 buildings."
+ },
+ {
+  "id": "26587012",
+  "slug": "26587012",
+  "title": "Albion Oak Park",
+  "description": "Albion Oak Park, 1000 LAKE ST, Oak Park, IL. Multifamily Housing, 88,526 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 733 t CO2e, rank 14 of 202 buildings."
+ },
+ {
+  "id": "266155",
+  "slug": "266155",
+  "title": "Greenplan Properties IX LLC",
+  "description": "Greenplan Properties IX LLC, 900 N AUSTIN, Oak Park, IL. Multifamily Housing, 41,262 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 222 t CO2e, rank 58 of 202 buildings."
+ },
+ {
+  "id": "266162",
+  "slug": "266162",
+  "title": "914 N AUSTIN BLVD",
+  "description": "914 N AUSTIN BLVD, Oak Park, IL. 29,838 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "266167",
+  "slug": "266167",
+  "title": "930",
+  "description": "930, 930 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 13,890 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 75 t CO2e, rank 161 of 223 buildings."
+ },
+ {
+  "id": "266178",
+  "slug": "266178",
+  "title": "Greenplan North Austin, LLC",
+  "description": "Greenplan North Austin, LLC, 1530 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 13,497 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 79 t CO2e, rank 150 of 202 buildings."
+ },
+ {
+  "id": "266355",
+  "slug": "266355",
+  "title": "C6149NOR (22148)",
+  "description": "C6149NOR (22148), 6149 NORTH AVE, Oak Park, IL. Multifamily Housing, 14,084 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 125 t CO2e, rank 106 of 202 buildings."
+ },
+ {
+  "id": "266356",
+  "slug": "266356",
+  "title": "6209 NORTH AVE",
+  "description": "6209 NORTH AVE, Oak Park, IL. 13,697 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "266659",
+  "slug": "266659",
+  "title": "Greenplan 1350 Austin LLC",
+  "description": "Greenplan 1350 Austin LLC, 1352 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 15,207 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 101 t CO2e, rank 123 of 202 buildings."
+ },
+ {
+  "id": "267094",
+  "slug": "267094",
+  "title": "6126 ROOSEVELT RD",
+  "description": "6126 ROOSEVELT RD, Oak Park, IL. 26,901 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "267225",
+  "slug": "267225",
+  "title": "1000 Austin",
+  "description": "1000 Austin, 1000 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 21,942 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 94 t CO2e, rank 131 of 202 buildings."
+ },
+ {
+  "id": "267247",
+  "slug": "267247",
+  "title": "1118",
+  "description": "1118, 1126 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 20,727 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 130 t CO2e, rank 102 of 202 buildings."
+ },
+ {
+  "id": "267362",
+  "slug": "267362",
+  "title": "6226 ROOSEVELT RD",
+  "description": "6226 ROOSEVELT RD, Oak Park, IL. 15,006 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "267388",
+  "slug": "267388",
+  "title": "Greenplan II",
+  "description": "Greenplan II, 225 HARRISON ST, Oak Park, IL. Multifamily Housing, 12,770 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 114 t CO2e, rank 113 of 202 buildings."
+ },
+ {
+  "id": "267400",
+  "slug": "267400",
+  "title": "846 S HUMPHREY AVE",
+  "description": "846 S HUMPHREY AVE, Oak Park, IL. 11,172 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "267444",
+  "slug": "267444",
+  "title": "137 HARRISON ST",
+  "description": "137 HARRISON ST, Oak Park, IL. 11,202 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "267470",
+  "slug": "267470",
+  "title": "Harrison and Lyman",
+  "description": "Harrison and Lyman, 101 HARRISON ST, Oak Park, IL. Multifamily Housing, 15,006 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 87 t CO2e, rank 137 of 202 buildings."
+ },
+ {
+  "id": "267538",
+  "slug": "267538",
+  "title": "South Pump Station",
+  "description": "South Pump Station, 207 GARFIELD ST, Oak Park, IL. Drinking Water Treatment & Distribution. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "267611",
+  "slug": "267611",
+  "title": "C0111GAR (22138)",
+  "description": "C0111GAR (22138), 111 GARFIELD ST, Oak Park, IL. Multifamily Housing, 11,718 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 49 t CO2e, rank 183 of 202 buildings."
+ },
+ {
+  "id": "267657",
+  "slug": "267657",
+  "title": "41 GARFIELD ST",
+  "description": "41 GARFIELD ST, Oak Park, IL. 16,236 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "268310",
+  "slug": "268310",
+  "title": "Elmwood Manor - Oak Park",
+  "description": "Elmwood Manor - Oak Park, 414 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing. Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 43 t CO2e, rank 218 of 232 buildings."
+ },
+ {
+  "id": "268347",
+  "slug": "268347",
+  "title": "0288AS - Oak Park, IL",
+  "description": "0288AS - Oak Park, IL, 438 MADISON ST, Oak Park, IL. Supermarket/Grocery Store, 24,263 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 685 t CO2e, rank 17 of 202 buildings."
+ },
+ {
+  "id": "268350",
+  "slug": "268350",
+  "title": "Greenplan Elmwood LLC",
+  "description": "Greenplan Elmwood LLC, 421 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 14,742 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 80 t CO2e, rank 148 of 202 buildings."
+ },
+ {
+  "id": "268393",
+  "slug": "268393",
+  "title": "542 S SCOVILLE AVE",
+  "description": "542 S SCOVILLE AVE, Oak Park, IL. 5,696 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "268431",
+  "slug": "268431",
+  "title": "Dimensions Management (500 W Madison)",
+  "description": "Dimensions Management (500 W Madison), 500 MADISON ST, Oak Park, IL. Multifamily Housing, 10,408 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 69 t CO2e, rank 165 of 202 buildings."
+ },
+ {
+  "id": "268514",
+  "slug": "268514",
+  "title": "Majestic Condo Association",
+  "description": "Majestic Condo Association, 426 S EUCLID AVE, Oak Park, IL. Multifamily Housing, 46,592 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 60 t CO2e, rank 196 of 232 buildings."
+ },
+ {
+  "id": "268564",
+  "slug": "268564",
+  "title": "Wesley Madison Group, LLC",
+  "description": "Wesley Madison Group, LLC, 645 MADISON ST, Oak Park, IL. Mixed Use Property, 967 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 558 t CO2e, rank 19 of 202 buildings."
+ },
+ {
+  "id": "268565",
+  "slug": "268565",
+  "title": "St. Christopher's Episcopal Church",
+  "description": "St. Christopher's Episcopal Church, 545 S EAST AVE, Oak Park, IL. Worship Facility. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 39 t CO2e, rank 193 of 202 buildings."
+ },
+ {
+  "id": "268858",
+  "slug": "268858",
+  "title": "333 S EAST AVE",
+  "description": "333 S EAST AVE, Oak Park, IL. 49,324 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "268872",
+  "slug": "268872",
+  "title": "Twin Gables Condo Association",
+  "description": "Twin Gables Condo Association, 530 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 19,055 ft². Reported 1 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 8 t CO2e, rank 221 of 223 buildings."
+ },
+ {
+  "id": "26910169",
+  "slug": "26910169",
+  "title": "Eleven33 (el255)",
+  "description": "Eleven33 (el255), 1133 SOUTH BLVD, Oak Park, IL. Multifamily Housing, 3,360 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 1,386 t CO2e, rank 4 of 232 buildings."
+ },
+ {
+  "id": "26911392",
+  "slug": "26911392",
+  "title": "District House Condominium Association",
+  "description": "District House Condominium Association, 708 LAKE ST, Oak Park, IL. Multifamily Housing, 71,915 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 172 t CO2e, rank 85 of 232 buildings."
+ },
+ {
+  "id": "269123",
+  "slug": "269123",
+  "title": "458 Washington",
+  "description": "458 Washington, 458 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 30,600 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 121 t CO2e, rank 109 of 202 buildings."
+ },
+ {
+  "id": "26915861",
+  "slug": "26915861",
+  "title": "6033 NORTH AVE",
+  "description": "6033 NORTH AVE, Oak Park, IL. 12,164 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269187",
+  "slug": "269187",
+  "title": "301 S RIDGELAND AVE",
+  "description": "301 S RIDGELAND AVE, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269195",
+  "slug": "269195",
+  "title": "Washington-Ridgeland Building",
+  "description": "Washington-Ridgeland Building, 320 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 29,745 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 49 t CO2e, rank 186 of 202 buildings."
+ },
+ {
+  "id": "269197",
+  "slug": "269197",
+  "title": "Greenplan 300 Washington LLC",
+  "description": "Greenplan 300 Washington LLC, 302 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 38,178 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 52 t CO2e, rank 181 of 202 buildings."
+ },
+ {
+  "id": "269200",
+  "slug": "269200",
+  "title": "Arbor Place - Oak Park",
+  "description": "Arbor Place - Oak Park, 320 S RIDGELAND AVE, Oak Park, IL. Multifamily Housing, 17,587 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 98 t CO2e, rank 125 of 202 buildings."
+ },
+ {
+  "id": "269263",
+  "slug": "269263",
+  "title": "Easton Place Condominium",
+  "description": "Easton Place Condominium, 601 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 47,973 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2024 emissions: 57 t CO2e, rank 199 of 232 buildings."
+ },
+ {
+  "id": "269265",
+  "slug": "269265",
+  "title": "400 Scoville",
+  "description": "400 Scoville, 400 S SCOVILLE AVE, Oak Park, IL. Multifamily Housing, 18,993 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 86 t CO2e, rank 140 of 202 buildings."
+ },
+ {
+  "id": "269270",
+  "slug": "269270",
+  "title": "Elmwood Terrace Condo Association",
+  "description": "Elmwood Terrace Condo Association, 405 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 10,300 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269284",
+  "slug": "269284",
+  "title": "Julian Middle",
+  "description": "Julian Middle, 416 S RIDGELAND AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 998 t CO2e, rank 8 of 202 buildings."
+ },
+ {
+  "id": "269306",
+  "slug": "269306",
+  "title": "Pete's No. 12 - 259 Lake St.",
+  "description": "Pete's No. 12 - 259 Lake St., 259 LAKE ST, Oak Park, IL. Supermarket/Grocery Store, 46,858 ft². Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 1,928 t CO2e, rank 2 of 202 buildings."
+ },
+ {
+  "id": "269307",
+  "slug": "269307",
+  "title": "301 LAKE ST",
+  "description": "301 LAKE ST, Oak Park, IL. 58,170 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269311",
+  "slug": "269311",
+  "title": "Ridgeland Common Recreation Complex",
+  "description": "Ridgeland Common Recreation Complex, 415 LAKE ST, Oak Park, IL. Ice/Curling Rink. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 799 t CO2e, rank 10 of 202 buildings."
+ },
+ {
+  "id": "269320",
+  "slug": "269320",
+  "title": "Bishop Quarter Dance",
+  "description": "Bishop Quarter Dance, 605 LAKE ST, Oak Park, IL. Other, 14,624 ft². Reported 3 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 85 t CO2e, rank 142 of 202 buildings."
+ },
+ {
+  "id": "269356",
+  "slug": "269356",
+  "title": "419 SOUTH BLVD",
+  "description": "419 SOUTH BLVD, Oak Park, IL. 24,022 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269472",
+  "slug": "269472",
+  "title": "Diana Condominium Association",
+  "description": "Diana Condominium Association, 142 S CUYLER AVE, Oak Park, IL. Multifamily Housing, 14,922 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269477",
+  "slug": "269477",
+  "title": "Beye Elementary",
+  "description": "Beye Elementary, 230 N CUYLER AVE, Oak Park, IL. K-12 School. Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 454 t CO2e, rank 25 of 202 buildings."
+ },
+ {
+  "id": "269562",
+  "slug": "269562",
+  "title": "310 LAKE ST",
+  "description": "310 LAKE ST, Oak Park, IL. 11,655 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269575",
+  "slug": "269575",
+  "title": "Cornerstone Oak Park",
+  "description": "Cornerstone Oak Park, 171 N CUYLER AVE, Oak Park, IL. Worship Facility. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 111 t CO2e, rank 116 of 223 buildings."
+ },
+ {
+  "id": "269794",
+  "slug": "269794",
+  "title": "Cheney Mansion",
+  "description": "Cheney Mansion, 220 N EUCLID AVE, Oak Park, IL. Other - Public Services. Reported 2 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 76 t CO2e, rank 153 of 202 buildings."
+ },
+ {
+  "id": "269796",
+  "slug": "269796",
+  "title": "Linden Landmark Condo Association",
+  "description": "Linden Landmark Condo Association, 175 LINDEN AVE, Oak Park, IL. Multifamily Housing, 27,617 ft². Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "269818",
+  "slug": "269818",
+  "title": "Oak Park and River Forest High School",
+  "description": "Oak Park and River Forest High School, 201 N SCOVILLE AVE, Oak Park, IL. K-12 School. Reported 1 of 4 years of building energy benchmarking (2022–2025). 2023 emissions: 39 t CO2e, rank 207 of 223 buildings."
+ },
+ {
+  "id": "269858",
+  "slug": "269858",
+  "title": "Greenplan 418 Lake LLC",
+  "description": "Greenplan 418 Lake LLC, 130 N ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 38,775 ft². Reported 4 of 4 years of building energy benchmarking (2022–2025). 2025 emissions: 59 t CO2e, rank 177 of 202 buildings."
+ },
+ {
+  "id": "269915",
+  "slug": "269915",
+  "title": "460 LAKE ST",
+  "description": "460 LAKE ST, Oak Park, IL. Reported 0 of 4 years of building energy benchmarking (2022–2025)."
+ },
+ {
+  "id": "commercial:16-05-307-034-0000",
+  "slug": "commercial-16-05-307-034-0000",
+  "title": "1100 N AUSTIN OAK PARK",
+  "description": "1100 N AUSTIN OAK PARK, Oak Park, IL. Multifamily Housing, 12,312 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-05-320-023-0000",
+  "slug": "commercial-16-05-320-023-0000",
+  "title": "948 N AUSTIN OAK PARK",
+  "description": "948 N AUSTIN OAK PARK, Oak Park, IL. Multifamily Housing, 17,376 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-05-321-032-0000",
+  "slug": "commercial-16-05-321-032-0000",
+  "title": "318 CHICAGO OAK PARK",
+  "description": "318 CHICAGO OAK PARK, Oak Park, IL. Multifamily Housing, 11,570 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-06-203-006-0000",
+  "slug": "commercial-16-06-203-006-0000",
+  "title": "6603 NORTH OAK PARK",
+  "description": "6603 NORTH OAK PARK, Oak Park, IL. Multifamily Housing, 11,000 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-06-204-001-0000",
+  "slug": "commercial-16-06-204-001-0000",
+  "title": "6553 NORTH OAK PARK",
+  "description": "6553 NORTH OAK PARK, Oak Park, IL. Multifamily Housing, 10,762 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-06-206-005-0000",
+  "slug": "commercial-16-06-206-005-0000",
+  "title": "6435 NORTH OAK PARK",
+  "description": "6435 NORTH OAK PARK, Oak Park, IL. Office, 13,140 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-119-012-0000",
+  "slug": "commercial-16-07-119-012-0000",
+  "title": "1144 LAKE OAK PARK",
+  "description": "1144 LAKE OAK PARK, Oak Park, IL. Mixed Use Property, 99,826 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-119-015-0000",
+  "slug": "commercial-16-07-119-015-0000",
+  "title": "1132 LAKE OAK PARK",
+  "description": "1132 LAKE OAK PARK, Oak Park, IL. Mixed Use Property, 10,250 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-120-059-0000",
+  "slug": "commercial-16-07-120-059-0000",
+  "title": "1040 LAKE OAK PARK",
+  "description": "1040 LAKE OAK PARK, Oak Park, IL. Retail Store, 10,282 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-120-065-0000",
+  "slug": "commercial-16-07-120-065-0000",
+  "title": "1005 LAKE OAK PARK",
+  "description": "1005 LAKE OAK PARK, Oak Park, IL. Multifamily Housing, 233,538 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-306-016-0000",
+  "slug": "commercial-16-07-306-016-0000",
+  "title": "137 S Oak Park",
+  "description": "137 S Oak Park, Oak Park, IL. Retail Store, 11,200 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-309-001-0000",
+  "slug": "commercial-16-07-309-001-0000",
+  "title": "202 S MARION OAK PARK",
+  "description": "202 S MARION OAK PARK, Oak Park, IL. Mixed Use Property, 21,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-309-014-0000",
+  "slug": "commercial-16-07-309-014-0000",
+  "title": "264 S MARION OAK PARK",
+  "description": "264 S MARION OAK PARK, Oak Park, IL. Multifamily Housing, 13,599 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-315-024-0000",
+  "slug": "commercial-16-07-315-024-0000",
+  "title": "324 S MAPLE OAK PARK",
+  "description": "324 S MAPLE OAK PARK, Oak Park, IL. Multifamily Housing, 19,623 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-325-020-0000",
+  "slug": "commercial-16-07-325-020-0000",
+  "title": "900 MADISON OAK PARK",
+  "description": "900 MADISON OAK PARK, Oak Park, IL. Multifamily Housing, 34,938 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-07-400-025-0000",
+  "slug": "commercial-16-07-400-025-0000",
+  "title": "715 S BLVD OAK PARK",
+  "description": "715 S BLVD OAK PARK, Oak Park, IL. Multifamily Housing, 39,032 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-104-001-0000",
+  "slug": "commercial-16-08-104-001-0000",
+  "title": "59 CHICAGO OAK PARK",
+  "description": "59 CHICAGO OAK PARK, Oak Park, IL. Multifamily Housing, 15,615 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-123-011-0000",
+  "slug": "commercial-16-08-123-011-0000",
+  "title": "480 N AUSTIN OAK PARK",
+  "description": "480 N AUSTIN OAK PARK, Oak Park, IL. Multifamily Housing, 47,799 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-123-027-0000",
+  "slug": "commercial-16-08-123-027-0000",
+  "title": "416 N Austin",
+  "description": "416 N Austin, Oak Park, IL. Retail Store, 11,679 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-123-029-0000",
+  "slug": "commercial-16-08-123-029-0000",
+  "title": "466 N AUSTIN OAK PARK",
+  "description": "466 N AUSTIN OAK PARK, Oak Park, IL. Multifamily Housing, 22,191 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-305-023-0000",
+  "slug": "commercial-16-08-305-023-0000",
+  "title": "302 N AUSTIN OAK PARK",
+  "description": "302 N AUSTIN OAK PARK, Oak Park, IL. Multifamily Housing, 14,840 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-315-026-0000",
+  "slug": "commercial-16-08-315-026-0000",
+  "title": "130 WASHINGTON OAK PARK",
+  "description": "130 WASHINGTON OAK PARK, Oak Park, IL. Multifamily Housing, 33,024 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-315-035-0000",
+  "slug": "commercial-16-08-315-035-0000",
+  "title": "102 W WASHINGTON OAK PARK",
+  "description": "102 W WASHINGTON OAK PARK, Oak Park, IL. Multifamily Housing, 14,013 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-319-027-0000",
+  "slug": "commercial-16-08-319-027-0000",
+  "title": "421 S HARVEY OAK PARK",
+  "description": "421 S HARVEY OAK PARK, Oak Park, IL. Multifamily Housing, 18,117 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-08-320-020-0000",
+  "slug": "commercial-16-08-320-020-0000",
+  "title": "208 MADISON OAK PARK",
+  "description": "208 MADISON OAK PARK, Oak Park, IL. 15,740 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-17-105-035-0000",
+  "slug": "commercial-16-17-105-035-0000",
+  "title": "501 S LYMAN OAK PARK",
+  "description": "501 S LYMAN OAK PARK, Oak Park, IL. Mixed Use Property, 16,030 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-17-106-001-0000",
+  "slug": "commercial-16-17-106-001-0000",
+  "title": "500 S LYMAN OAK PARK",
+  "description": "500 S LYMAN OAK PARK, Oak Park, IL. Multifamily Housing, 27,094 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-17-128-016-0000",
+  "slug": "commercial-16-17-128-016-0000",
+  "title": "144 HARRISON OAK PARK",
+  "description": "144 HARRISON OAK PARK, Oak Park, IL. Multifamily Housing, 17,956 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-17-307-001-0000",
+  "slug": "commercial-16-17-307-001-0000",
+  "title": "21 HARRISON OAK PARK",
+  "description": "21 HARRISON OAK PARK, Oak Park, IL. Multifamily Housing, 14,067 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-18-102-001-0000",
+  "slug": "commercial-16-18-102-001-0000",
+  "title": "1049 MADISON OAK PARK",
+  "description": "1049 MADISON OAK PARK, Oak Park, IL. Multifamily Housing, 13,323 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-18-202-001-0000",
+  "slug": "commercial-16-18-202-001-0000",
+  "title": "649 MADISON OAK PARK",
+  "description": "649 MADISON OAK PARK, Oak Park, IL. Multifamily Housing, 13,338 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-18-300-003-0000",
+  "slug": "commercial-16-18-300-003-0000",
+  "title": "915 S MAPLE OAK PARK",
+  "description": "915 S MAPLE OAK PARK, Oak Park, IL. 13,479 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-18-326-028-0000",
+  "slug": "commercial-16-18-326-028-0000",
+  "title": "6950 ROOSEVELT RD",
+  "description": "6950 ROOSEVELT RD, Oak Park, IL. Retail Store, 13,540 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "commercial:16-18-326-032-0000",
+  "slug": "commercial-16-18-326-032-0000",
+  "title": "6934 ROOSEVELT OAK PARK",
+  "description": "6934 ROOSEVELT OAK PARK, Oak Park, IL. Office, 11,367 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1606113036",
+  "slug": "condo-1606113036",
+  "title": "1309 N HARLEM AVE",
+  "description": "1309 N HARLEM AVE, Oak Park, IL. Multifamily Housing, 10,744 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1606300049",
+  "slug": "condo-1606300049",
+  "title": "1120 W THOMAS ST",
+  "description": "1120 W THOMAS ST, Oak Park, IL. Multifamily Housing, 23,673 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1606307034",
+  "slug": "condo-1606307034",
+  "title": "1037 N HARLEM AVE",
+  "description": "1037 N HARLEM AVE, Oak Park, IL. Multifamily Housing, 22,350 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1606316030",
+  "slug": "condo-1606316030",
+  "title": "1135 SCHNEIDER AVE",
+  "description": "1135 SCHNEIDER AVE, Oak Park, IL. Multifamily Housing, 15,018 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607100028",
+  "slug": "condo-1607100028",
+  "title": "1133 CHICAGO AVE",
+  "description": "1133 CHICAGO AVE, Oak Park, IL. Multifamily Housing, 24,206 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607101017",
+  "slug": "condo-1607101017",
+  "title": "403 N MARION ST",
+  "description": "403 N MARION ST, Oak Park, IL. Multifamily Housing, 14,643 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607105039",
+  "slug": "condo-1607105039",
+  "title": "300 N GROVE AVE",
+  "description": "300 N GROVE AVE, Oak Park, IL. Multifamily Housing, 30,280 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607107024",
+  "slug": "condo-1607107024",
+  "title": "319 N MARION ST",
+  "description": "319 N MARION ST, Oak Park, IL. Multifamily Housing, 11,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607109016",
+  "slug": "condo-1607109016",
+  "title": "515 N HARLEM AVE",
+  "description": "515 N HARLEM AVE, Oak Park, IL. Multifamily Housing, 28,800 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607110013",
+  "slug": "condo-1607110013",
+  "title": "1127 ERIE ST",
+  "description": "1127 ERIE ST, Oak Park, IL. Multifamily Housing, 11,214 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607111012",
+  "slug": "condo-1607111012",
+  "title": "222 N MARION ST",
+  "description": "222 N MARION ST, Oak Park, IL. Multifamily Housing, 60,432 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607115043",
+  "slug": "condo-1607115043",
+  "title": "938 ONTARIO ST",
+  "description": "938 ONTARIO ST, Oak Park, IL. Multifamily Housing, 10,242 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607116014",
+  "slug": "condo-1607116014",
+  "title": "224 N KENILWORTH AVE",
+  "description": "224 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 23,403 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607116015",
+  "slug": "condo-1607116015",
+  "title": "200 N KENILWORTH AVE",
+  "description": "200 N KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 21,555 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607219028",
+  "slug": "condo-1607219028",
+  "title": "640 LAKE ST",
+  "description": "640 LAKE ST, Oak Park, IL. Multifamily Housing, 10,749 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607219029",
+  "slug": "condo-1607219029",
+  "title": "140 EUCLID",
+  "description": "140 EUCLID, Oak Park, IL. Multifamily Housing, 45,900 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607223027",
+  "slug": "condo-1607223027",
+  "title": "135 N RIDGELAND AVE",
+  "description": "135 N RIDGELAND AVE, Oak Park, IL. Multifamily Housing, 14,394 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607223028",
+  "slug": "condo-1607223028",
+  "title": "147 N RIDGELAND AVE",
+  "description": "147 N RIDGELAND AVE, Oak Park, IL. Multifamily Housing, 10,944 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607224028",
+  "slug": "condo-1607224028",
+  "title": "125 N EUCLID AVE",
+  "description": "125 N EUCLID AVE, Oak Park, IL. Multifamily Housing, 32,812 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607302040",
+  "slug": "condo-1607302040",
+  "title": "1005 W SOUTH BLVD",
+  "description": "1005 W SOUTH BLVD, Oak Park, IL. Multifamily Housing, 19,576 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607309045",
+  "slug": "condo-1607309045",
+  "title": "248 S MARION ST",
+  "description": "248 S MARION ST, Oak Park, IL. Multifamily Housing, 14,110 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607310030",
+  "slug": "condo-1607310030",
+  "title": "231 CLINTON AVE",
+  "description": "231 CLINTON AVE, Oak Park, IL. Multifamily Housing, 10,182 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607312026",
+  "slug": "condo-1607312026",
+  "title": "200 S KENILWORTH AVE",
+  "description": "200 S KENILWORTH AVE, Oak Park, IL. Multifamily Housing, 19,707 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607316045",
+  "slug": "condo-1607316045",
+  "title": "339 HOME AVE",
+  "description": "339 HOME AVE, Oak Park, IL. Multifamily Housing, 34,792 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607316049",
+  "slug": "condo-1607316049",
+  "title": "1008 WASHINGTON BLVD",
+  "description": "1008 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 10,232 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607316053",
+  "slug": "condo-1607316053",
+  "title": "1036 WASHINGTON BLVD",
+  "description": "1036 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 26,346 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607317027",
+  "slug": "condo-1607317027",
+  "title": "934 WASHINGTON BLVD",
+  "description": "934 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 28,140 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607317028",
+  "slug": "condo-1607317028",
+  "title": "339 CLINTON AVE",
+  "description": "339 CLINTON AVE, Oak Park, IL. Multifamily Housing, 10,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607319026",
+  "slug": "condo-1607319026",
+  "title": "336 S KENILWORTH ST",
+  "description": "336 S KENILWORTH ST, Oak Park, IL. Multifamily Housing, 42,750 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607320024",
+  "slug": "condo-1607320024",
+  "title": "333 S OAK PARK AVE",
+  "description": "333 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 14,480 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607320025",
+  "slug": "condo-1607320025",
+  "title": "329 N OAK PARK AVE",
+  "description": "329 N OAK PARK AVE, Oak Park, IL. Multifamily Housing, 10,650 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607321020",
+  "slug": "condo-1607321020",
+  "title": "415 S MAPLE AVE",
+  "description": "415 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 18,858 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607323046",
+  "slug": "condo-1607323046",
+  "title": "428 WISCONSIN AVE",
+  "description": "428 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 10,362 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607323047",
+  "slug": "condo-1607323047",
+  "title": "413 HOME AVE",
+  "description": "413 HOME AVE, Oak Park, IL. Multifamily Housing, 17,010 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607323048",
+  "slug": "condo-1607323048",
+  "title": "405 HOME AVE",
+  "description": "405 HOME AVE, Oak Park, IL. Multifamily Housing, 15,120 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607323051",
+  "slug": "condo-1607323051",
+  "title": "401 WISCONSIN AVE",
+  "description": "401 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 14,304 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607323052",
+  "slug": "condo-1607323052",
+  "title": "424 WISCONSIN AVE",
+  "description": "424 WISCONSIN AVE, Oak Park, IL. Multifamily Housing, 10,236 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607401030",
+  "slug": "condo-1607401030",
+  "title": "653 SOUTH BLVD",
+  "description": "653 SOUTH BLVD, Oak Park, IL. Multifamily Housing, 10,302 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607403046",
+  "slug": "condo-1607403046",
+  "title": "122 S EAST AVE",
+  "description": "122 S EAST AVE, Oak Park, IL. Multifamily Housing, 10,170 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607404032",
+  "slug": "condo-1607404032",
+  "title": "109 S ELMWOOD AVE",
+  "description": "109 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 12,644 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607406024",
+  "slug": "condo-1607406024",
+  "title": "240 S OAK PARK AVE",
+  "description": "240 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 17,526 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607414028",
+  "slug": "condo-1607414028",
+  "title": "330 WESLEY AVE",
+  "description": "330 WESLEY AVE, Oak Park, IL. Multifamily Housing, 10,612 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607415027",
+  "slug": "condo-1607415027",
+  "title": "500 WASHINGTON BLVD",
+  "description": "500 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 31,824 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607416023",
+  "slug": "condo-1607416023",
+  "title": "444 WASHINGTON BLVD",
+  "description": "444 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 31,952 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607417031",
+  "slug": "condo-1607417031",
+  "title": "424 W WASHINGTON BLVD",
+  "description": "424 W WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 11,208 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607418021",
+  "slug": "condo-1607418021",
+  "title": "715 WASHINGTON BLVD",
+  "description": "715 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 11,616 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607418023",
+  "slug": "condo-1607418023",
+  "title": "427 S EUCLID AVE",
+  "description": "427 S EUCLID AVE, Oak Park, IL. Multifamily Housing, 11,571 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607419028",
+  "slug": "condo-1607419028",
+  "title": "405 WESLEY AVE",
+  "description": "405 WESLEY AVE, Oak Park, IL. Multifamily Housing, 31,052 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607420018",
+  "slug": "condo-1607420018",
+  "title": "419 S EAST AVE",
+  "description": "419 S EAST AVE, Oak Park, IL. Multifamily Housing, 10,482 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607421019",
+  "slug": "condo-1607421019",
+  "title": "506 MADISON ST",
+  "description": "506 MADISON ST, Oak Park, IL. Multifamily Housing, 20,034 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607422029",
+  "slug": "condo-1607422029",
+  "title": "414 S SCOVILLE AVE",
+  "description": "414 S SCOVILLE AVE, Oak Park, IL. Multifamily Housing, 21,750 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607423039",
+  "slug": "condo-1607423039",
+  "title": "400 S ELMWOOD AVE",
+  "description": "400 S ELMWOOD AVE, Oak Park, IL. Multifamily Housing, 10,200 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1607423043",
+  "slug": "condo-1607423043",
+  "title": "421 S RIDGELAND AVE",
+  "description": "421 S RIDGELAND AVE, Oak Park, IL. Multifamily Housing, 10,620 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608309017",
+  "slug": "condo-1608309017",
+  "title": "119 PLEASANT ST",
+  "description": "119 PLEASANT ST, Oak Park, IL. Multifamily Housing, 14,222 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608314043",
+  "slug": "condo-1608314043",
+  "title": "222 W WASHINGTON BLVD",
+  "description": "222 W WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 26,430 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608315033",
+  "slug": "condo-1608315033",
+  "title": "333 S TAYLOR AVE",
+  "description": "333 S TAYLOR AVE, Oak Park, IL. Multifamily Housing, 11,511 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608317024",
+  "slug": "condo-1608317024",
+  "title": "11 RANDOLPH ST",
+  "description": "11 RANDOLPH ST, Oak Park, IL. Multifamily Housing, 21,426 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608317025",
+  "slug": "condo-1608317025",
+  "title": "116 N AUSTIN BLVD",
+  "description": "116 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 20,202 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608317027",
+  "slug": "condo-1608317027",
+  "title": "124 N AUSTIN BLVD",
+  "description": "124 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 10,371 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608320027",
+  "slug": "condo-1608320027",
+  "title": "415 S LOMBARD AVE",
+  "description": "415 S LOMBARD AVE, Oak Park, IL. Multifamily Housing, 21,807 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608320028",
+  "slug": "condo-1608320028",
+  "title": "201 W WASHINGTON BLVD",
+  "description": "201 W WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 32,583 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608321033",
+  "slug": "condo-1608321033",
+  "title": "426 S LOMBARD AVE",
+  "description": "426 S LOMBARD AVE, Oak Park, IL. Multifamily Housing, 20,706 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1608322042",
+  "slug": "condo-1608322042",
+  "title": "37 WASHINGTON BLVD",
+  "description": "37 WASHINGTON BLVD, Oak Park, IL. Multifamily Housing, 14,127 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1617130030",
+  "slug": "condo-1617130030",
+  "title": "36 W HARRISON ST",
+  "description": "36 W HARRISON ST, Oak Park, IL. Multifamily Housing, 10,902 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1617131024",
+  "slug": "condo-1617131024",
+  "title": "408 S AUSTIN BLVD",
+  "description": "408 S AUSTIN BLVD, Oak Park, IL. Multifamily Housing, 10,293 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1617331037",
+  "slug": "condo-1617331037",
+  "title": "1022 AUSTIN AVE",
+  "description": "1022 AUSTIN AVE, Oak Park, IL. Multifamily Housing, 14,475 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618109022",
+  "slug": "condo-1618109022",
+  "title": "621 S MAPLE AVE",
+  "description": "621 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 10,428 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618126021",
+  "slug": "condo-1618126021",
+  "title": "727 S MAPLE AVE",
+  "description": "727 S MAPLE AVE, Oak Park, IL. Multifamily Housing, 10,158 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618127027",
+  "slug": "condo-1618127027",
+  "title": "1118 HARRISON ST",
+  "description": "1118 HARRISON ST, Oak Park, IL. Multifamily Housing, 17,229 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618226036",
+  "slug": "condo-1618226036",
+  "title": "644 HARRISON ST",
+  "description": "644 HARRISON ST, Oak Park, IL. Multifamily Housing, 13,614 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618229036",
+  "slug": "condo-1618229036",
+  "title": "520 W HARRISON ST",
+  "description": "520 W HARRISON ST, Oak Park, IL. Multifamily Housing, 14,637 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618230029",
+  "slug": "condo-1618230029",
+  "title": "430 W HARRISON ST",
+  "description": "430 W HARRISON ST, Oak Park, IL. Multifamily Housing, 13,668 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618307035",
+  "slug": "condo-1618307035",
+  "title": "915 S OAK PARK AVE",
+  "description": "915 S OAK PARK AVE, Oak Park, IL. Multifamily Housing, 16,728 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "condo:1618402016",
+  "slug": "condo-1618402016",
+  "title": "419 HARRISON ST",
+  "description": "419 HARRISON ST, Oak Park, IL. Multifamily Housing, 11,756 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:05fcadbc-aa12-4845-b889-f95a13972024",
+  "slug": "estimated-05fcadbc-aa12-4845-b889-f95a13972024",
+  "title": "Maguire Hall",
+  "description": "Maguire Hall, 22 N AUSTIN BLVD, Oak Park, IL. K-12 School, about 23,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1605307035",
+  "slug": "estimated-1605307035",
+  "title": "Seven West Division Building",
+  "description": "Seven West Division Building, 7 DIVISION ST, Oak Park, IL. Multifamily Housing, about 12,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1605316001",
+  "slug": "estimated-1605316001",
+  "title": "Oak Park Public Library Dole Branch",
+  "description": "Oak Park Public Library Dole Branch, 255 N CUYLER AVE, Oak Park, IL. Library, about 13,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1606222036",
+  "slug": "estimated-1606222036",
+  "title": "United Evangelical Lutheran Church",
+  "description": "United Evangelical Lutheran Church, Oak Park, IL. Worship Facility, about 40,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1606422001",
+  "slug": "estimated-1606422001",
+  "title": "546 N EAST AVE",
+  "description": "546 N EAST AVE, Oak Park, IL. about 10,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607103001",
+  "slug": "estimated-1607103001",
+  "title": "Frank Lloyd Wright Home and Studio",
+  "description": "Frank Lloyd Wright Home and Studio, 951 CHICAGO AVE, Oak Park, IL. about 12,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607112010",
+  "slug": "estimated-1607112010",
+  "title": "Saint John's United Methodist Church",
+  "description": "Saint John's United Methodist Church, 201 N MARION ST, Oak Park, IL. Worship Facility, about 20,700 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607120058",
+  "slug": "estimated-1607120058",
+  "title": "170 N MARION ST",
+  "description": "170 N MARION ST, Oak Park, IL. about 20,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607206001",
+  "slug": "estimated-1607206001",
+  "title": "First United Methodist Church",
+  "description": "First United Methodist Church, 324 N OAK PARK AVE, Oak Park, IL. Worship Facility, about 36,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607302009",
+  "slug": "estimated-1607302009",
+  "title": "120 S MARION AVE",
+  "description": "120 S MARION AVE, Oak Park, IL. about 15,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607309003",
+  "slug": "estimated-1607309003",
+  "title": "Pleasant Home",
+  "description": "Pleasant Home, 201 HOME AVE, Oak Park, IL. about 19,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1607321022",
+  "slug": "estimated-1607321022",
+  "title": "Building",
+  "description": ", Oak Park, IL. about 10,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1608106010",
+  "slug": "estimated-1608106010",
+  "title": "Trinity Lutheran Church",
+  "description": "Trinity Lutheran Church, 306 N RIDGELAND AVE, Oak Park, IL. Worship Facility, about 18,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1608118027",
+  "slug": "estimated-1608118027",
+  "title": "Building",
+  "description": ", Oak Park, IL. about 10,900 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1608122038",
+  "slug": "estimated-1608122038",
+  "title": "Building",
+  "description": ", Oak Park, IL. about 11,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1608301048",
+  "slug": "estimated-1608301048",
+  "title": "255 SOUTH BLVD",
+  "description": "255 SOUTH BLVD, Oak Park, IL. Multifamily Housing, about 49,000 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1608319001",
+  "slug": "estimated-1608319001",
+  "title": "261 WASHINGTON BLVD",
+  "description": "261 WASHINGTON BLVD, Oak Park, IL. about 23,000 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1617131013",
+  "slug": "estimated-1617131013",
+  "title": "7 VAN BUREN ST",
+  "description": "7 VAN BUREN ST, Oak Park, IL. Multifamily Housing, about 48,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1618109038",
+  "slug": "estimated-1618109038",
+  "title": "641 S MAPLE AVE",
+  "description": "641 S MAPLE AVE, Oak Park, IL. about 11,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1618135011",
+  "slug": "estimated-1618135011",
+  "title": "812 HARRISON ST",
+  "description": "812 HARRISON ST, Oak Park, IL. about 12,100 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1618407031",
+  "slug": "estimated-1618407031",
+  "title": "Willard Methodist Church",
+  "description": "Willard Methodist Church, 1049 S EUCLID AVE, Oak Park, IL. Worship Facility, about 15,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:1618417019",
+  "slug": "estimated-1618417019",
+  "title": "Christ Evangelical Lutheran Church",
+  "description": "Christ Evangelical Lutheran Church, 601 HARVARD ST, Oak Park, IL. Worship Facility, about 19,900 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:2094ea6e-9a2a-4c5d-b422-79d831b1c804",
+  "slug": "estimated-2094ea6e-9a2a-4c5d-b422-79d831b1c804",
+  "title": "Community Recreation Center",
+  "description": "Community Recreation Center, 245 MADISON ST, Oak Park, IL. about 46,800 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:2ce56ee8-204b-4ff9-aad2-31da12e9dfe5",
+  "slug": "estimated-2ce56ee8-204b-4ff9-aad2-31da12e9dfe5",
+  "title": "Oak Park Post Office",
+  "description": "Oak Park Post Office, 910 LAKE ST, Oak Park, IL. Other - Public Services, about 92,800 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:349d6849-df22-4da9-bf9b-43b76d55c0e2",
+  "slug": "estimated-349d6849-df22-4da9-bf9b-43b76d55c0e2",
+  "title": "Fenwick High School",
+  "description": "Fenwick High School, 505 WASHINGTON BLVD, Oak Park, IL. K-12 School, about 290,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:3a97714f-8a3f-4899-8702-5461ca8cdda6",
+  "slug": "estimated-3a97714f-8a3f-4899-8702-5461ca8cdda6",
+  "title": "330 N AUSTIN BLVD",
+  "description": "330 N AUSTIN BLVD, Oak Park, IL. Multifamily Housing, about 37,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:4978bdde-d2e6-4a53-9d4b-bae38be65c8e",
+  "slug": "estimated-4978bdde-d2e6-4a53-9d4b-bae38be65c8e",
+  "title": "6308 ROOSEVELT RD",
+  "description": "6308 ROOSEVELT RD, Oak Park, IL. about 12,700 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:4e15474a-75d1-4d96-ac35-01dd2bb22a30",
+  "slug": "estimated-4e15474a-75d1-4d96-ac35-01dd2bb22a30",
+  "title": "Lutheran Church of the Good Shepherd",
+  "description": "Lutheran Church of the Good Shepherd, 301 S EAST AVE, Oak Park, IL. Worship Facility, about 11,000 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:509ce186-8024-429c-adcb-bfaf7519d151",
+  "slug": "estimated-509ce186-8024-429c-adcb-bfaf7519d151",
+  "title": "235 S MARION ST",
+  "description": "235 S MARION ST, Oak Park, IL. about 20,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:6df7702b-a068-4d20-a4ec-1a16f7c4fb39",
+  "slug": "estimated-6df7702b-a068-4d20-a4ec-1a16f7c4fb39",
+  "title": "431 S SCOVILLE AVE",
+  "description": "431 S SCOVILLE AVE, Oak Park, IL. Parking, about 41,600 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:7f5d86de-05dd-4d48-bf0b-0d2aacf80147",
+  "slug": "estimated-7f5d86de-05dd-4d48-bf0b-0d2aacf80147",
+  "title": "West Central Seventh Day Adventist Church",
+  "description": "West Central Seventh Day Adventist Church, 1156 WISCONSIN AVE, Oak Park, IL. Worship Facility, about 24,700 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:801011ec-6b29-4839-b76a-f0d695ea5da4",
+  "slug": "estimated-801011ec-6b29-4839-b76a-f0d695ea5da4",
+  "title": "700 S ELMWOOD AVE",
+  "description": "700 S ELMWOOD AVE, Oak Park, IL. about 17,800 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:a6e76cdd-6dfa-4465-912f-5f4dc384c51b",
+  "slug": "estimated-a6e76cdd-6dfa-4465-912f-5f4dc384c51b",
+  "title": "State of Illinois Department of Transportation Traffic System Center",
+  "description": "State of Illinois Department of Transportation Traffic System Center, 451 HARRISON ST, Oak Park, IL. Office, about 18,400 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:abed7f18-470a-4fcb-8294-271a209f8735",
+  "slug": "estimated-abed7f18-470a-4fcb-8294-271a209f8735",
+  "title": "Saint Giles School",
+  "description": "Saint Giles School, 1038 LINDEN AVE, Oak Park, IL. K-12 School, about 27,500 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:cd493724-5196-4651-8d55-655292b46c02",
+  "slug": "estimated-cd493724-5196-4651-8d55-655292b46c02",
+  "title": "St. Giles Gleeson Building",
+  "description": "St. Giles Gleeson Building, 1107 COLUMBIAN AVE, Oak Park, IL. Worship Facility, about 23,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:e9bb09e4-9311-4fa9-b905-aafb610b41ff",
+  "slug": "estimated-e9bb09e4-9311-4fa9-b905-aafb610b41ff",
+  "title": "512 WISCOSNIN AVE",
+  "description": "512 WISCOSNIN AVE, Oak Park, IL. Parking, about 95,900 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:efa1d468-5e12-4f4b-a41a-7075526e2549",
+  "slug": "estimated-efa1d468-5e12-4f4b-a41a-7075526e2549",
+  "title": "1 WASHINGTON BLVD",
+  "description": "1 WASHINGTON BLVD, Oak Park, IL. about 43,300 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "estimated:f2e3b592-d8ca-485b-81ae-79f982f3e538",
+  "slug": "estimated-f2e3b592-d8ca-485b-81ae-79f982f3e538",
+  "title": "7009 NORTH AVE",
+  "description": "7009 NORTH AVE, Oak Park, IL. about 10,200 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "residential:1606414005",
+  "slug": "residential-1606414005",
+  "title": "620 N EUCLID AVE",
+  "description": "620 N EUCLID AVE, Oak Park, IL. 11,094 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "residential:1607118064",
+  "slug": "residential-1607118064",
+  "title": "1129 W ONTARIO ST",
+  "description": "1129 W ONTARIO ST, Oak Park, IL. Multifamily Housing, 11,791 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "residential:1607129025",
+  "slug": "residential-1607129025",
+  "title": "109 N OAK PARK AVE",
+  "description": "109 N OAK PARK AVE, Oak Park, IL. Mixed Use Property, 14,288 ft². Not on the Village’s building energy benchmarking list."
+ },
+ {
+  "id": "residential:1607129028",
+  "slug": "residential-1607129028",
+  "title": "814 NORTH BLVD",
+  "description": "814 NORTH BLVD, Oak Park, IL. Mixed Use Property, 11,330 ft². Not on the Village’s building energy benchmarking list."
+ }
+]

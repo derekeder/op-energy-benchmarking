@@ -2,7 +2,9 @@
   var baseurl = window.SITE.baseurl || "";
   var YEARS = window.SITE.years.map(String);
   var COL = OPData.COL, num = OPData.num, isReported = OPData.isReported;
-  var id = new URLSearchParams(window.location.search).get("id") || "";
+  // Set on each building's static page (_plugins/building_pages.rb); ?id= is the old
+  // URL, which building.html redirects, kept as a fallback.
+  var id = window.SITE.building_id || new URLSearchParams(window.location.search).get("id") || "";
 
   // Rows of the yearly table: [label, CSV column, decimals] (decimals null = text).
   var FIELDS = [
@@ -289,13 +291,27 @@
     chart.appendChild(tip);
   }
 
+  // Page title and description metadata (plus the link-preview copies) for this
+  // building. The static page already has them from the build; this keeps them in
+  // step with the data the page loaded.
+  function setMeta(title, description) {
+    function set(selector, value) {
+      var el = document.querySelector(selector);
+      if (el) el.setAttribute("content", value);
+    }
+    set('meta[name="description"]', description);
+    set('meta[property="og:title"]', title);
+    set('meta[property="og:description"]', description);
+  }
+
   // ranks: year -> this building's OPData.ghgRanks entry (missing when not ranked).
   function render(rows, parcelsByAddress, footprintsByKey, medians, ranks) {
     var any = rows[YEARS[YEARS.length - 1]] || rows[YEARS[0]];
     var address = latest(rows, COL.address) || latest(rows, COL.address1);
     var name = latest(rows, COL.name);
     var title = name || address || "Building";
-    document.title = title + " | " + document.title.split(" | ").slice(1).join(" | ");
+    var siteTitle = document.title.split(" | ").slice(1).join(" | ");
+    document.title = title + " | " + siteTitle;
     document.getElementById("building-title").textContent = title;
     document.getElementById("building-subtitle").textContent = name ? address : "";
 
@@ -383,6 +399,7 @@
       ["Parcel PINs", pins.map(formatPin).join(", ")],
       ["Oak Park Feature ID", any._unlisted ? "" : id]
     ];
+    setMeta(title + " | " + siteTitle, OPData.buildingSummary(rows, YEARS, ranks).description);
     document.getElementById("building-details").innerHTML = details
       .filter(function (d) { return d[1]; })
       .map(function (d) { return "<dt>" + d[0] + "</dt><dd>" + (d[2] ? d[1] : esc(d[1])) + "</dd>"; })

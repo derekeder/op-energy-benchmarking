@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+{%- comment -%}
+Every HTML page (the ones whose URL ends in "/"), including one per building
+(_plugins/building_pages.rb). Pages with robots: noindex (the old /building/?id=
+redirect) are left out.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign pages = site.pages | sort: "url" %}
+{%- for p in pages %}
+  {%- if p.robots == "noindex" %}{% continue %}{% endif %}
+  {%- assign last = p.url | slice: -1, 1 %}
+  {%- if last != "/" %}{% continue %}{% endif %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+</urlset>

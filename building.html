@@ -2,61 +2,39 @@
 layout: default
 title: Building
 permalink: /building/
-maplibre: true
-scripts:
-  - /assets/js/data.js
-  - /assets/js/building.js
+robots: noindex
 ---
+{%- comment -%}
+Old building URLs (/building/?id=<id>) redirect here to the building's own page,
+/building/<slug>/ (OPData.buildingSlug), keeping any other query parameters
+(?basemap=satellite). Buildings are listed in _data/buildings.json.
+{%- endcomment -%}
 <main class="container-lg py-4">
-  <header class="mb-3">
-    <h1 class="h3 mb-1" id="building-title">Loading…</h1>
-    <p class="text-body-secondary mb-2" id="building-subtitle"></p>
-    <p class="building-status" id="building-status"></p>
-  </header>
-
-  <div class="row g-4 mb-4 building-top">
-    <div class="col-lg-7">
-      <div id="building-map" class="building-map" aria-label="Map of this building's parcel"></div>
-    </div>
-    <section class="col-lg-5 building-details">
-      <h2 class="h5">Details</h2>
-      <dl id="building-details"></dl>
-      <div class="alert report-alert mt-3 mb-0" role="note">
-        <strong>Is this your building?</strong>
-        <a href="https://oakpark-il.beam-portal.org/helpdesk/kb/" target="_blank" rel="noopener">Report your energy and water use data here</a>
-      </div>
-    </section>
-  </div>
-
-  <div class="row g-4 mb-4" id="trend-charts">
-    <section class="col-md-6 building-chart" id="ghg-section" hidden>
-      <h2 class="h5">Emissions by year</h2>
-      <p class="hint">Total greenhouse gas emissions, metric tons CO2e</p>
-      <div class="chart" id="ghg-chart" role="img" aria-label="Total emissions by year"></div>
-    </section>
-    <section class="col-md-6 building-chart" id="eui-section" hidden>
-      <h2 class="h5">Site EUI by year</h2>
-      <p class="hint">Weather-normalized site energy use intensity, kBtu per ft².</p>
-      <div class="chart" id="eui-chart" role="img" aria-label="Weather-normalized site EUI by year"></div>
-    </section>
-  </div>
-
-  <section class="building-years">
-    <h2 class="h5">Reported data by year</h2>
-    <div class="table-responsive table-scroll">
-      <table class="table table-sm mb-0 years-table" id="years-table">
-        <thead class="table-light"></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="hint mt-2" id="years-note"></p>
-  </section>
-
-  <footer class="sources">
-    <a href="https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking">Village benchmarking policy</a>
-    ·
-    <a href="https://oakpark-il.beam-portal.org/map/15/properties/">Data source (BEAM)</a>
-   <br />
-   Website by <a href='https://derekeder.com'>Derek Eder</a> and <a href='https://opcan.org/'>OPCAN</a> with help from Claude
-  </footer>
+  <h1 class="h3 mb-1" id="redirect-title">Finding building…</h1>
+  <p class="text-body-secondary" id="redirect-message">
+    <a href="{{ '/' | relative_url }}">Back to the map</a>
+  </p>
 </main>
+<script>
+  (function () {
+    var slugs = {{ site.data.buildings | map: "slug" | jsonify }};
+    var q = new URLSearchParams(window.location.search);
+    var id = q.get("id") || "";
+    var slug = id.replace(/:/g, "-");
+    if (id && slugs.indexOf(slug) !== -1) {
+      q.delete("id");
+      var rest = q.toString().replace(/%2F/g, "/");
+      window.location.replace("{{ '/building/' | relative_url }}" + encodeURIComponent(slug) + "/" +
+        (rest ? "?" + rest : "") + window.location.hash);
+      return;
+    }
+    document.getElementById("redirect-title").textContent = "Building not found";
+    var msg = document.getElementById("redirect-message");
+    msg.textContent = id ? "No building with ID “" + id + "”. " : "No building ID given. ";
+    var a = document.createElement("a");
+    a.href = "{{ '/' | relative_url }}";
+    a.textContent = "Back to the map";
+    msg.appendChild(a);
+    msg.appendChild(document.createTextNode("."));
+  })();
+</script>

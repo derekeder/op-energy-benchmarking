@@ -33,6 +33,14 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # _data/buildings.json (one static page per building) from the current data/,
+      # in case it wasn't regenerated before committing.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Building pages
+        run: node scripts/building_pages.js
+
       # base_path is "/op-energy-benchmarking" on derekeder.github.io, or "" on a
       # custom domain; every asset and data URL goes through baseurl.
       # url makes link-preview tags (og:image, og:url) absolute, as social sites require.

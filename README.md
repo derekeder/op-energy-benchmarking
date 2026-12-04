@@ -45,6 +45,25 @@ Google Analytics (`google_analytics` in `_config.yml`, a GA4 measurement ID) is 
 added to production builds (`JEKYLL_ENV=production`, set by the Pages workflow), so
 local development isn't tracked.
 
+## Building pages
+
+Each building has its own static page at `/building/<id>/`, with the building's name and a
+one-sentence summary as its title and description, so search results and link previews
+(Facebook, Slack, iMessage) show the building. Assessor and estimated IDs swap `:` for `-`
+(`/building/estimated-1617131013/`).
+
+- `scripts/building_pages.js` writes `_data/buildings.json` (ID, slug, title, description
+  for every building on the map). It runs the site's own `assets/js/data.js` in Node against
+  `data/`, so the list matches the map. Run it after changing anything in `data/`:
+  `node scripts/building_pages.js` (Node 18+, no packages). The Pages workflow also runs it
+  before building.
+- `_plugins/building_pages.rb` makes a page for each entry from `_includes/building-page.html`;
+  `assets/js/building.js` fills in the rest in the browser.
+- The old URLs, `/building/?id=<id>`, still work: `building.html` redirects them to the new
+  page, keeping other parameters like `?basemap=satellite`.
+- `sitemap.xml` lists every page, building pages included (not the redirect), and
+  `robots.txt` points to it. Both use `url` from the Pages workflow for absolute links.
+
 ## Data
 
 - `data/op-benchmarking-YYYY.csv`: yearly benchmarking exports from the BEAM portal. To add a year, drop in the CSV and add the year to `benchmarking_years` in `_config.yml`.
