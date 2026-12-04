@@ -5,6 +5,7 @@
 (function () {
   var baseurl = window.SITE.baseurl || "";
   var YEARS = window.SITE.years.map(String);
+
   var COL = OPData.COL;
   var num = OPData.num;
   var TOP = 25;
@@ -57,8 +58,19 @@
       var selfSf = null;
       all.forEach(function (r) { var v = num(r[COL.gfa]); if (v !== null) selfSf = v; });
       var sf = any._assessor_sf || any._est_sf || selfSf;
-      return { id: id, row: row, unlisted: !!any._unlisted, listedYears: listedYears, sf: sf || null };
+      return { id: id, row: row, rows: rows, unlisted: !!any._unlisted, listedYears: listedYears, sf: sf || null };
     }).filter(Boolean).sort(function (a, b) { return (b.sf || 0) - (a.sf || 0); });
+  }
+
+  // A box per year, as on the emissions pages: none reported, so each is empty or,
+  // where something was filed, pink (partial).
+  function yearsHTML(b) {
+    var partial = YEARS.filter(function (y) { return OPData.isPartial(b.rows[y]); });
+    return '<span class="year-dots" aria-hidden="true">' +
+      YEARS.map(function (y) { return OPData.yearDot(b.rows[y] || {}, y); }).join("") + "</span>" +
+      '<span class="year-count" aria-hidden="true">0/' + YEARS.length + "</span>" +
+      '<span class="visually-hidden">Reported 0 of ' + YEARS.length + " years" +
+      (partial.length ? "; partial reports in " + partial.join(", ") : "") + "</span>";
   }
 
   function label(b) {
@@ -82,8 +94,9 @@
         "<td>" + label(b) + "</td>" +
         '<td class="type-col d-none d-md-table-cell">' + esc(OPData.typeLabel(b.row)) + "</td>" +
         '<td class="d-none d-lg-table-cell owner">' + esc((b.row[COL.owner] || "").trim()) + "</td>" +
+        '<td class="years-col">' + yearsHTML(b) + "</td>" +
         '<td class="num">' + fmt(b.sf) + "</td></tr>";
-    }).join("") || '<tr><td colspan="5" class="text-body-secondary">No buildings match.</td></tr>';
+    }).join("") || '<tr><td colspan="6" class="text-body-secondary">No buildings match.</td></tr>';
     showAllBtn.hidden = matched.length <= TOP;
     showAllBtn.textContent = expanded ? "Show the first " + TOP + " only" : "Show all " + matched.length + " buildings";
   }

@@ -249,7 +249,7 @@
       score: score === null ? -1 : score,
       reported: isReported(row),
       // Filed something that doesn't meet the reporting rule (OPData.isReported).
-      incomplete: !isReported(row) && num(row[COL.ghg]) !== null,
+      partial: OPData.isPartial(row),
       listed: row._listed !== false,
       unlisted: !!row._unlisted,
       assessorSf: row._assessor_sf || 0,
@@ -358,8 +358,8 @@
       fields = [
         [
           "Status",
-          p.incomplete
-            ? "Incomplete report this year (no emissions, or no other energy or water data)"
+          p.partial
+            ? "Partial report this year (some energy or water data, but not enough to count as reported)"
             : "Did not report this year" +
               (p.listed ? "" : " (missing from this year\u2019s list)"),
         ],

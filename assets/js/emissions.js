@@ -70,12 +70,13 @@
       (name && address ? '<br><span class="muted">' + esc(address) + "</span>" : "");
   }
 
-  // One square per reporting year, filled when the building reported that year.
+  // One square per reporting year: green when the building reported, pink for a
+  // partial report (OPData.yearDot).
   function yearsHTML(id) {
     var years = reportedYears[id] || [];
     var dots = YEARS.map(function (y) {
-      var on = years.indexOf(y) !== -1;
-      return '<span class="year-dot' + (on ? "" : " off") + '" title="' + y + (on ? ": reported" : ": didn't report") + '"></span>';
+      var row = (byYear[y] || []).filter(function (r) { return r[COL.id] === id; })[0];
+      return OPData.yearDot(row || {}, y);
     }).join("");
     return '<span class="year-dots" aria-hidden="true">' + dots + "</span>" +
       '<span class="year-count" aria-hidden="true">' + years.length + "/" + YEARS.length + "</span>" +

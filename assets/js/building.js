@@ -49,7 +49,7 @@
     if (row._unlisted) return { text: "Not on Village list", cls: "missing" };
     if (isReported(row)) return { text: "Reported", cls: "reported" };
     // Filed something (GHG of 0, or GHG alone) that doesn't meet the reporting rule.
-    if (num(row[COL.ghg]) !== null) return { text: "Incomplete report", cls: "missing" };
+    if (OPData.isPartial(row)) return { text: "Partial", cls: "partial" };
     return { text: "Did not report", cls: "missing" };
   }
 
@@ -424,9 +424,13 @@
     var table = document.getElementById("years-table");
     table.querySelector("thead").innerHTML = "<tr><th></th>" +
       YEARS.map(function (y) { return '<th class="num">' + y + "</th>"; }).join("") + "</tr>";
-    var statusRow = "<tr><th>Status</th>" + YEARS.map(function (y) {
+    // Reported or not, as the listing pages show it (green box = yes, pink = partial,
+    // empty = no), plus the word.
+    var statusRow = "<tr><th>Reported</th>" + YEARS.map(function (y) {
       var s = status(rows[y]);
-      return '<td class="num"><span class="badge ' + s.cls + '">' + s.text + "</span></td>";
+      var word = s.cls === "reported" ? "Yes" : s.cls === "partial" ? "Partial" : "No";
+      return '<td class="num reported-cell"><span class="year-dot' +
+        (s.cls === "reported" ? "" : s.cls === "partial" ? " partial" : " off") + '" aria-hidden="true"></span>' + word + "</td>";
     }).join("") + "</tr>";
     var fieldRows = FIELDS.filter(function (f) {
       return YEARS.some(function (y) { var v = (rows[y][f[1]] || "").trim(); return v && v !== "."; });
@@ -451,8 +455,9 @@
       ? "This building has no benchmarking data: it isn’t on the Village’s list in any year."
       : "A year counts as reported when the report has emissions above zero and at least one " +
         "other figure (energy use, water use or an ENERGY STAR score)." +
-        (YEARS.some(function (y) { return status(rows[y]).text === "Incomplete report"; })
-          ? " “Incomplete report” means something was filed that doesn’t meet that." : "") +
+        (YEARS.some(function (y) { return status(rows[y]).cls === "partial"; })
+          ? " “Partial” means something was filed that doesn’t meet that, like electricity or water " +
+            "use without emissions." : "") +
         (function (y) {
           return y ? " The emissions ranks at the top are for " + y + ", the most recent year the building " +
             "reported: 1 is the highest emissions among buildings that reported that year, leaving out reports over " +
@@ -467,7 +472,7 @@
         })(YEARS.filter(function (y) { return likelyError(rows[y]); })) +
         Object.keys(window.SITE.partial_years || {}).map(function (y) {
           return " " + y + " reports are still coming in (deadline " + window.SITE.partial_years[y] +
-            "), so “Did not report” for " + y + " may change.";
+            "), so No for " + y + " may change.";
         }).join("") +
         " Charts show reported years only.";
   }

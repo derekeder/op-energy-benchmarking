@@ -93,6 +93,21 @@ window.OPData = (function () {
     return DATA_COLS.some(function (c) { return num(row[c]) !== null; });
   }
 
+  // Filed something, but not enough to count as reported (isReported): emissions
+  // alone or of zero, or energy or water figures without emissions. Shown as
+  // "Partial", with a pink year box.
+  function isPartial(row) {
+    if (!row || isReported(row)) return false;
+    return num(row[COL.ghg]) !== null || DATA_COLS.some(function (c) { return num(row[c]) !== null; });
+  }
+
+  // One year box (.year-dot): green = reported, pink = partial, empty = neither.
+  function yearDot(row, year, extraClass) {
+    var cls = isReported(row) ? "" : isPartial(row) ? " partial" : " off";
+    var word = cls ? (cls === " partial" ? "partial report" : "didn't report") : "reported";
+    return '<span class="year-dot' + cls + (extraClass ? " " + extraClass : "") + '" title="' + year + ": " + word + '"></span>';
+  }
+
   function parseCSV(url) {
     return new Promise(function (resolve) {
       Papa.parse(url, {
@@ -558,5 +573,5 @@ window.OPData = (function () {
     render();
   }
 
-  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, buildingSlug: buildingSlug, buildingSummary: buildingSummary, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
+  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, buildingSlug: buildingSlug, buildingSummary: buildingSummary, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isPartial: isPartial, yearDot: yearDot, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
 })();
