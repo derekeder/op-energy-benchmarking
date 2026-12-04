@@ -492,7 +492,7 @@ window.OPData = (function () {
   // Total GHG emissions (t CO2e) color scale, green (least) through pale yellow to
   // magenta (most): ColorBrewer PiYG with a pale yellow middle. Breaks match the GHG filter ranges. Used by the map,
   // the emissions bars and the detail pages.
-  var GHG_BREAKS = [50, 100, 250, 500];
+  var GHG_BREAKS = [65, 100, 160, 300];
   var GHG_COLORS = ["#4dac26", "#b8e186", "#feffbb", "#f1b6da", "#d01c8b"];
   function ghgColor(v) {
     var i = 0;

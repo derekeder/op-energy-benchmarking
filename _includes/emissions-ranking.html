@@ -1,7 +1,7 @@
 {%- comment -%}
   Shared body of the emissions ranking pages (highest-emissions.html,
   lowest-emissions.html), driven by assets/js/emissions.js. The page sets
-  `order` (desc or asc) and `metric` (total or intensity, the default ranking).
+  `order` (desc or asc) and `metric` (total or eui, the default ranking).
 {%- endcomment -%}
 <div class="emissions-ranking" data-order="{{ page.order }}" data-default-metric="{{ page.metric }}">
   <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
@@ -10,7 +10,7 @@
       <div class="form-label small text-body-secondary mb-1" id="metric-label">Rank by</div>
       <div class="btn-group" id="metric-select" role="radiogroup" aria-labelledby="metric-label">
         <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-metric="total" aria-checked="false">Total emissions</button>
-        <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-metric="intensity" aria-checked="false">Emissions per ft²</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-metric="eui" aria-checked="false" title="Site energy use intensity, weather normalized">Energy Use Intensity</button>
       </div>
     </div>
     <div class="mb-2">
@@ -32,13 +32,14 @@
           <th scope="col" class="type-col d-none d-md-table-cell">Type</th>
           <th scope="col" class="years-col">Years reported</th>
           <th class="num d-none d-lg-table-cell" scope="col">Floor area (ft²)</th>
-          <th scope="col" class="bar-col" id="intensity-heading">Per ft² (kg CO2e)</th>
+          <th scope="col" class="bar-col" id="eui-heading" title="Site energy use intensity, weather normalized"><span class="d-none d-md-inline">Energy Use Intensity</span><abbr class="d-md-none" title="Energy Use Intensity">EUI</abbr> (kBtu/ft²)</th>
           <th scope="col" class="bar-col" id="total-heading">Total emissions (t CO2e)</th>
         </tr>
       </thead>
       <tbody id="emissions-body"></tbody>
     </table>
   </div>
+  <p class="hint mt-2 mb-0" id="no-eui-note" hidden></p>
   <p class="mt-2"><button type="button" class="btn btn-link btn-sm p-0" id="show-all" hidden></button></p>
 
   <section id="flagged-section" class="mt-4" hidden>
@@ -53,8 +54,8 @@
   </section>
 
   <footer class="sources">
-    Emissions are as reported to the Village through ENERGY STAR Portfolio Manager. Per ft²
-    uses each building's self-reported floor area.
+    Emissions and site EUI are as reported to the Village through ENERGY STAR Portfolio Manager.
+    Site EUI is the building's energy use per square foot, weather normalized.
     <br>
     <a href="https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking">Village benchmarking policy</a>
     ·

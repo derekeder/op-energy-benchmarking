@@ -831,7 +831,7 @@
   // ---------- map / list toggle ----------
 
   // The view, year, filters and map position live in the URL
-  // (?year=2024&size=25000-50000&ghg=100-250&eui=0-50&type=Office&map=15/41.88/-87.79)
+  // (?year=2024&size=25000-50000&ghg=100-160&eui=0-50&type=Office&map=15/41.88/-87.79)
   // so a link opens the same view.
   var params = new URLSearchParams(window.location.search);
   // URL parameter for each filter <select>, by id.

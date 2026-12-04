@@ -18,8 +18,8 @@
     ["Natural gas intensity, weather normalized (therms/ft²)", "Natural Gas - Weather Normalized Site Natural Gas Intensity (therms/ft²)", 2],
     ["Water use (kgal)", "Water Use (All Water Sources) (kgal)", 1],
     ["Water use intensity (gal/ft²)", "Water Use Intensity (All Water Sources) (gal/ft²)", 1],
-    ["Water score (multifamily only)", "Water Score (Multifamily Only)", 0],
-    ["Notes", "Property Notes", null]
+    ["Water score (multifamily only)", "Water Score (Multifamily Only)", 0]
+    // "Property Notes" is left out on purpose: it's owners' free-text notes.
   ];
 
   function esc(s) {
@@ -333,15 +333,19 @@
       statusEl.innerHTML = '<span class="badge ' + (reportedYears.length ? "reported" : "missing") + '">Reported ' +
         reportedYears.length + " of " + YEARS.length + " years</span>";
       // Emissions ranks for the latest ranked year, in the map popups' X / Y format,
-      // colored by quartile with the map's emissions colors (q1 = highest 25%).
+      // shaded with the building's color on the map that year (OPData.ghgColor, by
+      // total emissions), so the badge and the map match.
       // The type rank is left out when the building is the only one of its type.
       var rankYear = YEARS.filter(function (y) { return ranks[y]; }).pop();
       var rank = rankYear ? ranks[rankYear] : null;
+      var rankGhg = rank ? num(rows[rankYear][COL.ghg]) : null;
+      var rankColor = rank ? OPData.ghgColor(rankGhg) : "";
+      // White text on magenta; dark text reads better on the rest, dark green included.
+      var rankText = rankColor === "#d01c8b" ? "#fff" : "#0b0b0b";
       var rankBadge = function (label, r, of) {
-        var q = Math.min(4, Math.ceil((4 * r) / of));
-        var desc = ["highest", "second-highest", "second-lowest", "lowest"][q - 1] + " quarter";
-        return ' <span class="badge rank q' + q + '" title="' + rankYear + ": " + desc + '">' +
-          label + ": " + r + " / " + of + '<span class="visually-hidden"> (' + rankYear + ", " + desc + ")</span></span>";
+        var desc = rankYear + ": " + fmt(rankGhg) + " t CO2e";
+        return ' <span class="badge rank" style="background:' + rankColor + ";color:" + rankText + '" title="' + desc + '">' +
+          label + ": " + r + " / " + of + '<span class="visually-hidden"> (' + desc + ")</span></span>";
       };
       if (rank) {
         statusEl.innerHTML += rankBadge("Emissions rank, all buildings", rank.rank, rank.of) +
@@ -461,8 +465,8 @@
         (function (y) {
           return y ? " The emissions ranks at the top are for " + y + ", the most recent year the building " +
             "reported: 1 is the highest emissions among buildings that reported that year, leaving out reports over " +
-            OPData.FLAG_KG_PER_SF + " kg CO2e per ft², which are likely errors. Each is shaded by quarter, " +
-            "darkest for the highest-emitting 25%." : "";
+            OPData.FLAG_KG_PER_SF + " kg CO2e per ft², which are likely errors. They're shaded with the building's " +
+            "color on the map, by total emissions." : "";
         })(YEARS.filter(function (y) { return ranks[y]; }).pop()) +
         (function (errYears) {
           return errYears.length ? " The " + errYears.join(" and ") + " emissions " +

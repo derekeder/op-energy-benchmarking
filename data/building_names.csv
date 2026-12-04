@@ -3,3 +3,6 @@ feature_id,name,type,est_sf,note
 261038,Saint Catherine of Siena Roman Catholic Church,Worship Facility,44000,"38 N Austin Blvd (St. Catherine of Siena-St. Lucy parish); the exports leave the name blank; est_sf is the footprint estimate from scripts/estimated_buildings.py (14,664 ft² footprint x 3 floors from lidar height), since it's tax-exempt with no Assessor size"
 2622171,De Vere Apartments,,,"317 S Oak Park Ave; the exports name it ""ed canedo"" (a person's name)"
 2622620,Grace Episcopal Church,Worship Facility,42400,"924 Lake St; the exports leave the name blank (owner Grace Episcopal Church). est_sf: 21,221 ft² OSM footprint x 2 floors (6.7 m lidar height / 3.5 m), as in scripts/estimated_buildings.py; tax-exempt with no Assessor size"
+2620129,Jewel-Osco,,,"7036 Roosevelt Rd; the exports name it by store code, ""3236AS - Oak Park, IL"""
+268347,Jewel-Osco,,,"438 Madison St; the exports name it by store code, ""0288AS - Oak Park, IL"""
+2622462,Walgreens,,,"811 Madison St; the exports name it by store number, ""011760-Oak Park, IL"""
