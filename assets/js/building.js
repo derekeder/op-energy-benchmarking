@@ -131,11 +131,14 @@
     });
   }
 
-  // Area chart of one measure per year (GHG emissions, site EUI). Years without a
+  // Area chart of one measure per year (GHG emissions, site EUI, water use, ENERGY
+  // STAR score). Years without a
   // value break the area (and show "No data" at the baseline); a dotted line
   // bridges a gap between years that have values. The chart's section is hidden
   // when no year has a value.
-  // opts: { col, sectionId, chartId, unit, digits, reference }
+  // opts: { col, sectionId, chartId, unit, digits, reference, color, fill }
+  // color/fill (optional): line and area colors, default var(--trend) and var(--trend-fill);
+  // fillOpacity (default 0.22); max (optional): fixed top of the y axis (100 for a score).
   // reference (optional): { label, value: function (row) -> number or null }, drawn
   // as a grey dashed line behind the data.
   function niceStep(max) {
@@ -170,6 +173,7 @@
                err: err ? num(rows[y][opts.col]) : null, note: err ? errorNote(rows[y]) : "" };
     });
     var values = data.filter(function (d) { return d.v !== null; }).map(function (d) { return d.v; });
+    var COLOR = opts.color || "var(--trend)", FILL = opts.fill || "var(--trend-fill)";
     var section = document.getElementById(opts.sectionId);
     if (!values.length) { section.hidden = true; return; }
     section.hidden = false;
@@ -186,8 +190,8 @@
     var pw = W - m.left - m.right, ph = H - m.top - m.bottom;
     var ref = opts.reference ? YEARS.map(function (y) { return opts.reference.value(rows[y]); }) : [];
     var maxV = Math.max.apply(null, values.concat(ref.filter(function (v) { return v !== null; })));
-    var step = maxV > 0 ? niceStep(maxV) : 1;
-    var top = Math.max(step, Math.ceil(maxV / step) * step);
+    var step = opts.max ? niceStep(opts.max) : maxV > 0 ? niceStep(maxV) : 1;
+    var top = opts.max || Math.max(step, Math.ceil(maxV / step) * step);
     var y = function (v) { return m.top + ph - (v / top) * ph; };
     var band = pw / data.length;
     var xAt = function (i) { return m.left + band * i + band / 2; };
@@ -232,14 +236,14 @@
     for (var k = 1; k < runs.length; k++) {
       var a = runs[k - 1][runs[k - 1].length - 1], b = runs[k][0];
       svg.appendChild(el("line", { x1: xAt(a), y1: y(data[a].v), x2: xAt(b), y2: y(data[b].v),
-        stroke: "var(--trend)", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" }));
+        stroke: COLOR, "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" }));
     }
     runs.forEach(function (r) {
       if (r.length < 2) return;
       var line = r.map(function (i, k) { return (k ? "L" : "M") + xAt(i) + "," + y(data[i].v); }).join("");
       svg.appendChild(el("path", { d: line + "L" + xAt(r[r.length - 1]) + "," + y(0) + "L" + xAt(r[0]) + "," + y(0) + "Z",
-        fill: "var(--trend-fill)", "fill-opacity": 0.22, stroke: "none" }));
-      svg.appendChild(el("path", { d: line, fill: "none", stroke: "var(--trend)", "stroke-width": 2,
+        fill: FILL, "fill-opacity": opts.fillOpacity || 0.22, stroke: "none" }));
+      svg.appendChild(el("path", { d: line, fill: "none", stroke: COLOR, "stroke-width": 2,
         "stroke-linejoin": "round", "stroke-linecap": "round" }));
     });
 
@@ -253,7 +257,7 @@
       g.appendChild(el("rect", { x: m.left + band * i, y: m.top, width: band, height: ph, fill: "transparent" }));
       if (d.v !== null) {
         var yv = y(d.v);
-        g.appendChild(el("circle", { cx: cx, cy: yv, r: 4.5, fill: "var(--trend)",
+        g.appendChild(el("circle", { cx: cx, cy: yv, r: 4.5, fill: COLOR,
           stroke: "var(--surface)", "stroke-width": 2 }));
         g.appendChild(el("text", { x: cx, y: yv - 10, "text-anchor": "middle", "font-size": 11,
           fill: "var(--text-primary)" }, fmt(d.v, d.v < 10 ? 1 : opts.digits)));
@@ -283,7 +287,7 @@
     // Legend: this building always; the reference line only where it's drawn.
     var legend = document.createElement("p");
     legend.className = "chart-legend";
-    legend.innerHTML = '<span class="legend-line legend-line-data"></span>This building' +
+    legend.innerHTML = '<span class="legend-line legend-line-data" style="border-top-color:' + COLOR + '"></span>This building' +
       (ref.some(function (v) { return v !== null; })
         ? ' <span class="legend-line legend-line-ref"></span>' + opts.reference.label : "");
     chart.appendChild(legend);
@@ -421,8 +425,15 @@
         label: "U.S. median, " + medianType,
         value: function (row) { var v = medians[typeOf(row).toLowerCase()]; return v === undefined ? null : v; }
       } });
-    document.getElementById("trend-charts").hidden =
-      document.getElementById("ghg-section").hidden && document.getElementById("eui-section").hidden;
+    // Water use: blue, the report alert's link color (--water in style.css).
+    renderTrendChart(rows, { col: COL.water, sectionId: "water-section", chartId: "water-chart", unit: "kgal", digits: 0,
+      color: "var(--water)", fill: "var(--water)" });
+    // ENERGY STAR score (1–100): the light green from the emissions scale (--score),
+    // with a darker line so it shows against the page.
+    renderTrendChart(rows, { col: COL.score, sectionId: "score-section", chartId: "score-chart", unit: "out of 100", digits: 0,
+      max: 100, color: "var(--score-line)", fill: "var(--score)", fillOpacity: 0.6 });
+    document.getElementById("trend-charts").hidden = ["ghg-section", "eui-section", "water-section", "score-section"]
+      .every(function (id) { return document.getElementById(id).hidden; });
 
     // Yearly table: one column per year, one row per field.
     var table = document.getElementById("years-table");

@@ -14,6 +14,9 @@
   /* Detail-page trend charts: the neutral accent */
   --trend: #3d3c39;
   --trend-fill: #7a7974;
+  --water: #0b4f9c; /* building page water chart: the report alert's blue */
+  --score: #b8e186; /* building page ENERGY STAR chart area: the emissions scale's light green */
+  --score-line: #5f8f2e; /* its line and points, darker so they show on the page */
   --missing: #c3c2b7;
   --sidebar-width: 440px;
 
@@ -73,7 +76,7 @@
 .sources a { color: var(--text-secondary); }
 
 /* ---------- site navbar (_includes/navbar.html) ---------- */
-.site-navbar { background: #b8e186; border-bottom: 1px solid #9fca6b; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* the light green from the emissions scale */
+.site-navbar { background: var(--score); border-bottom: 1px solid #9fca6b; padding-top: 0.4rem; padding-bottom: 0.4rem; } /* the light green from the emissions scale */
 .site-navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.5rem; }
 .site-navbar .navbar-icon { flex: none; border-radius: 6px; }
 /* Phones: keep the icon, title and menu button on one line. */
@@ -260,6 +263,6 @@ html, body { height: 100%; }
 
 /* Building page: prompt owners to report (links to the Village's BEAM help desk). */
 .report-alert { background: #e8f1fb; border: 1px solid #a9c8ec; color: #123a63; padding: 10px 14px; font-size: 0.95rem; }
-.report-alert a { color: #0b4f9c; font-weight: 600; }
+.report-alert a { color: var(--water); font-weight: 600; }
 .report-alert a:hover { color: #083a73; }
 .years-table .reported-cell .year-dot { width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
