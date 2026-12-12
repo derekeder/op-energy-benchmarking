@@ -149,10 +149,9 @@
 
   var SIZE_BINS = [
     { label: "Under 10,000 ft²", min: 0, max: 10000 },
-    { label: "10,000–24,999 ft²", min: 10000, max: 25000 },
-    { label: "25,000–49,999 ft²", min: 25000, max: 50000 },
-    { label: "50,000–99,999 ft²", min: 50000, max: 100000 },
-    { label: "100,000 ft² and up", min: 100000, max: Infinity },
+    { label: "10,000–19,999 ft²", min: 10000, max: 20000 },
+    { label: "20,000–49,999 ft²", min: 20000, max: 50000 },
+    { label: "50,000 ft² and up", min: 50000, max: Infinity },
     { label: "Size unknown", unknown: true },
   ];
 
@@ -578,7 +577,7 @@
       rowGap = 10,
       sectionGap = 14,
       labelW = 128,
-      rateW = 40;
+      rateW = 104; // "reported / total" counts, then the rate
     var W = 400,
       H = data.length * (rowH + rowGap) - rowGap + sectionGap + 4;
     var pw = W - labelW - rateW,
@@ -633,21 +632,6 @@
             fill: "var(--reported)",
           }),
         );
-        if (wRep > 26) {
-          g.appendChild(
-            el(
-              "text",
-              {
-                x: x0 + 6,
-                y: cy,
-                "font-size": 11,
-                fill: "#ffffff",
-                "font-weight": 600,
-              },
-              fmt(d.reported),
-            ),
-          );
-        }
       }
       if (d.missing) {
         var xm = x0 + wRep + (d.reported ? GAP : 0);
@@ -701,6 +685,19 @@
             "font-weight": d.overall ? 600 : 400,
           },
           rate + "%",
+        ),
+      );
+      g.appendChild(
+        el(
+          "text",
+          {
+            x: W - 36,
+            y: cy,
+            "text-anchor": "end",
+            "font-size": 11,
+            fill: "var(--text-secondary)",
+          },
+          fmt(d.reported) + " / " + fmt(d.total),
         ),
       );
 
@@ -831,7 +828,7 @@
   // ---------- map / list toggle ----------
 
   // The view, year, filters and map position live in the URL
-  // (?year=2024&size=25000-50000&ghg=100-160&eui=0-50&type=Office&map=15/41.88/-87.79)
+  // (?year=2024&size=20000-50000&ghg=100-160&eui=0-50&type=Office&map=15/41.88/-87.79)
   // so a link opens the same view.
   var params = new URLSearchParams(window.location.search);
   // URL parameter for each filter <select>, by id.
@@ -904,6 +901,110 @@
       syncURL();
     });
 
+
+  // ---------- building search ----------
+
+  // Find a covered building by address, name, owner or ID (OPData.matchesSearch)
+  // among the selected year's buildings, whatever the filters, then fly to it and
+  // open its popup.
+  var searchInput = document.getElementById("map-search-input");
+  var searchList = document.getElementById("map-search-results");
+  var searchResults = [], searchActive = -1;
+  var searchCache = {}; // year -> [{ row, feature }]
+
+  function searchIndex(year) {
+    if (!searchCache[year]) {
+      var rows = rowsByYear[year] || [];
+      var ranks = rankCache[year] || (rankCache[year] = OPData.ghgRanks(rows));
+      var byId = {};
+      toGeoJSON(rows, ranks).features.forEach(function (f) { byId[f.properties.id] = f; });
+      searchCache[year] = rows.filter(function (r) { return byId[r[COL.id]]; })
+        .map(function (r) { return { row: r, feature: byId[r[COL.id]] }; });
+    }
+    return searchCache[year];
+  }
+
+  function closeSearch() {
+    searchList.hidden = true;
+    searchInput.setAttribute("aria-expanded", "false");
+    searchInput.removeAttribute("aria-activedescendant");
+    searchActive = -1;
+  }
+
+  function highlight(i) {
+    searchActive = i;
+    Array.prototype.forEach.call(searchList.children, function (li, k) {
+      li.setAttribute("aria-selected", String(k === i));
+    });
+    if (i >= 0) {
+      searchInput.setAttribute("aria-activedescendant", "map-search-opt-" + i);
+      searchList.children[i].scrollIntoView({ block: "nearest" });
+    } else searchInput.removeAttribute("aria-activedescendant");
+  }
+
+  function runSearch() {
+    var q = searchInput.value.trim();
+    if (!q) { closeSearch(); return; }
+    var lower = q.toLowerCase();
+    // Addresses that start with the query first, then names, then everything else.
+    function score(e) {
+      var addr = (e.row[COL.address] || "").toLowerCase(), name = (e.row[COL.name] || "").toLowerCase();
+      return addr.indexOf(lower) === 0 ? 0 : name.indexOf(lower) === 0 ? 1 : 2;
+    }
+    searchResults = searchIndex(select.value)
+      .filter(function (e) { return OPData.matchesSearch(e.row, q); })
+      .sort(function (a, b) { return score(a) - score(b); })
+      .slice(0, 8);
+    searchList.innerHTML = searchResults.length
+      ? searchResults.map(function (e, i) {
+          var name = (e.row[COL.name] || "").trim(), address = (e.row[COL.address] || "").trim();
+          return '<li role="option" id="map-search-opt-' + i + '" aria-selected="false" data-i="' + i + '">' +
+            "<strong>" + esc(name || address) + "</strong>" +
+            (name && address ? '<span class="muted">' + esc(address) + "</span>" : "") + "</li>";
+        }).join("")
+      : '<li class="map-search-empty" role="presentation">No covered building matches.</li>';
+    searchList.hidden = false;
+    searchInput.setAttribute("aria-expanded", "true");
+    highlight(searchResults.length ? 0 : -1);
+  }
+
+  function chooseResult(i) {
+    var e = searchResults[i];
+    if (!e) return;
+    var f = e.feature, p = f.properties;
+    var at = f.geometry.type === "Point" ? f.geometry.coordinates : centerOf(f.geometry);
+    searchInput.value = (p.name || p.address).trim();
+    closeSearch();
+    // Building a little below center, so its popup (which opens above it) fits.
+    map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 17), offset: [0, Math.min(150, map.getContainer().clientHeight / 5)] });
+    // On a phone the map is below the sidebar: bring it into view.
+    if (map.getContainer().getBoundingClientRect().top > window.innerHeight / 2) map.getContainer().scrollIntoView({ behavior: "smooth" });
+    document.querySelectorAll(".maplibregl-popup").forEach(function (n) { n.remove(); });
+    new maplibregl.Popup({ maxWidth: "320px" }).setLngLat(at).setHTML(popupHTML(p)).addTo(map);
+  }
+
+  searchInput.addEventListener("input", function () { if (dataLoaded) runSearch(); });
+  searchInput.addEventListener("focus", function () { if (dataLoaded && searchInput.value.trim()) runSearch(); });
+  searchInput.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      if (searchList.hidden) { runSearch(); return ev.preventDefault(); }
+      var n = searchResults.length;
+      if (n) highlight((searchActive + (ev.key === "ArrowDown" ? 1 : n - 1)) % n);
+      ev.preventDefault();
+    } else if (ev.key === "Enter") {
+      if (!searchList.hidden && searchActive >= 0) { chooseResult(searchActive); ev.preventDefault(); }
+    } else if (ev.key === "Escape") {
+      if (!searchList.hidden) { closeSearch(); ev.preventDefault(); }
+    }
+  });
+  // mousedown, not click, so it runs before the input's blur closes the list.
+  searchList.addEventListener("mousedown", function (ev) {
+    var li = ev.target.closest("li[data-i]");
+    if (li) { ev.preventDefault(); chooseResult(+li.dataset.i); }
+  });
+  searchInput.addEventListener("blur", closeSearch);
+  var dataLoaded = false;
+
   var mapReady = new Promise(function (resolve) {
     map.on("load", function () {
       addLayers();
@@ -913,6 +1014,7 @@
   });
   var dataReady = loadAll();
   dataReady.then(function () {
+    dataLoaded = true;
     indexFloorArea();
     renderChart(select.value);
   });

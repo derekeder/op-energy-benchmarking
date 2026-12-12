@@ -251,7 +251,7 @@ html, body { height: 100%; }
 .maplibregl-ctrl-group button.basemap-toggle { width: auto; padding: 0 8px; font-size: 0.75rem; font-weight: 600; color: var(--text-primary); }
 
 /* Map filters: two per row so the sidebar fits without scrolling. */
-.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .filter-grid > div { min-width: 0; }
 
 /* About page: a readable column of prose. */
@@ -266,3 +266,12 @@ html, body { height: 100%; }
 .report-alert a { color: var(--water); font-weight: 600; }
 .report-alert a:hover { color: #083a73; }
 .years-table .reported-cell .year-dot { width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+
+/* ---------- map building search (sidebar, under the year buttons) ---------- */
+.map-search { position: relative; margin-bottom: 12px; }
+.map-search-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 10; list-style: none; margin: 4px 0 0; padding: 4px 0; max-height: 50vh; overflow-y: auto;
+  background: #fff; border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); font-size: 0.85rem; }
+.map-search-results li { padding: 6px 10px; cursor: pointer; line-height: 1.25; }
+.map-search-results li .muted { display: block; color: var(--text-secondary); font-size: 0.78rem; }
+.map-search-results li[aria-selected="true"] { background: #e8f1fb; }
+.map-search-results li.map-search-empty { cursor: default; color: var(--text-muted); }

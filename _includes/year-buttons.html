@@ -2,10 +2,7 @@
   <div class="form-label small text-body-secondary mb-1" id="year-label">Reporting year</div>
   <div class="btn-group year-buttons" id="year-select" role="radiogroup" aria-labelledby="year-label">
     {% for y in site.benchmarking_years %}
-    <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-year="{{ y }}" aria-checked="{% if forloop.last %}true{% else %}false{% endif %}" tabindex="{% if forloop.last %}0{% else %}-1{% endif %}">{{ y }}</button>
+    <button type="button" class="btn btn-outline-primary btn-sm" role="radio" data-year="{{ y }}" aria-checked="{% if forloop.last %}true{% else %}false{% endif %}" tabindex="{% if forloop.last %}0{% else %}-1{% endif %}">{{ y }}{% if site.partial_years[y] %}<span aria-hidden="true">*</span><span class="visually-hidden"> (partial)</span>{% endif %}</button>
     {% endfor %}
   </div>
-  {%- for p in site.partial_years %}
-  <p class="hint year-note mt-1 mb-0" data-year-note="{{ p[0] }}" hidden>{{ p[0] }} reports are still coming in (deadline {{ p[1] }}), so its numbers are partial.</p>
-  {%- endfor %}
 </div>

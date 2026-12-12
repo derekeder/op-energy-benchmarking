@@ -323,15 +323,8 @@ window.OPData = (function () {
         b.setAttribute("aria-checked", on ? "true" : "false");
         b.tabIndex = on ? 0 : -1;
       });
-      showNote(String(year));
       if (fire && changed) listeners.forEach(function (fn) { fn(); });
     }
-    // The selected year's partial-year note (site.partial_years), if any.
-    var notes = Array.prototype.slice.call(root.parentNode.querySelectorAll("[data-year-note]"));
-    function showNote(year) {
-      notes.forEach(function (n) { n.hidden = n.dataset.yearNote !== year; });
-    }
-    showNote(current().dataset.year);
     buttons.forEach(function (b, i) {
       b.addEventListener("click", function () { set(b.dataset.year, true); });
       b.addEventListener("keydown", function (e) {
@@ -377,7 +370,8 @@ window.OPData = (function () {
   }
 
   // Fill a building-type <select> with the types in rows (sorted, with counts),
-  // keeping the current choice. "" = all types; "none" = no type listed.
+  // keeping the current choice and the markup's "all" option text. "" = all types;
+  // "none" = no type listed.
   function fillTypeSelect(select, rows) {
     var counts = {}, none = 0;
     rows.forEach(function (r) {
@@ -385,7 +379,9 @@ window.OPData = (function () {
       if (t) counts[t] = (counts[t] || 0) + 1; else none++;
     });
     var keep = select.value || select.dataset.initial || "";
-    var opts = ['<option value="">All types</option>'].concat(Object.keys(counts).sort().map(function (t) {
+    var allText = (select.options[0] && select.options[0].value === "" ? select.options[0].text : "All types")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    var opts = ['<option value="">' + allText + "</option>"].concat(Object.keys(counts).sort().map(function (t) {
       return '<option value="' + t.replace(/"/g, "&quot;") + '">' + t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + " (" + counts[t] + ")</option>";
     }));
     if (none) opts.push('<option value="none">No type listed (' + none + ")</option>");
