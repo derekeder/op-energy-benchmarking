@@ -1,0 +1,7 @@
+{%- comment -%}
+  Footnote for the asterisked year buttons (_includes/year-buttons.html): one line per
+  year still being reported (site.partial_years).
+{%- endcomment -%}
+{%- for p in site.partial_years %}
+<p class="year-note mb-2">* {{ p[0] }} reports are still coming in (deadline {{ p[1] }}), so its numbers are partial.</p>
+{%- endfor %}
