@@ -1,19 +1,14 @@
 ---
 layout: default
-title: Lowest emissions
+title: Highest emissions
 permalink: /lowest-emissions/
-order: asc
-metric: total
-scripts:
-  - /assets/js/data.js
-  - /assets/js/emissions.js
+robots: noindex
 ---
+{%- comment -%}
+The lowest emissions page was removed (the data isn't reliable enough to single out
+the lowest emitters). Old links redirect to the highest emissions page.
+{%- endcomment -%}
 <main class="container-lg py-4">
-  <header class="mb-3">
-    <h1 class="h3 mb-1">Lowest emissions</h1>
-    <p class="text-body-secondary mb-0 page-lede">
-      The covered buildings that reported the least greenhouse gas emissions. Rank by energy use intensity to see which use the least energy for their size.
-    </p>
-  </header>
-{% include emissions-ranking.html %}
+  <p>This page has moved to <a href="{{ '/highest-emissions/' | relative_url }}">Highest emissions</a>.</p>
+  <script>location.replace({{ '/highest-emissions/' | relative_url | jsonify }} + location.search);</script>
 </main>

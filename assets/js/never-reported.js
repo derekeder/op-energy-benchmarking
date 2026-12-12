@@ -1,20 +1,17 @@
-// Never reported page: covered buildings with no report in any year, largest first.
+// Not yet reported page (not-yet-reported.html): covered buildings with no report in any year, largest first.
 // Includes buildings on the Village's list that never filed and buildings the
 // Village didn't list (Assessor-sized or footprint-estimated, see data.js).
-// State lives in the URL: ?type=Office&all=1.
+// State lives in the URL: ?type=Office&q=church.
 (function () {
   var baseurl = window.SITE.baseurl || "";
   var YEARS = window.SITE.years.map(String);
 
   var COL = OPData.COL;
   var num = OPData.num;
-  var TOP = 25;
 
   var body = document.getElementById("never-body");
-  var showAllBtn = document.getElementById("show-all");
 
   var params = new URLSearchParams(window.location.search);
-  var expanded = params.get("all") === "1";
   var typeSelect = document.getElementById("type-select");
   typeSelect.dataset.initial = params.get("type") || "";
   var search = document.getElementById("table-search");
@@ -87,7 +84,7 @@
     // Rank by size within the type first, so a search keeps each building's rank.
     list.forEach(function (b, i) { b.rank = i + 1; });
     var matched = list.filter(function (b) { return OPData.matchesSearch(b.row, search.value); });
-    var shown = expanded ? matched : matched.slice(0, TOP);
+    var shown = matched;
     body.innerHTML = shown.map(function (b) {
       return "<tr>" +
         '<td class="num rank">' + b.rank + "</td>" +
@@ -97,8 +94,6 @@
         '<td class="years-col">' + yearsHTML(b) + "</td>" +
         '<td class="num">' + fmt(b.sf) + "</td></tr>";
     }).join("") || '<tr><td colspan="6" class="text-body-secondary">No buildings match.</td></tr>';
-    showAllBtn.hidden = matched.length <= TOP;
-    showAllBtn.textContent = expanded ? "Show the first " + TOP + " only" : "Show all " + matched.length + " buildings";
   }
 
   function syncURL() {
@@ -106,14 +101,13 @@
     q.delete("show");
     if (typeSelect.value) q.set("type", typeSelect.value); else q.delete("type");
     if (search.value.trim()) q.set("q", search.value.trim()); else q.delete("q");
-    if (expanded) q.set("all", "1"); else q.delete("all");
+    q.delete("all"); // from when the list showed the top 25 by default
     var s = q.toString();
     history.replaceState(null, "", s ? "?" + s : location.pathname);
   }
 
   typeSelect.addEventListener("change", function () { render(); syncURL(); });
   search.addEventListener("input", function () { if (buildings.length) { render(); syncURL(); } });
-  showAllBtn.addEventListener("click", function () { expanded = !expanded; render(); syncURL(); });
 
   // Hidden buildings (duplicates, parts of a campus) are already left out by loadYears.
   OPData.loadYears(baseurl, YEARS).then(function (byYear) {

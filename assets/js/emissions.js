@@ -1,22 +1,22 @@
-// Emissions ranking pages (highest-emissions.html, lowest-emissions.html; markup in
+// Emissions ranking page (highest-emissions.html; markup in
 // _includes/emissions-ranking.html): covered buildings that reported in a year,
-// ranked by total GHG emissions or by site EUI (weather normalized, kBtu/ft², as on
-// the building pages), with the years
-// each building reported and an inline bar per row. The page's data-order is
+// ranked by total GHG emissions, by site EUI (weather normalized, kBtu/ft², as on
+// the building pages) or by how far site EUI is above the U.S. national median for
+// the building's property type (from Portfolio Manager), with the years
+// each building reported and bars for emissions and the median comparison. The page's data-order is
 // "desc" (highest first) or "asc" (lowest first).
 //
 // Reports that look wrong are listed separately instead of ranked, the same on
 // both pages: zero emissions (those reports have no energy use filled in) and
 // implausible intensities (FLAG_KG_PER_SF; in 2024 one building reported 45,776
 // t CO2e on 24,545 ft², more than every other reporting building combined).
-// State lives in the URL: ?year=2024&metric=eui&all=1 (the old metric=intensity,
+// State lives in the URL: ?year=2024&metric=eui or metric=median (the old metric=intensity,
 // emissions per ft², now means EUI).
 (function () {
   var baseurl = window.SITE.baseurl || "";
   var YEARS = window.SITE.years.map(String);
   var COL = OPData.COL;
   var num = OPData.num;
-  var TOP = 25;
   var FLAG_KG_PER_SF = OPData.FLAG_KG_PER_SF;
 
   var root = document.querySelector(".emissions-ranking");
@@ -26,11 +26,9 @@
   var yearPicker = OPData.yearPicker("year-select");
   var metricButtons = Array.prototype.slice.call(document.querySelectorAll("#metric-select button"));
   var body = document.getElementById("emissions-body");
-  var showAll = document.getElementById("show-all");
 
   var params = new URLSearchParams(window.location.search);
-  var metric = { total: "total", eui: "eui", intensity: "eui" }[params.get("metric")] || DEFAULT_METRIC;
-  var expanded = params.get("all") === "1";
+  var metric = { total: "total", eui: "eui", median: "median", intensity: "eui" }[params.get("metric")] || DEFAULT_METRIC;
   var typeSelect = document.getElementById("type-select");
   typeSelect.dataset.initial = params.get("type") || "";
   var search = document.getElementById("table-search");
@@ -50,11 +48,13 @@
   }
 
   // Reporting buildings for a year: { row, ghg, gfa, eui (site EUI, weather
-  // normalized, kBtu/ft²), intensity (kg CO2e/ft², only to flag likely errors) }.
+  // normalized, kBtu/ft²), median (% difference of site EUI from the national
+  // median for its type), intensity (kg CO2e/ft², only to flag likely errors) }.
   function entries(year) {
     return (byYear[year] || []).filter(OPData.isReported).map(function (r) {
       var ghg = num(r[COL.ghg]), gfa = num(r[COL.gfa]);
-      return { row: r, ghg: ghg, gfa: gfa, eui: num(r[COL.eui]), intensity: gfa ? (1000 * ghg) / gfa : null };
+      return { row: r, ghg: ghg, gfa: gfa, eui: num(r[COL.eui]), median: num(r[COL.medianDiff]),
+        intensity: gfa ? (1000 * ghg) / gfa : null };
     }).filter(function (e) { return e.ghg !== null; });
   }
 
@@ -87,10 +87,8 @@
       (years.length ? ": " + years.join(", ") : "") + "</span>";
   }
 
-  // Bar scale for a measure across every year's ranked (not left-out) reports: the
-  // largest value for total emissions; the 95th percentile for site EUI, whose few
-  // extreme reports (over 1,000 kBtu/ft², against a median near 80) would otherwise
-  // shrink every other bar. Values above it get a full bar.
+  // Bar scale for total emissions: the largest value in any year's ranked (not
+  // left-out) reports.
   var maxCache = {};
   function maxOf(key) {
     if (!(key in maxCache)) {
@@ -99,7 +97,7 @@
         entries(y).forEach(function (e) { if (!problem(e) && e[key] !== null) values.push(e[key]); });
       });
       values.sort(function (a, b) { return a - b; });
-      maxCache[key] = (key === "eui" ? values[Math.floor(0.95 * (values.length - 1))] : values[values.length - 1]) || 1;
+      maxCache[key] = values[values.length - 1] || 1;
     }
     return maxCache[key];
   }
@@ -111,24 +109,35 @@
     var all = entries(year).filter(function (e) { return OPData.matchesType(e.row, typeSelect.value); });
     var flagged = all.filter(problem);
     var ok = all.filter(function (e) { return !problem(e); });
-    var key = metric === "total" ? "ghg" : "eui";
+    var key = { total: "ghg", eui: "eui", median: "median" }[metric];
     var ranked = ok.filter(function (e) { return e[key] !== null; })
       .sort(function (a, b) { return ASC ? a[key] - b[key] : b[key] - a[key]; });
     // Rank within the year (and type) first, so a search keeps each building's rank.
     ranked.forEach(function (e, i) { e.rank = i + 1; });
     var matched = ranked.filter(function (e) { return OPData.matchesSearch(e.row, search.value); });
-    var shown = expanded ? matched : matched.slice(0, TOP);
-    // Both measures get a bar, each on one fixed scale: its largest ranked value in
-    // any year, so bar lengths compare across years, pages and the "show all" list.
+    var shown = matched;
+    // Total emissions gets a bar on one fixed scale (its largest ranked value in any
+    // year), so bar lengths compare across years and searches.
     function bar(v, k) {
       if (v === null) return '<td class="bar-col">&mdash;</td>';
-      var color = k === "ghg" ? OPData.ghgColor(v) : "var(--trend)";
+      var color = OPData.ghgColor(v);
       return '<td class="bar-col"><div class="bar-cell"><span class="bar-value">' + fmt(v, 1) + "</span>" +
         '<span class="bar-track"><span class="bar" style="width:' + Math.min(100, Math.max(1, (100 * v) / maxOf(k))).toFixed(1) +
         "%;background:" + color + '"></span></span></div></td>';
     }
+    // Difference from the national median: a bar either side of a center line,
+    // magenta above the median and green below (the map's ends), full at ±100%.
+    function medianBar(v) {
+      if (v === null) return '<td class="bar-col">&mdash;</td>';
+      var w = v === 0 ? 0 : Math.min(50, Math.max(0.5, Math.abs(v) / 2)).toFixed(1);
+      var side = v >= 0 ? "left:50%;border-radius:0 4px 4px 0" : "right:50%;border-radius:4px 0 0 4px";
+      return '<td class="bar-col"><div class="bar-cell"><span class="bar-value">' + (v > 0 ? "+" : v < 0 ? "−" : "") +
+        fmt(Math.abs(v), 1) + "%</span>" +
+        '<span class="bar-track diverging"><span class="bar" style="width:' + w + "%;" + side + ";background:" +
+        (v >= 0 ? "#d01c8b" : "#4dac26") + '"></span></span></div></td>';
+    }
 
-    // Columns: floor area, site EUI, then total GHG furthest right.
+    // Columns: floor area, site EUI, the national median comparison, then total GHG.
     body.innerHTML = shown.map(function (e, i) {
       return "<tr>" +
         '<td class="num rank">' + e.rank + "</td>" +
@@ -136,19 +145,18 @@
         '<td class="type-col d-none d-md-table-cell">' + esc(OPData.typeLabel(e.row)) + "</td>" +
         '<td class="years-col">' + yearsHTML(e.row[COL.id]) + "</td>" +
         '<td class="num d-none d-lg-table-cell">' + fmt(e.gfa) + "</td>" +
-        bar(e.eui, "eui") + bar(e.ghg, "ghg") +
+        '<td class="num eui-col"><strong>' + fmt(e.eui, 1) + "</strong></td>" + medianBar(e.median) + bar(e.ghg, "ghg") +
         "</tr>";
-    }).join("") || '<tr><td colspan="7" class="text-body-secondary">No buildings match.</td></tr>';
+    }).join("") || '<tr><td colspan="8" class="text-body-secondary">No buildings match.</td></tr>';
 
-    // Ranking by EUI leaves out reports without one; say how many.
-    var noEui = metric === "eui" ? ok.length - ranked.length : 0;
+    // Ranking by EUI or the median comparison leaves out reports without one; say how many.
+    var noEui = metric === "total" ? 0 : ok.length - ranked.length;
+    var what = metric === "eui" ? "site EUI" : "national median comparison";
     document.getElementById("no-eui-note").hidden = !noEui;
     document.getElementById("no-eui-note").textContent = noEui
       ? noEui + (noEui === 1 ? " building that reported has" : " buildings that reported have") +
-        " no site EUI this year and " + (noEui === 1 ? "isn't" : "aren't") + " ranked by it."
+        " no " + what + " this year and " + (noEui === 1 ? "isn't" : "aren't") + " ranked by it."
       : "";
-    showAll.hidden = matched.length <= TOP;
-    showAll.textContent = expanded ? "Show the first " + TOP + " only" : "Show all " + matched.length + " buildings";
 
     document.getElementById("flag-threshold").textContent = FLAG_KG_PER_SF;
     document.getElementById("flagged-section").hidden = !flagged.length;
@@ -164,7 +172,7 @@
     if (typeSelect.value) q.set("type", typeSelect.value); else q.delete("type");
     if (search.value.trim()) q.set("q", search.value.trim()); else q.delete("q");
     if (metric !== DEFAULT_METRIC) q.set("metric", metric); else q.delete("metric");
-    if (expanded) q.set("all", "1"); else q.delete("all");
+    q.delete("all"); // from when the list showed the top 25 by default
     history.replaceState(null, "", "?" + q.toString());
   }
 
@@ -191,7 +199,6 @@
   yearPicker.addEventListener("change", function () { render(); syncURL(); });
   typeSelect.addEventListener("change", function () { render(); syncURL(); });
   search.addEventListener("input", function () { if (byYear) { render(); syncURL(); } });
-  showAll.addEventListener("click", function () { expanded = !expanded; render(); syncURL(); });
 
   OPData.loadYears(baseurl, YEARS).then(function (data) {
     byYear = data;

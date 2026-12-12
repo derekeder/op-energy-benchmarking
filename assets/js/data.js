@@ -27,6 +27,7 @@ window.OPData = (function () {
     type: "Primary Property Type - Self Selected",
     gfa: "Property GFA - Self-Reported (ft²)",
     eui: "Weather Normalized Site EUI (kBtu/ft²)",
+    medianDiff: "% Difference from National Median Site EUI",
     score: "ENERGY STAR Score",
     ghg: "Total GHG Emissions (Metric Tons CO2e)"
   };

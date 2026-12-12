@@ -184,13 +184,16 @@ html, body { height: 100%; }
 .years-table .flagged { color: var(--text-muted); text-decoration: line-through; text-decoration-color: #d01c8b; }
 .badge.likely-error { background: #fbe3f0; color: #8a1259; text-decoration: none; display: inline-block; margin-top: 2px; }
 
-/* ---------- emissions ranking pages (highest, lowest) ---------- */
+/* ---------- emissions ranking page (highest emissions) ---------- */
 .page-lede { max-width: 70ch; }
 .emissions-table td { vertical-align: middle; }
 .emissions-table td a { color: inherit; }
 .emissions-table .rank { color: var(--text-muted); }
 .emissions-table .muted { color: var(--text-secondary); font-size: 0.8rem; }
-.emissions-table .bar-col { width: 24%; min-width: 140px; }
+.emissions-table .bar-col { width: 18%; min-width: 130px; }
+.bar-cell .bar-track.diverging { position: relative; height: 12px; }
+.bar-cell .bar-track.diverging::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--text-muted, #a3a29c); }
+.bar-cell .bar-track.diverging .bar { position: absolute; top: 0; }
 .bar-cell { display: flex; align-items: center; gap: 8px; }
 .bar-cell .bar-track { flex: 1; min-width: 0; }
 .bar-cell .bar { display: block; height: 12px; border-radius: 0 4px 4px 0; }
@@ -220,7 +223,7 @@ html, body { height: 100%; }
 .flagged-list a { color: inherit; }
 .flagged-list .muted { color: var(--text-secondary); }
 
-/* ---------- never reported page (shares the emissions table styles) ---------- */
+/* ---------- not yet reported page (shares the emissions table styles) ---------- */
 .never-table .owner { color: var(--text-secondary); font-size: 0.85rem; }
 
 /* ---------- building detail page ---------- */

@@ -4,9 +4,7 @@
   url: /
 - title: Highest emissions
   url: /highest-emissions/
-- title: Lowest emissions
-  url: /lowest-emissions/
-- title: Never reported
-  url: /never-reported/
+- title: Not yet reported
+  url: /not-yet-reported/
 - title: About
   url: /about/
