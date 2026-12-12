@@ -1,20 +1,14 @@
 ---
 layout: default
-title: Highest emissions
+title: Buildings list
 permalink: /highest-emissions/
-order: desc
-metric: total
-scripts:
-  - /assets/js/data.js
-  - /assets/js/emissions.js
+robots: noindex
 ---
+{%- comment -%}
+The page moved to /buildings/. Old links redirect there, keeping the query string
+(?year=2024&metric=median).
+{%- endcomment -%}
 <main class="container-lg py-4">
-  <header class="mb-3">
-    <h1 class="h3 mb-1">Highest emissions</h1>
-    <p class="text-body-secondary mb-0 page-lede">
-      The covered buildings that reported the most greenhouse gas emissions. A few large
-      buildings account for a big share of what Oak Park's buildings emit.
-    </p>
-  </header>
-{% include emissions-ranking.html %}
+  <p>This page has moved to <a href="{{ '/buildings/' | relative_url }}">Buildings list</a>.</p>
+  <script>location.replace({{ '/buildings/' | relative_url | jsonify }} + location.search);</script>
 </main>

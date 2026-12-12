@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Highest emissions
+title: Buildings list
 permalink: /lowest-emissions/
 robots: noindex
 ---
 {%- comment -%}
 The lowest emissions page was removed (the data isn't reliable enough to single out
-the lowest emitters). Old links redirect to the highest emissions page.
+the lowest emitters). Old links redirect to the buildings list.
 {%- endcomment -%}
 <main class="container-lg py-4">
-  <p>This page has moved to <a href="{{ '/highest-emissions/' | relative_url }}">Highest emissions</a>.</p>
-  <script>location.replace({{ '/highest-emissions/' | relative_url | jsonify }} + location.search);</script>
+  <p>This page has moved to <a href="{{ '/buildings/' | relative_url }}">Buildings list</a>.</p>
+  <script>location.replace({{ '/buildings/' | relative_url | jsonify }} + location.search);</script>
 </main>

@@ -2,8 +2,8 @@
 # the site root. A link is marked current on its own page.
 - title: Map
   url: /
-- title: Highest emissions
-  url: /highest-emissions/
+- title: Buildings list
+  url: /buildings/
 - title: Not yet reported
   url: /not-yet-reported/
 - title: About

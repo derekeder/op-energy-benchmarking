@@ -184,7 +184,7 @@ html, body { height: 100%; }
 .years-table .flagged { color: var(--text-muted); text-decoration: line-through; text-decoration-color: #d01c8b; }
 .badge.likely-error { background: #fbe3f0; color: #8a1259; text-decoration: none; display: inline-block; margin-top: 2px; }
 
-/* ---------- emissions ranking page (highest emissions) ---------- */
+/* ---------- buildings list page ---------- */
 .page-lede { max-width: 70ch; }
 .emissions-table td { vertical-align: middle; }
 .emissions-table td a { color: inherit; }
