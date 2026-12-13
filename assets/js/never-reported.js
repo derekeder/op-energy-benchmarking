@@ -52,9 +52,7 @@
       var common = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; })[0];
       if (common) row[COL.address] = common;
       var any = all[0];
-      var selfSf = null;
-      all.forEach(function (r) { var v = num(r[COL.gfa]); if (v !== null) selfSf = v; });
-      var sf = any._assessor_sf || any._est_sf || selfSf;
+      var sf = any._floor_area; // OPData floorAreas
       return { id: id, row: row, rows: rows, unlisted: !!any._unlisted, listedYears: listedYears, sf: sf || null };
     }).filter(Boolean).sort(function (a, b) { return (b.sf || 0) - (a.sf || 0); });
   }

@@ -26,7 +26,9 @@ Output
                             into a MultiPolygon. Properties: key (the benchmarking
                             address, or the unlisted building id), kind ("listed" or
                             "unlisted"), count, area_sqft (footprint area, not floor
-                            area), overture_ids, shared (other keys drawn with any of
+                            area), est_sqft (floor area estimated as each piece's area
+                            times its floors: Overture's num_floors, else lidar height /
+                            FLOOR_HEIGHT; blank when a piece has neither), overture_ids, shared (other keys drawn with any of
                             the same footprints, e.g. storefronts in one mapped block). Hidden buildings get a feature with no
                             geometry and hidden: true.
 
@@ -138,7 +140,7 @@ def load_footprints():
         p = f["properties"]
         geom = make_valid(shape(f["geometry"]))
         fp = {"id": p.get("id") or f.get("id"), "cls": p.get("class"), "geom": geom,
-              "area": area(geom), "height": p.get("height")}
+              "area": area(geom), "height": p.get("height"), "floors": p.get("num_floors")}
         by_id[fp["id"]] = fp
         if not p.get("is_underground") and p.get("class") not in NOT_BUILDINGS:
             usable.append(fp)
@@ -303,7 +305,20 @@ def match(parcel_geom, footprints, tree, claimed):
 
 
 def piece(fp):
-    return (fp["geom"], fp["area"], fp["id"], fp["cls"], fp["height"])
+    return (fp["geom"], fp["area"], fp["id"], fp["cls"], fp["height"], fp.get("floors"))
+
+
+def floor_estimate(pieces):
+    """Floor area (ft²): each piece's area times its floors (Overture's num_floors,
+    else lidar height / FLOOR_HEIGHT), or None when a piece has neither. Used by the
+    site to check reported and Assessor floor areas (assets/js/data.js, floorArea)."""
+    total = 0
+    for pc in pieces:
+        floors = pc[5] if len(pc) > 5 and pc[5] else max(1, round(pc[4] / FLOOR_HEIGHT)) if pc[4] else None
+        if not floors:
+            return None
+        total += pc[1] * SQFT_PER_M2 * floors
+    return round(total)
 
 
 def feature(key, kind, pieces):
@@ -315,6 +330,7 @@ def feature(key, kind, pieces):
         "geometry": {"type": "MultiPolygon", "coordinates": coords},
         "properties": {"key": key, "kind": kind, "count": len(pieces),
                        "area_sqft": round(sum(p[1] for p in pieces) * SQFT_PER_M2),
+                       "est_sqft": floor_estimate(pieces),
                        "overture_ids": [p[2] for p in pieces]},
     }
 

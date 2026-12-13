@@ -40,19 +40,23 @@ window.OPData = (function () {
   // Cook County Assessor sizes at 10,000 ft² or more (see scripts/assessor_review.py).
   // (North Pump Station's duplicate ID 2610785, listed only in 2023 with no
   // data, is deliberately left out; its main record 2621389 is covered.)
-  var ALWAYS_COVERED = {
-    // Village-owned facilities
-    "2613100": "East Ave Fire Station, 900 S East Ave",
-    "261756": "Augusta Fire Station, 212 Augusta St",
-    "2621601": "Central Pump Station, 102 N Lombard Ave",
-    "267538": "South Pump Station, 207 Garfield St",
-    // Assessor building area >= 10,000 ft² (self-reported is lower)
+  // Assessor building area >= 10,000 ft² where the self-reported is lower, reviewed
+  // by hand: covered, and their floor area is the Assessor's (floorAreas).
+  var ASSESSOR_REVIEWED = {
     "2621608": "Avenue Square Condominium, 217 N Oak Park Ave (Assessor 69,404 ft²)",
     "261384698": "Turano Baking Co Office, 6500 Roosevelt Rd (Assessor 25,256 ft²)",
     "267225": "1000 Austin, 1000 S Austin Blvd (Assessor 21,942 ft²)",
     "264223": "Greenplan Properties VI, 1146 Ontario St (Assessor 15,840 ft²)",
     "2622176": "817 S Oak Park Ave (Assessor 14,800 ft²)",
     "2621890": "James Edward Place, 327 Harrison St (Assessor 11,706 ft²)",
+    "2621758": "1120 Club Condo Assn, 1124 Lake St (Assessor 137,595 ft²; reported 40,000)"
+  };
+  var ALWAYS_COVERED = Object.assign({
+    // Village-owned facilities
+    "2613100": "East Ave Fire Station, 900 S East Ave",
+    "261756": "Augusta Fire Station, 212 Augusta St",
+    "2621601": "Central Pump Station, 102 N Lombard Ave",
+    "267538": "South Pump Station, 207 Garfield St",
     // Condo units in larger buildings
     "263421": "127 S Harvey Ave (127-33 South Harvey LLC)",
     "2613284": "319 Harrison St (Lucile Rose Gardens)",
@@ -60,7 +64,7 @@ window.OPData = (function () {
     "2618125": "1032 Washington Blvd",
     "2618313": "211 N Marion St (The Colonial House)",
     "2617733": "432 Clinton Ave (New Wave Real Estate)"
-  };
+  }, ASSESSOR_REVIEWED);
   var IDENTITY = [COL.id, COL.name, COL.address, COL.address1, COL.owner];
 
   // Rows filed under the wrong Feature ID, moved to the right building. The
@@ -262,9 +266,17 @@ window.OPData = (function () {
         .then(function (lists) { return lists[0].concat(lists[1]); });
       // Buildings left off the map: part of another building's campus, or a
       // duplicate record (scripts/match_footprints.py, data/footprint_overrides.csv).
+      // Footprints also give each mapped building's footprint area and footprint x
+      // floors estimate, used to check floor areas (floorAreas).
+      var footprintInfo = {};
       var hidden = geojson("footprints.geojson").then(function (features) {
         var keys = {};
-        features.forEach(function (f) { if (f.properties.hidden) keys[f.properties.key] = true; });
+        features.forEach(function (f) {
+          var p = f.properties;
+          if (p.hidden) keys[p.key] = true;
+          else footprintInfo[p.key] = { area: p.area_sqft || null, est: p.est_sqft || null, shared: !!(p.shared && p.shared.length),
+                                        keys: [p.key].concat(p.shared || []) };
+        });
         return keys;
       });
       cache = Promise.all(years.map(function (y) {
@@ -300,10 +312,134 @@ window.OPData = (function () {
             if (!row._est_sf && estSizes[row[COL.id]]) row._est_sf = estSizes[row[COL.id]];
           });
         });
-        return dropHidden(rowsByYear, years, lists[years.length + 3] || {});
+        rowsByYear = dropHidden(rowsByYear, years, lists[years.length + 3] || {});
+        floorAreas(rowsByYear, years, footprintInfo);
+        return rowsByYear;
       });
     }
     return cache;
+  }
+
+  // One floor area per building, set on every year's row as _floor_area (ft²) and
+  // _floor_source ("reported", "assessor" or "footprint"). The self-reported and
+  // Assessor sizes disagree by more than 25% for nearly half the buildings that have
+  // both, and either can be wrong: the Assessor's is often one condo unit or parcel,
+  // and some reports cover only one floor. So:
+  //   - Reported (the largest in any year) when the building reported a size. The
+  //     Assessor's instead when the report is smaller than the building's own
+  //     footprint and the Assessor's isn't, or under half of footprint x floors with
+  //     the Assessor's closer to it (a report of one floor or one unit), or when the
+  //     building is in ASSESSOR_REVIEWED.
+  //   - Otherwise the Assessor's, unless it's smaller than the footprint: then
+  //     footprint x floors.
+  //   - Otherwise a footprint estimate (estimated buildings, est_sf in
+  //     building_names.csv), else footprint x floors. Only here, with nothing else to
+  //     go on, a shared footprint is used too, split evenly among the covered
+  //     buildings drawn with it; a footprint with no height counts DEFAULT_FLOORS.
+  // Footprint evidence only ever raises a reported size, so a wrong (too small)
+  // footprint match can't pull a real report down, and a footprint shared with other
+  // addresses (a block mapped as one shape) isn't used at all. Footprint x floors is
+  // est_sqft from scripts/match_footprints.py.
+  var DEFAULT_FLOORS = 2; // as in scripts/match_footprints.py
+  function floorAreas(rowsByYear, years, footprintInfo) {
+    var byId = {}, coveredKeys = {};
+    years.forEach(function (y) {
+      rowsByYear[y].forEach(function (r) {
+        (byId[r[COL.id]] = byId[r[COL.id]] || []).push(r);
+        // Building IDs drawn at each address (a building can move address between years).
+        var k = r._unlisted ? r[COL.id] : (r[COL.address] || "").trim();
+        (coveredKeys[k] = coveredKeys[k] || {})[r[COL.id]] = true;
+      });
+    });
+    Object.keys(byId).forEach(function (id) {
+      var rows = byId[id], any = rows[rows.length - 1];
+      var R = null;
+      rows.forEach(function (r) { var g = num(r[COL.gfa]); if (g && g > 0) R = Math.max(R || 0, g); });
+      var A = any._assessor_sf || null;
+      var key = any._unlisted ? id : (any[COL.address] || "").trim();
+      var fp = footprintInfo[key];
+      var F = fp && !fp.shared ? fp.area : null, E = fp && !fp.shared ? fp.est : null;
+      var v = null, src = null;
+      if (any._estimated) { v = any._est_sf; src = "footprint"; }
+      else if (R) {
+        v = R; src = "reported";
+        if (A && (ASSESSOR_REVIEWED[id] ||
+            (F && R < 0.8 * F && A >= 0.8 * F) ||
+            (E && A > R && R < 0.5 * E && Math.abs(Math.log(A / E)) < Math.abs(Math.log(R / E))))) {
+          v = A; src = "assessor";
+        }
+      } else if (A) {
+        v = A; src = "assessor";
+        if (F && A < 0.8 * F && E) { v = E; src = "footprint"; }
+      } else if (any._est_sf) { v = any._est_sf; src = "footprint"; }
+      else if (fp && fp.area) {
+        var ids = {};
+        fp.keys.forEach(function (k) { Object.assign(ids, coveredKeys[k] || {}); });
+        var n = Object.keys(ids).length || 1;
+        v = Math.round((fp.est || fp.area * DEFAULT_FLOORS) / n); src = "footprint";
+      }
+      rows.forEach(function (r) { r._floor_area = v; r._floor_source = src; });
+    });
+  }
+
+  // Possible data issues in a building's reports, for the warning on its page: a
+  // list of plain-language sentences, most recent year first. rows: { year: row }.
+  // Checks (reported years only, OPData.isReported):
+  //   - emissions per ft² over FLAG_KG_PER_SF (left out of rankings as a likely error)
+  //   - site EUI 200%+ above, or 75%+ below, the national median for its type
+  //   - an ENERGY STAR score of 95+ with site EUI 50%+ below the median (the Village
+  //     finds perfect scores and very low EUIs often mean energy data is missing)
+  //   - site EUI or total emissions changing 2.5x or more between reported years
+  //   - self-reported floor area changing 1.5x or more between years, or a reported
+  //     floor area the site replaced with the Assessor's (floorAreas) as too small
+  var ISSUE_ABOVE_MEDIAN = 200, ISSUE_BELOW_MEDIAN = -75, ISSUE_SWING = 2.5;
+  function dataIssues(rows, years) {
+    function fmt(n, d) { return n.toLocaleString("en-US", { maximumFractionDigits: d || 0 }); }
+    var out = [];
+    var rep = years.filter(function (y) { return rows[y] && isReported(rows[y]); });
+    rep.slice().reverse().forEach(function (y) {
+      var r = rows[y], eui = num(r[COL.eui]), md = num(r[COL.medianDiff]), score = num(r[COL.score]);
+      var ghg = num(r[COL.ghg]), gfa = num(r[COL.gfa]);
+      if (!isRankable(r)) {
+        out.push(y + ": emissions of " + fmt(1000 * ghg / gfa) + " kg CO2e per ft², far above any building type; " +
+          "likely a data entry error, so it’s left out of the rankings.");
+      }
+      if (md !== null && md >= ISSUE_ABOVE_MEDIAN) {
+        out.push(y + ": site EUI is " + fmt(md) + "% above the national median for its property type, which " +
+          "may mean an error in the energy use or floor area entered.");
+      } else if (md !== null && md <= ISSUE_BELOW_MEDIAN) {
+        out.push(y + ": site EUI is " + fmt(-md) + "% below the national median for its property type, which " +
+          "may mean some energy use (a meter or fuel) is missing.");
+      } else if (score !== null && score >= 95 && md !== null && md <= -50) {
+        out.push(y + ": an ENERGY STAR score of " + score + " with site EUI " + fmt(-md) + "% below the national " +
+          "median. Scores this high with energy use this low can mean some energy use is missing.");
+      }
+    });
+    function swing(col, label, digits) {
+      for (var i = rep.length - 1; i > 0; i--) {
+        var a = num(rows[rep[i - 1]][col]), b = num(rows[rep[i]][col]);
+        if (a && b && Math.max(a, b) / Math.min(a, b) >= ISSUE_SWING) {
+          out.push(label + " went from " + fmt(a, digits) + " in " + rep[i - 1] + " to " + fmt(b, digits) + " in " +
+            rep[i] + ", a bigger change than building upgrades usually make.");
+        }
+      }
+    }
+    swing(COL.eui, "Site EUI", 1);
+    swing(COL.ghg, "Total emissions", 0);
+    var gfas = years.map(function (y) { return rows[y] && num(rows[y][COL.gfa]); }).filter(function (g) { return g && g > 0; });
+    var any = rows[years[years.length - 1]] || {};
+    if (gfas.length > 1 && Math.max.apply(null, gfas) / Math.min.apply(null, gfas) >= 1.5) {
+      out.push("The reported floor area changes between years, from " + fmt(Math.min.apply(null, gfas)) + " to " +
+        fmt(Math.max.apply(null, gfas)) + " ft², which changes the per-square-foot figures.");
+    }
+    var R = gfas.length ? Math.max.apply(null, gfas) : null, A = any._assessor_sf;
+    // Only when the report looks wrong: the site used the Assessor's size instead
+    // (floorAreas). A wrong Assessor size isn't an issue with the report.
+    if (R && A && any._floor_source === "assessor" && Math.max(R, A) / Math.min(R, A) >= 1.5) {
+      out.push("The reported floor area (" + fmt(R) + " ft²) looks too small for the building, so this site " +
+        "uses the Cook County Assessor’s (" + fmt(A) + " ft²).");
+    }
+    return out;
   }
 
   // Year buttons (_includes/year-buttons.html) with a <select>-like interface:
@@ -467,8 +603,8 @@ window.OPData = (function () {
     var address = latest(COL.address) || latest(COL.address1);
     var parts = [[name, address].filter(Boolean).join(", ") + ", Oak Park, IL."];
     var type = latest(COL.type) || typeLabel(any);
-    var sf = any._assessor_sf || any._est_sf;
-    var facts = [type, sf ? (any._assessor_sf ? "" : "about ") + fmt(sf) + " ft²" : ""].filter(Boolean);
+    var sf = any._floor_area;
+    var facts = [type, sf ? (any._floor_source === "footprint" ? "about " : "") + fmt(sf) + " ft²" : ""].filter(Boolean);
     if (facts.length) parts.push(facts.join(", ") + ".");
     if (any._unlisted) {
       parts.push("Not on the Village’s building energy benchmarking list.");
@@ -571,5 +707,5 @@ window.OPData = (function () {
     render();
   }
 
-  return { addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, buildingSlug: buildingSlug, buildingSummary: buildingSummary, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isPartial: isPartial, yearDot: yearDot, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
+  return { dataIssues: dataIssues, addSatelliteToggle: addSatelliteToggle, ghgColor: ghgColor, ghgStepExpression: ghgStepExpression, buildingUrl: buildingUrl, buildingSlug: buildingSlug, buildingSummary: buildingSummary, typeLabel: typeLabel, fillTypeSelect: fillTypeSelect, matchesType: matchesType, matchesSearch: matchesSearch, yearPicker: yearPicker, COL: COL, MIN_GFA: MIN_GFA, num: num, isReported: isReported, isPartial: isPartial, yearDot: yearDot, isRankable: isRankable, ghgRanks: ghgRanks, FLAG_KG_PER_SF: FLAG_KG_PER_SF, parseCSV: parseCSV, loadYears: loadYears };
 })();

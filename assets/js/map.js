@@ -35,6 +35,7 @@
   var chartEl = document.getElementById("compliance-chart");
 
   var rowsByYear = {}; // { year: [csv rows] }
+  var hasIssues = {}; // Feature ID -> true when OPData.dataIssues flags it (as on its page)
   var parcels = null; // GeoJSON FeatureCollection, if available
   var footprints = {}; // { key: footprint geometry }
   var hidden = {}; // { key: true } for buildings left off the map
@@ -79,6 +80,17 @@
   function loadAll() {
     var years = OPData.loadYears(baseurl, YEARS).then(function (byYear) {
       rowsByYear = byYear;
+      // Each building's rows by year, checked the same way as its building page.
+      var rowsById = {};
+      YEARS.forEach(function (y) {
+        (byYear[y] || []).forEach(function (r) {
+          var id = r[COL.id];
+          (rowsById[id] = rowsById[id] || {})[y] = rowsById[id][y] || r;
+        });
+      });
+      Object.keys(rowsById).forEach(function (id) {
+        if (OPData.dataIssues(rowsById[id], YEARS).length) hasIssues[id] = true;
+      });
     });
     var geo = parseCSV(GEOCODED_URL).then(function (rows) {
       rows.forEach(function (r) {
@@ -113,38 +125,10 @@
     return Promise.all([years, geo, parcelReq, footprintReq]);
   }
 
-  // Floor area for the size chart: the Cook County Assessor's building area when
-  // there is one; otherwise (mostly tax-exempt property) the self-reported value
-  // for that year, else the same building's value from the nearest other year.
-  var gfaById = {}; // { featureId: { year: self-reported gfa } }
-
-  function indexFloorArea() {
-    YEARS.forEach(function (y) {
-      (rowsByYear[y] || []).forEach(function (r) {
-        var g = num(r[COL.gfa]);
-        if (g === null) return;
-        (gfaById[r[COL.id]] = gfaById[r[COL.id]] || {})[y] = g;
-      });
-    });
-  }
-
-  function floorArea(row, year) {
-    if (row._assessor_sf) return row._assessor_sf;
-    if (row._est_sf) return row._est_sf;
-    var own = num(row[COL.gfa]);
-    if (own !== null) return own;
-    var byYear = gfaById[row[COL.id]];
-    if (!byYear) return null;
-    var best = null,
-      bestDist = Infinity;
-    Object.keys(byYear).forEach(function (y) {
-      var d = Math.abs(Number(y) - Number(year));
-      if (d < bestDist || (d === bestDist && y > best)) {
-        best = y;
-        bestDist = d;
-      }
-    });
-    return byYear[best];
+  // Floor area for the size chart and filter: the building's one floor area
+  // (OPData floorAreas in data.js: reported, Assessor or footprint estimate).
+  function floorArea(row) {
+    return row._floor_area || null;
   }
 
   var SIZE_BINS = [
@@ -242,11 +226,14 @@
       type: row[COL.type] || "",
       owner: row._unlisted ? "" : ownerOf(row[COL.id]),
       gfa: row[COL.gfa] || "",
+      floorArea: row._floor_area || 0,
+      floorSource: row._floor_source || "",
       eui: row[COL.eui] || "",
       ghg: row[COL.ghg] || "",
       ghgValue: num(row[COL.ghg]) || 0,
       score: score === null ? -1 : score,
       reported: isReported(row),
+      issues: !!hasIssues[row[COL.id]],
       // Filed something that doesn't meet the reporting rule (OPData.isReported).
       partial: OPData.isPartial(row),
       listed: row._listed !== false,
@@ -313,6 +300,10 @@
       (p.name && p.address
         ? '<p class="popup-address">' + esc(p.address) + "</p>"
         : "") +
+      (p.issues
+        ? '<p class="popup-issues"><a class="badge data-issues-badge" href="' +
+          OPData.buildingUrl(baseurl, p.id) + '#data-issues">Potential data issues</a></p>'
+        : "") +
       '<p class="popup-link"><a href="' +
       OPData.buildingUrl(baseurl, p.id) +
       '">View building details \u2192</a></p>' +
@@ -328,6 +319,13 @@
       return isNaN(x)
         ? ""
         : x.toLocaleString("en-US", { maximumFractionDigits: digits || 0 });
+    }
+    // The building's floor area (OPData floorAreas), with its source when it isn't
+    // the owner's report.
+    function floorText(p) {
+      if (!p.floorArea) return "";
+      return fmt(p.floorArea) + (p.floorSource === "assessor" ? " (Cook County Assessor)"
+        : p.floorSource === "footprint" ? " (estimated from footprint)" : "");
     }
     var fields;
     if (p.estimated) {
@@ -364,7 +362,7 @@
         ],
         ["Type", p.type],
         ["Owner", p.owner],
-        ["Floor area (ft²)", n(p.gfa)],
+        ["Floor area (ft²)", floorText(p)],
       ].filter(function (f) {
         return f[1];
       });
@@ -372,7 +370,7 @@
       fields = [
         ["Type", p.type],
         ["Owner", p.owner],
-        ["Floor area (ft²)", n(p.gfa)],
+        ["Floor area (ft²)", floorText(p)],
         ["Emissions (t CO2e)", n(p.ghg, 1)],
         // 1 = highest emissions; implausible reports aren't ranked (OPData.isRankable).
         ["Emissions rank, all buildings", p.rank ? p.rank + " / " + p.rankOf : "Not ranked (implausible report)"],
@@ -1015,7 +1013,6 @@
   var dataReady = loadAll();
   dataReady.then(function () {
     dataLoaded = true;
-    indexFloorArea();
     renderChart(select.value);
   });
   Promise.all([mapReady, dataReady]).then(function () {

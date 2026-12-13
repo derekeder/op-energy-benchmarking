@@ -399,10 +399,12 @@
       ["Property type", latest(rows, COL.type) || (any._assessor_desc || "")],
       ["Owner", latest(rows, COL.owner)],
       ["Data administrator", latest(rows, "Property Data Administrator")],
-      // Only the Assessor's building area; tax-exempt buildings have none, so no row.
-      ["Floor area (Cook County Assessor)", any._assessor_sf ? fmt(any._assessor_sf) + " ft²" : ""],
-      // With no Assessor size (tax-exempt), a listed building's footprint estimate.
-      ["Floor area (estimated from footprint)", !any._assessor_sf && !any._unlisted && any._est_sf ? fmt(any._est_sf) + " ft²" : ""],
+      // The building's one floor area (OPData floorAreas in data.js) and where it's
+      // from; the Assessor's too when it's a different figure.
+      ["Floor area", any._floor_area ? fmt(any._floor_area) + " ft² " + '<span class="muted">(' +
+        { reported: "as reported", assessor: "Cook County Assessor", footprint: "estimated from footprint" }[any._floor_source] +
+        ")</span>" : "", true],
+      ["Floor area (Cook County Assessor)", any._assessor_sf && any._floor_source !== "assessor" ? fmt(any._assessor_sf) + " ft²" : ""],
       ["Residential units", (function (u) { return u === null ? "" : fmt(u); })(num(latest(rows, "Multifamily Housing - Total Number of Residential Living Units")))],
       ["Parcel PINs", pins.map(formatPin).join(", ")],
       ["Oak Park Feature ID", any._unlisted ? "" : id]
@@ -434,6 +436,16 @@
       max: 100, color: "var(--score-line)", fill: "var(--score)", fillOpacity: 0.6 });
     document.getElementById("trend-charts").hidden = ["ghg-section", "eui-section", "water-section", "score-section"]
       .every(function (id) { return document.getElementById(id).hidden; });
+
+    // Potential data issues (OPData.dataIssues): a yellow badge by the title that
+    // jumps to the warning listing them at the bottom of the page.
+    var issues = OPData.dataIssues(rows, YEARS);
+    if (issues.length) {
+      statusEl.insertAdjacentHTML("beforeend",
+        ' <a class="badge data-issues-badge" href="#data-issues">Potential data issues</a>');
+    }
+    document.getElementById("data-issues").hidden = !issues.length;
+    document.getElementById("data-issues-list").innerHTML = issues.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
 
     // Yearly table: one column per year, one row per field.
     var table = document.getElementById("years-table");

@@ -35,6 +35,7 @@
   if (YEARS.indexOf(params.get("year")) !== -1) yearPicker.value = params.get("year");
   var byYear = null;
   var reportedYears = {}; // Feature ID -> [years it reported]
+  var hasIssues = {}; // Feature ID -> true when OPData.dataIssues flags it (as on its page)
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -68,6 +69,7 @@
     var address = (r[COL.address] || r[COL.address1] || "").trim();
     var href = OPData.buildingUrl(baseurl, r[COL.id]);
     return '<a href="' + href + '"><strong>' + esc(name || address || "Unknown address") + "</strong></a>" +
+      (hasIssues[r[COL.id]] ? ' <a class="badge data-issues-badge" href="' + href + '#data-issues">Potential data issues</a>' : "") +
       (name && address ? '<br><span class="muted">' + esc(address) + "</span>" : "");
   }
 
@@ -204,6 +206,17 @@
         if (!OPData.isReported(r)) return;
         (reportedYears[r[COL.id]] = reportedYears[r[COL.id]] || []).push(y);
       });
+    });
+    // Each building's rows by year, checked the same way as its building page.
+    var rowsById = {};
+    YEARS.forEach(function (y) {
+      (byYear[y] || []).forEach(function (r) {
+        var id = r[COL.id];
+        (rowsById[id] = rowsById[id] || {})[y] = rowsById[id][y] || r;
+      });
+    });
+    Object.keys(rowsById).forEach(function (id) {
+      if (OPData.dataIssues(rowsById[id], YEARS).length) hasIssues[id] = true;
     });
     render();
   });

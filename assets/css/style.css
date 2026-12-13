@@ -134,6 +134,7 @@ html, body { height: 100%; }
 .popup h3 { margin: 0 0 0.25rem; font-size: 1rem; overflow-wrap: break-word; }
 .popup p { margin: 0 0 0.4rem; font-size: 0.85rem; }
 .popup .muted { color: var(--text-secondary); }
+.building-details .muted { color: var(--text-secondary); }
 /* Fixed layout at the popup's width (maxWidth in map.js), so long labels like
    "Emissions rank, Supermarket/Grocery Store" wrap instead of overflowing. */
 .popup table { --bs-table-bg: transparent; font-size: 0.85rem; width: 100%; min-width: 220px; table-layout: fixed; }
@@ -142,6 +143,7 @@ html, body { height: 100%; }
 .popup tr:last-child > * { border-bottom: 0; }
 .popup .popup-address { color: var(--text-secondary); margin-bottom: 2px; }
 .popup .popup-link { margin-bottom: 6px; }
+.popup .popup-issues { margin: 2px 0 4px; }
 
 
 @media (max-width: 720px) {
@@ -275,3 +277,11 @@ html, body { height: 100%; }
 .map-search-results li .muted { display: block; color: var(--text-secondary); font-size: 0.78rem; }
 .map-search-results li[aria-selected="true"] { background: #e8f1fb; }
 .map-search-results li.map-search-empty { cursor: default; color: var(--text-muted); }
+
+/* Building page: possible data issues (OPData.dataIssues), a warning under the title. */
+.data-issues { background: #fff8e1; border: 1px solid #f0d27a; color: #4a3b00; padding: 10px 14px; font-size: 0.92rem; max-width: 70rem; }
+.badge.data-issues-badge { background: #ffe8a3; color: #4a3b00; text-decoration: none; box-shadow: inset 0 0 0 1px #f0d27a; }
+.badge.data-issues-badge:hover { background: #ffdc73; }
+.data-issues { scroll-margin-top: 16px; }
+.data-issues ul { padding-left: 1.2rem; margin-top: 4px; }
+.data-issues li { margin-bottom: 2px; }
