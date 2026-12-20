@@ -1,0 +1,160 @@
+---
+layout: default
+title: Glossary
+permalink: /glossary/
+---
+{%- comment -%}
+Terms used on the site, alphabetical. Each term has an id (e.g. /glossary/#eui) so other
+pages can link straight to it. Keep thresholds in step with assets/js/data.js
+(FLAG_KG_PER_SF) and the map's bands (index.html). Potential data issues are explained
+on the About page (#potential-data-issues), next to OPData.dataIssues' ISSUE_* thresholds.
+{%- endcomment -%}
+<main class="container-lg py-4">
+  <article class="about glossary">
+    <h1 class="h3 mb-3">Glossary</h1>
+    <p class="page-lede">
+      The terms used on this site, in alphabetical order. Most of the data comes from what building
+      owners report to the Village through ENERGY STAR Portfolio Manager.
+    </p>
+
+    <dl class="glossary-list">
+
+      <dt id="beam">BEAM</dt>
+      <dd>
+        The <a href="https://oakpark-il.beam-portal.org/map/15/properties/">online portal</a> the
+        Village uses to collect and publish benchmarking reports. It’s where this site’s data comes
+        from, and where owners go to report.
+      </dd>
+
+      <dt id="benchmarking">Benchmarking</dt>
+      <dd>
+        Measuring a building’s energy and water use each year and comparing it with similar
+        buildings and with its own past years. Oak Park’s
+        <a href="https://www.oak-park.us/Community/Sustainability-Resilience/Sustainability-Initiatives-Policies/Building-Benchmarking">benchmarking ordinance</a>
+        requires covered buildings to report every year.
+      </dd>
+
+      <dt id="building-type">Building type</dt>
+      <dd>
+        What a building is mainly used for, such as multifamily housing, office or K-12 school, as
+        the owner chose it in Portfolio Manager. Also called property type. The national median
+        comparison and the type rank compare buildings of the same type.
+      </dd>
+
+      <dt id="co2e">CO2e (carbon dioxide equivalent)</dt>
+      <dd>
+        A way to add up different greenhouse gases in one number: each gas is counted as the amount
+        of carbon dioxide that would warm the planet as much. Emissions on this site are in metric
+        tons CO2e (t CO2e).
+      </dd>
+
+      <dt id="covered-building">Covered building</dt>
+      <dd>
+        A building that the ordinance requires to report: 10,000 square feet or larger. This site
+        counts the buildings on the Village’s list plus large buildings the list leaves out (see
+        <a href="{{ '/about/#which-buildings-count' | relative_url }}">Which buildings count</a>).
+      </dd>
+
+      <dt id="electricity-intensity">Electricity intensity</dt>
+      <dd>
+        Electricity used per square foot of floor area in a year, in kilowatt-hours per square foot
+        (kWh/ft²), <a href="#weather-normalized">weather normalized</a>. Includes electricity from
+        the grid and from on-site renewables such as solar panels.
+      </dd>
+
+      <dt id="emissions">Emissions (total greenhouse gas emissions)</dt>
+      <dd>
+        The greenhouse gases a building is responsible for in a year, in metric tons
+        <a href="#co2e">CO2e</a>. Portfolio Manager calculates it from the energy the building
+        reports: gas or oil burned on site, plus the emissions from making the electricity and
+        district steam it buys. The map colors buildings by total emissions: under 65, 65–99,
+        100–159, 160–299, and 300 and up.
+      </dd>
+
+      <dt id="energy-star-certified">ENERGY STAR certified</dt>
+      <dd>
+        A building that earned an <a href="#energy-star-score">ENERGY STAR score</a> of 75 or
+        higher, meaning it performs better than at least 75% of similar buildings nationally, and
+        had it verified by a licensed professional. The building page lists the years it was
+        certified.
+      </dd>
+
+      <dt id="energy-star-score">ENERGY STAR score</dt>
+      <dd>
+        A rating from 1 to 100 comparing a building’s energy use with similar buildings nationwide,
+        after accounting for things like climate, size and how it’s used. 50 is the national
+        median; 75 or higher is eligible for <a href="#energy-star-certified">certification</a>.
+        Only some building types can get a score.
+      </dd>
+
+      <dt id="eui">EUI (site energy use intensity)</dt>
+      <dd>
+        All the energy a building used in a year divided by its floor area, in thousands of British
+        thermal units per square foot (kBtu/ft²). It lets buildings of different sizes be compared:
+        lower is more efficient for the same type of building. This site uses the
+        <a href="#weather-normalized">weather-normalized</a> site EUI.
+      </dd>
+
+      <dt id="kbtu">kBtu (thousand British thermal units)</dt>
+      <dd>
+        A unit of energy that lets electricity, natural gas and other fuels be added together. One
+        kBtu is about the energy in 0.29 kWh of electricity or 0.01 therms of natural gas.
+      </dd>
+
+      <dt id="kgal">kgal (thousand gallons)</dt>
+      <dd>The unit for water use.</dd>
+
+      <dt id="kwh">kWh (kilowatt-hour)</dt>
+      <dd>The usual unit for electricity, as on an electric bill.</dd>
+
+      <dt id="metric-ton">Metric ton (t)</dt>
+      <dd>1,000 kilograms, or about 2,205 pounds. Emissions are in metric tons CO2e.</dd>
+
+      <dt id="national-median">National median comparison</dt>
+      <dd>
+        How far a building’s site EUI is above (+) or below (−) the U.S. median for its
+        <a href="#building-type">building type</a>, from Portfolio Manager. +50% means it uses
+        half again as much energy per square foot as the typical building of its type; −50% means
+        half as much. Shown as “vs. National Median” on the Buildings list.
+      </dd>
+
+      <dt id="natural-gas-intensity">Natural gas intensity</dt>
+      <dd>
+        Natural gas used per square foot of floor area in a year, in therms per square foot
+        (therms/ft²), <a href="#weather-normalized">weather normalized</a>.
+      </dd>
+
+      <dt id="parcel">Parcel and PIN</dt>
+      <dd>
+        A parcel is a piece of land as recorded for property taxes. Each has a Property Index Number
+        (PIN) from Cook County. A large building can sit on several parcels, and a condo building has
+        a PIN for each unit.
+      </dd>
+
+      <dt id="therm">Therm</dt>
+      <dd>The usual unit for natural gas, as on a gas bill. One therm is 100 kBtu.</dd>
+
+      <dt id="water-score">Water score</dt>
+      <dd>
+        A 1 to 100 rating from Portfolio Manager comparing a multifamily building’s water use with
+        similar buildings nationwide; 50 is the median. Only multifamily buildings get one.
+      </dd>
+
+      <dt id="water-use">Water use and water use intensity</dt>
+      <dd>
+        Water use is all the water a building used in a year, in thousands of gallons (kgal). Water
+        use intensity divides it by floor area, in gallons per square foot (gal/ft²).
+      </dd>
+
+      <dt id="weather-normalized">Weather normalized</dt>
+      <dd>
+        Adjusted to what a building would have used in a year of average weather, so a cold winter
+        or hot summer doesn’t make it look worse, and comparisons across years are fair.
+      </dd>
+    </dl>
+
+    <footer class="sources">
+      Something missing or unclear? Email <a href="mailto:hello@opcan.org">hello@opcan.org</a>.
+    </footer>
+  </article>
+</main>

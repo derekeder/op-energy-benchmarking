@@ -261,6 +261,10 @@ html, body { height: 100%; }
 .about h2 { margin-top: 1.75rem; }
 .about p, .about li { line-height: 1.6; }
 .about li + li { margin-top: 0.35rem; }
+.glossary-list dt { margin-top: 1.25rem; scroll-margin-top: 16px; }
+.glossary-list dd { margin: 0.25rem 0 0; line-height: 1.6; }
+.glossary-list dd ul { margin: 0.35rem 0 0; }
+.glossary-list dt:target, .glossary-list dt:target + dd { background: #fff8e1; }
 .site-navbar .nav-link { white-space: nowrap; }
 
 /* Building page: prompt owners to report (links to the Village's BEAM help desk). */

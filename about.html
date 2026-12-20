@@ -42,9 +42,13 @@ permalink: /about/
         A page for each building, with its reported data by year, emissions and energy use over time,
         and its emissions rank among all buildings and among buildings of its type.
       </li>
+      <li>
+        <a href="{{ '/glossary/' | relative_url }}">Glossary</a>: what the terms and units on this
+        site mean.
+      </li>
     </ul>
 
-    <h2 class="h5">Which buildings count</h2>
+    <h2 class="h5" id="which-buildings-count">Which buildings count</h2>
     <p>
       The Village’s list of buildings is the starting point. However, not every large building is on it, so the
       site also counts buildings that are 10,000 square feet or more that the list leaves out from:
@@ -85,6 +89,26 @@ permalink: /about/
       {{ p[0] }} reports will come in, and buildings shown as not reporting may still report.
     </p>
     {%- endfor %}
+
+    <h2 class="h5" id="potential-data-issues">Potential data issues</h2>
+    <p>
+      Buildings whose reports look off get a yellow “Potential data issues” badge on the map, the
+      Buildings list and their building page, which lists the issues found. A building gets one
+      when, in any reported year:
+    </p>
+    <ul>
+      <li>its emissions are a likely error (above);</li>
+      <li>its site EUI is 200% or more above the national median for its type, or 75% or more
+        below it (which can mean some energy use is missing);</li>
+      <li>its ENERGY STAR score is 95 or higher while its EUI is at least 50% below the median;</li>
+      <li>its EUI or total emissions change 2.5 times or more from one reported year to the next;</li>
+      <li>its reported floor area changes 1.5 times or more between years; or</li>
+      <li>its reported floor area looks too small, so the site uses the Assessor’s instead.</li>
+    </ul>
+    <p>
+      A badge doesn’t mean the report is wrong, only that it’s unusual and worth checking. Owners
+      and managers can check their figures in ENERGY STAR Portfolio Manager.
+    </p>
 
     <h2 class="h5">Data sources</h2>
     <ul>
