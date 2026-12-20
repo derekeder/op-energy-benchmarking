@@ -5,11 +5,13 @@ url: ""
 
 benchmarking_years: [2022, 2023, 2024, 2025]
 
-# Years still being reported: year -> reporting deadline. The site notes that the year
-# is partial wherever it's shown. Remove a year once its deadline has passed and the
-# export is final.
-partial_years:
-  2025: December 31, 2026
+# Years still being reported: year -> reporting deadline, e.g.
+#   partial_years:
+#     2026: December 31, 2027
+# The site notes that the year is partial wherever it's shown (an asterisk on the year
+# buttons and notes on the map, Buildings list, building pages and About page). Empty
+# when every year's export is final.
+partial_years: {}
 
 # Google Analytics 4 measurement ID. Only loaded in production builds (the Pages
 # workflow sets JEKYLL_ENV=production), so local visits aren't counted.

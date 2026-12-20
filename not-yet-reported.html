@@ -11,14 +11,11 @@ scripts:
     <h1 class="h3 mb-1">Not yet reported</h1>
     <p class="text-body-secondary mb-0 page-lede">
       Covered buildings, 10,000 square feet and larger, that haven't reported their energy use in
-      any year since {{ site.benchmarking_years | first }}<span id="nr-count"></span>. Largest first.
-      {%- for p in site.partial_years %}
-      {{ p[0] }} reports are still coming in (deadline {{ p[1] }}), so some of these may still report.
-      {%- endfor %}
+      any year since {{ site.benchmarking_years | first }}<span id="nr-count"></span>.
     </p>
     <div class="alert report-alert mt-3 mb-0" role="note">
       <strong>Own or manage one of these buildings?</strong>
-      <a href="https://oakpark-il.beam-portal.org/helpdesk/kb/" target="_blank" rel="noopener">Here’s how to report your energy and water use data</a>
+      <a href="{{ '/take-action/' | relative_url }}">How to report your data and get help with upgrades</a>
     </div>
   </header>
 
